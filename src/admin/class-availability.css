@@ -1,0 +1,32 @@
+.mima-admin-spots-bar {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 8px;
+  accent-color: #2065a6;
+}
+
+.mima-admin .mima-admin-full small { color: inherit; }
+
+.mima-admin-capacity-explanation { margin: 0 14px 8px; }
+.mima-admin-capacity-explanation summary { color: #8a2733; font-weight: 600; }
+.mima-admin-capacity-explanation p { max-width: 54ch; }
+.mima-admin-capacity-explanation dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 10px 0; }
+.mima-admin-capacity-explanation dd { margin: 0; }
+.mima-admin-square { text-align: left; }
+.mima-admin-square small { margin-top: 3px; }
+
+.mima-admin-square-banner {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 9px 10px;
+  border: 1px solid #e0b970;
+  border-radius: 8px;
+  background: #fff3d8;
+  color: #704100;
+}
+
+.mima-admin-square-banner svg { flex-shrink: 0; }
+.mima-admin-square-counts { display: block; }
+.mima-admin .mima-admin-square-banner small { color: inherit; }
+.mima-admin-square .mima-admin-match { background: #e2f3e8; color: #1b6b40; }

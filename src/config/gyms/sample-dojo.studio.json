@@ -1,0 +1,423 @@
+{
+  "_about": "Platform phase 3: a FICTIONAL second studio, to prove the app is not MiMA-only. Mock / TEST builds only (VITE_STUDIO=sample-dojo); a production build drops it and vite.config.ts refuses VITE_STUDIO there. Every name, phone and link here is made up. No Airtable IDs (server only).",
+  "studioId": "sample-dojo",
+  "location": "Boulder, Colorado (fictional)",
+  "locale": "en-US",
+  "voice": {
+    "greeting": "Hi",
+    "thanks": "Thanks",
+    "casualGreeting": "Hello",
+    "teamName": "Sample Dojo team",
+    "shortSignOff": "- Sample Dojo",
+    "teamSignature": "- Sample Dojo Team",
+    "reviewedSignatureTemplate": "Thanks, {reviewer} (drafted with some AI help)",
+    "handEditedSignatureTemplate": "Thanks, {reviewer}",
+    "absenceTemplate": "{greeting} {guardian}, we missed {student} in {class} {dayword}! Hope all is well. Will we see {obj} back on the mats {when}?",
+    "absenceSignatureTemplate": "Thanks, {reviewer} (drafted with some AI help)",
+    "headCoachPersonalSignOff": "-Sensei Riley",
+    "headCoachName": "Sensei Riley",
+    "headCoachPersonalNote": "Sensei Riley's own post-trial notes keep the personal sign-off.",
+    "style": [
+      "friendly and upbeat",
+      "short sentences",
+      "first names",
+      "no slang"
+    ],
+    "aiDescription": "a family karate dojo in Boulder, Colorado",
+    "lostFound": {
+      "text": "Hello! Something was left at the dojo today. Is it yours? See photos: {url}. Thanks! - Sample Dojo Team",
+      "pageEmpty": "Nothing waiting right now. Thanks!",
+      "claimThanks": "Thanks! We got your message and will text you to arrange pick-up."
+    }
+  },
+  "staffTitles": {
+    "headCoach": "Head Sensei",
+    "coach": "Sensei",
+    "assistant": "Assistant Instructor"
+  },
+  "classNaming": {
+    "_about": "Same raw-code rules as MiMA (the demo reuses the mock schedule); only the program names differ.",
+    "rawExample": "ID_01 - Mon 3:10pm - Little Dragons - Max 12",
+    "displayExample": "Mon 3:10pm Little Dragons",
+    "codeLooksLike": [
+      "^\\s*#\\d",
+      "^\\s*ID_\\w+\\s*-"
+    ],
+    "dropParts": [
+      "CLASS ENDS SOON",
+      "Max NN"
+    ],
+    "fallbackLabel": "Class",
+    "programs": [
+      "Little Dragons",
+      "Junior Karate",
+      "Teen & Adult Karate"
+    ]
+  },
+  "branding": {
+    "appName": "Sample Dojo Attendance",
+    "appShortName": "Dojo",
+    "wordmark": "Sample Dojo",
+    "tagline": "Respect, Effort, Kindness",
+    "colors": {
+      "brand": "#B3261E",
+      "background": "#FBF1EE",
+      "surface": "#FFFDFB",
+      "ink": "#2B1B17",
+      "logoFill": "#FFFFFF",
+      "themeColor": "#FBF1EE"
+    },
+    "font": "Outfit Variable",
+    "logo": {
+      "kind": "monogram",
+      "source": "branding.logo.text",
+      "text": "SD"
+    },
+    "icons": {
+      "appleTouch": "icons/apple-touch-icon.png",
+      "favicon": "icons/favicon-64.png",
+      "icon192": "icons/icon-192.png",
+      "icon512": "icons/icon-512.png"
+    },
+    "pwa": {
+      "description": "Sample Dojo iPad attendance",
+      "htmlDescription": "Sample Dojo iPad attendance (demo studio)",
+      "backgroundColor": "#FBF1EE",
+      "cacheIdPrefix": "sample-dojo-attendance"
+    }
+  },
+  "operations": {
+    "officeDay": null,
+    "officeAdmin": null,
+    "makeupBookingUrl": "https://sample-dojo.example/book-a-makeup",
+    "makeupCode": "MAKEUP"
+  },
+  "reliability": {
+    "beacon": true,
+    "prefetchTomorrow": true
+  },
+  "gym": {
+    "_about": "Gym settings as overrides on MiMA's gyms/mima.json (objects merge, arrays replace).",
+    "extends": "mima",
+    "gymId": "sample-dojo",
+    "name": "Sample Dojo",
+    "shortName": "Sample Dojo",
+    "timezone": "America/Denver",
+    "signOff": "- Sample Dojo team",
+    "quo": {
+      "studioLine": null
+    },
+    "timeTracking": {
+      "timeClockStaff": [
+        {
+          "key": "riley",
+          "name": "Riley Sample",
+          "label": "Sensei Riley",
+          "role": "Head Coach"
+        },
+        {
+          "key": "jordan",
+          "name": "Jordan Example",
+          "label": "Sensei Jordan",
+          "role": "Coach"
+        },
+        {
+          "key": "casey",
+          "name": "Casey Demo",
+          "label": "Casey",
+          "role": "Assistant"
+        }
+      ]
+    },
+    "beltSystem": {
+      "name": "Sample Dojo karate ranks (fictional): solid belts, white tape stripes",
+      "unnamedStripeColor": "white",
+      "belts": [
+        {
+          "key": "white",
+          "label": "White",
+          "group": "kids",
+          "body": "white",
+          "stripeCycle": [
+            "white"
+          ],
+          "next": "yellow"
+        },
+        {
+          "key": "yellow",
+          "label": "Yellow",
+          "group": "kids",
+          "body": "yellow",
+          "stripeCycle": [
+            "white"
+          ],
+          "next": "orange"
+        },
+        {
+          "key": "orange",
+          "label": "Orange",
+          "group": "kids",
+          "body": "orange",
+          "stripeCycle": [
+            "white"
+          ],
+          "next": "green"
+        },
+        {
+          "key": "green",
+          "label": "Green",
+          "group": "kids",
+          "body": "green",
+          "stripeCycle": [
+            "white"
+          ],
+          "next": "blue"
+        },
+        {
+          "key": "blue",
+          "label": "Blue",
+          "group": "kids",
+          "body": "blue",
+          "stripeCycle": [
+            "white"
+          ],
+          "next": "purple"
+        },
+        {
+          "key": "purple",
+          "label": "Purple",
+          "group": "kids",
+          "body": "purple",
+          "stripeCycle": [
+            "white"
+          ],
+          "next": "brown"
+        },
+        {
+          "key": "brown",
+          "label": "Brown",
+          "group": "adult",
+          "body": "brown",
+          "stripeCycle": [
+            "white"
+          ],
+          "next": "black"
+        },
+        {
+          "key": "black",
+          "label": "Black",
+          "group": "adult",
+          "body": "black",
+          "stripeCycle": [
+            "white"
+          ],
+          "rankBar": "red",
+          "next": null
+        }
+      ]
+    }
+  },
+  "demo": {
+    "_about": "Mock data only: how the shared demo fixtures are re-labelled for this studio (substring replacements, longest first).",
+    "replace": [
+      [
+        "Coach Gabe",
+        "Coach Riley Sample"
+      ],
+      [
+        "Coach Milo Hartwell",
+        "Coach Jordan Example"
+      ],
+      [
+        "Head Coach Gabe",
+        "Head Sensei Riley"
+      ],
+      [
+        "Coach Milo",
+        "Sensei Jordan"
+      ],
+      [
+        "Gabe",
+        "Riley Sample"
+      ],
+      [
+        "Milo Hartwell",
+        "Jordan Example"
+      ],
+      [
+        "Thea Brook",
+        "Casey Demo"
+      ],
+      [
+        "Mini Ninjas (ages 4-7) 45 Minute Class",
+        "Little Dragons (ages 4-7) 40 Minute Class"
+      ],
+      [
+        "Samurai Squad (ages 7-12) 55 Minute Class",
+        "Junior Karate (ages 7-12) 50 Minute Class"
+      ],
+      [
+        "Mindful Warriors (ages 12-17+) 60 Minute Class",
+        "Teen & Adult Karate (ages 12+) 60 Minute Class"
+      ],
+      [
+        "Mini Ninjas",
+        "Little Dragons"
+      ],
+      [
+        "Samurai Squad",
+        "Junior Karate"
+      ],
+      [
+        "Teen and Adult",
+        "Teen & Adult Karate"
+      ],
+      [
+        "Gray-White Belt",
+        "Yellow Belt"
+      ],
+      [
+        "Gray-Black Belt",
+        "Orange Belt"
+      ],
+      [
+        "Yellow-White Belt",
+        "Orange Belt"
+      ],
+      [
+        "Yellow-Black Belt",
+        "Green Belt"
+      ],
+      [
+        "Orange-White Belt",
+        "Green Belt"
+      ],
+      [
+        "Orange-Black Belt",
+        "Blue Belt"
+      ],
+      [
+        "Green-White Belt",
+        "Blue Belt"
+      ],
+      [
+        "Green-Black Belt",
+        "Purple Belt"
+      ],
+      [
+        "Gray Belt",
+        "Yellow Belt"
+      ],
+      [
+        "Red Stripes",
+        "White Stripes"
+      ],
+      [
+        "Red Stripe",
+        "White Stripe"
+      ],
+      [
+        "Gray Stripes",
+        "White Stripes"
+      ],
+      [
+        "Yellow Stripes",
+        "White Stripes"
+      ]
+    ],
+    "exact": {
+      "Gabe": "Riley",
+      "Milo": "Jordan",
+      "Thea": "Casey",
+      "Hartwell": "Example",
+      "Brook": "Demo"
+    }
+  },
+  "store": {
+    "_about": "Fictional store for the demo: example.invalid-style links (sample-dojo.example), no Square items, so every item shows the \"coming soon\" state.",
+    "classLinks": [
+      {
+        "code": "ID_01",
+        "when": "Mondays at 3:10pm",
+        "link": "https://sample-dojo.example/join/little-dragons-mon"
+      },
+      {
+        "code": "ID_02",
+        "when": "Mondays at 4pm",
+        "link": "https://sample-dojo.example/join/junior-karate-mon"
+      },
+      {
+        "code": "ID_03",
+        "when": "Mondays at 5:05pm",
+        "link": "https://sample-dojo.example/join/teen-adult-mon"
+      }
+    ],
+    "giLink": "https://sample-dojo.example/shop/uniform-kids",
+    "giAdultLink": "https://sample-dojo.example/shop/uniform-adult",
+    "categories": [
+      {
+        "id": "classes",
+        "label": "Classes"
+      },
+      {
+        "id": "uniforms",
+        "label": "Uniforms",
+        "common": true
+      },
+      {
+        "id": "belts",
+        "label": "Belts"
+      }
+    ],
+    "items": [
+      {
+        "key": "ID_01",
+        "category": "classes",
+        "name": "Little Dragons · Mondays 3:10pm · 1 month",
+        "group": "Monday · ages 4-6",
+        "squareId": null,
+        "pending": true
+      },
+      {
+        "key": "ID_02",
+        "category": "classes",
+        "name": "Junior Karate · Mondays 4pm · 1 month",
+        "group": "Monday · ages 7-11",
+        "squareId": null,
+        "pending": true
+      },
+      {
+        "key": "ID_03",
+        "category": "classes",
+        "name": "Teen & Adult Karate · Mondays 5:05pm · 1 month",
+        "group": "Monday · ages 12+",
+        "squareId": null,
+        "pending": true
+      },
+      {
+        "key": "gi-child",
+        "category": "uniforms",
+        "name": "Karate uniform (kids)",
+        "squareId": null,
+        "pending": true
+      },
+      {
+        "key": "gi-adult",
+        "category": "uniforms",
+        "name": "Karate uniform (adult)",
+        "squareId": null,
+        "pending": true
+      },
+      {
+        "key": "belt-kid",
+        "category": "belts",
+        "name": "Kid-sized belt",
+        "squareId": null,
+        "pending": true
+      }
+    ],
+    "priceTbdText": "Price set by Sensei Riley",
+    "noPriceText": "Price at the front desk",
+    "comingSoonText": "Coming soon"
+  }
+}

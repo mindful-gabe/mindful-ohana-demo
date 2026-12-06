@@ -1,0 +1,35 @@
+/* v1.14.7 (Gabe 20 Nov 2026 3:25 PM): end-of-day class evaluation step + locked-screen star menu. */
+.eval-step { margin: 8px 0 14px; display: flex; flex-direction: column; gap: 8px; }
+.eval-step__title { margin: 4px 0 0; font-size: 15px; color: var(--navy, #16283e); }
+.eval__hint { font-size: 12.5px; color: #5a6675; margin: 0; }
+.eval__k { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #6a7686; margin-right: 6px; }
+.eval__info { font-size: 13px; background: #eef4fb; border: 1px solid #cfdcec; border-radius: 8px; padding: 6px 10px; color: #1b4b7a; }
+.eval-claims { background: #fff8e1; border: 1px solid #ecd391; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+.eval-claim { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; }
+.eval-claim > span { flex: 1 1 220px; }
+.eval-card { border: 1px solid #dfe6ee; border-radius: 12px; background: #fff; overflow: hidden; }
+.eval-card__head { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; background: #f6f9fc; border: 0; text-align: left; font: inherit; cursor: pointer; min-height: 44px; }
+.eval-card__state { font-size: 12.5px; color: #5a6675; }
+.eval-card__body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+.eval-plan { font-size: 14px; }
+.eval-text { width: 100%; box-sizing: border-box; }
+.eval-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.eval-row--end { justify-content: flex-end; }
+.eval-edit { flex: 1 1 200px; min-width: 0; box-sizing: border-box; }
+.eval-cur { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.eval-students { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.eval-student { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 0; border-top: 1px solid #eef1f5; }
+.eval-student__name { font-weight: 600; font-size: 14px; flex: 1 1 140px; }
+.eval-student .chip { min-height: 30px; }
+.eval-rate--excellent.chip--on { background: #1f8a4c; border-color: #1f8a4c; }
+.eval-rate--poor.chip--on { background: #d97a00; border-color: #d97a00; }
+.eval-rate--unacceptable.chip--on { background: #c0392b; border-color: #c0392b; }
+.eval-motd.chip--on { background: #c99a06; border-color: #c99a06; color: #fff; }
+@media (max-width: 600px) {
+  .eval-student { flex-direction: column; align-items: flex-start; }
+  .eval-student__name { flex: none; }
+}
+/* the review sheet's chip colours would otherwise make the picked chip's text dark on dark */
+.eval-step .chip.chip--on, .eval-step .chip.chip--on:hover { color: #fff; opacity: 1; }
+.eval-step .chip { color: #1f2a37; }
+.eval-step__progress { font-size: 13px; font-weight: 500; color: #5a6675; }

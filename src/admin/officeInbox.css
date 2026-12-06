@@ -1,0 +1,26 @@
+.office-inbox { color: var(--admin-text, #172b36); max-width: 960px; padding: 16px; min-width: 0; }
+.office-inbox h2, .office-inbox h3 { margin: 16px 0 10px; }
+.office-inbox button, .office-inbox input, .office-inbox select, .office-inbox textarea, .office-inbox a.office-inbox-chip { font: inherit; min-height: 44px; border-radius: 9px; }
+.office-inbox button { cursor: pointer; border: 1px solid #8cabb6; background: #fff; color: #173c49; padding: 8px 12px; margin: 3px; }
+.office-inbox button:disabled { opacity: .6; cursor: default; }
+.office-inbox button[aria-pressed="true"] { background: #174f5f; color: white; }
+.office-inbox :focus-visible { outline: 3px solid #137ea1; outline-offset: 2px; }
+.office-inbox nav, .office-inbox-actions, .office-inbox-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.office-inbox label { display: flex; flex-direction: column; gap: 5px; margin: 8px 0; }
+.office-inbox input, .office-inbox select, .office-inbox textarea { border: 1px solid #7898a5; padding: 8px; background: white; color: #172b36; max-width: 100%; box-sizing: border-box; }
+.office-inbox textarea { width: 100%; min-height: 100px; resize: vertical; }
+.office-inbox fieldset { border: 1px solid #b8ccd2; padding: 12px; margin: 12px 0; min-width: 0; border-radius: 10px; }
+.office-inbox-list, .office-inbox-timeline { padding: 0; list-style: none; }
+.office-inbox .office-inbox-row { display: flex; flex-direction: column; align-items: flex-start; width: 100%; text-align: left; margin: 5px 0; padding: 14px; overflow-wrap: anywhere; }
+.office-inbox-row span, .office-inbox-row small { margin-top: 4px; }
+.office-inbox-bubble { background: #f0f5f6; border: 1px solid #a8c2cc; border-radius: 12px; padding: 12px; margin: 12px 0; overflow-wrap: anywhere; scroll-margin-top: 30px; }
+.office-inbox-chat .office-inbox-bubble { max-width: 85%; margin-right: auto; }
+.office-inbox-chat .office-inbox-mine { margin-left: auto; margin-right: 0; background: #e2f2ed; }
+.office-inbox-body { white-space: pre-wrap; overflow-wrap: anywhere; }
+.office-inbox time { font-size: .85em; }
+.office-inbox-chip { display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px; border: 1px solid #8cabb6; border-radius: 16px; overflow-wrap: anywhere; max-width: 100%; box-sizing: border-box; }
+.office-inbox-badge { border-radius: 20px; padding: 3px 8px; background: #9b3037; color: white; font-size: .85em; }
+.office-inbox-highlight { outline: 3px solid #137ea1; }
+.office-inbox-picker { border: 2px solid #56828d; background: white; padding: 16px; border-radius: 12px; }
+.office-inbox [role="alert"] { color: #9b2430; }
+@media (max-width: 600px) { .office-inbox { padding: 8px; } .office-inbox-chat .office-inbox-bubble { max-width: 100%; } }

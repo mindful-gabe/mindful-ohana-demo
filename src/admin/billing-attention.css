@@ -1,0 +1,15 @@
+.mima-admin-billing-attention { margin: 14px 0; }
+.mima-admin-billing-attention summary { font-weight: 700; }
+.mima-admin-billing-attention-groups {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  padding: 14px;
+}
+.mima-admin-billing-attention-groups ul { list-style: none; margin: 8px 0; padding: 0; }
+.mima-admin-billing-attention-groups li {
+  display: grid;
+  padding: 8px 0;
+  border-top: 1px solid #dce6ee;
+  overflow-wrap: anywhere;
+}

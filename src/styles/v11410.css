@@ -1,0 +1,13 @@
+/* v1.14.10 (Gabe, iPhone screenshot of LIVE v1.14.5: "The top of the screen is still fuzzy ... blurred, like a backdrop-filter
+   or frosted overlay"). The app itself paints no blur there (no backdrop-filter / filter / transform / will-change on any
+   header element, the logo is vector and every font weight is loaded: checked in the browser at 390x844 and 1180x820).
+   The haze is iOS's: with viewport-fit=cover the page runs under the status bar, iOS tints that strip with the page's
+   theme-color and softens whatever scrolls beneath it, and the header (which scrolls on phones) passes under it.
+   (1) theme-color is now the page's own light blue (#E9F5FF) instead of the old cream (#f3f0e9) left from before v1.5.2,
+   so the tinted strip matches the page instead of laying a cream haze over the blue header;
+   (2) an opaque band in the page colour covers exactly the status-bar strip, so nothing (logo, header) is ever drawn or
+   blurred under the status bar. 0px tall where there is no inset (desktop, tests). */
+body::before {
+  content: ''; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px);
+  background: var(--bg, #E9F5FF); z-index: 2147483; pointer-events: none;
+}

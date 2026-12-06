@@ -1,0 +1,14 @@
+.mima-admin-flag-filters { align-items: end; margin: 12px 0; }
+.mima-admin-flag-filters label { display: grid; gap: 4px; min-width: 0; }
+.mima-admin-flag-filters .mima-admin-flag-differences {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 8px;
+  padding-inline: 8px;
+  cursor: pointer;
+}
+.mima-admin .mima-admin-flag-differences input { min-width: 0; min-height: 0; width: 18px; height: 18px; padding: 0; margin: 0; }
+.mima-admin-flag-comparison td { width: 20%; }
+.mima-admin-flag-comparison [data-enabled="true"] { background: #dcf2e5; color: #175432; }
+.mima-admin-flag-comparison [data-enabled="false"] { background: #e8edf3; color: #374c60; }

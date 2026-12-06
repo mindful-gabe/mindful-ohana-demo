@@ -1,0 +1,234 @@
+/* v1.13.0 (Gabe t291u + t294u, 19 Nov 2026): iPad coach view. Loaded LAST (after v1128.css).
+   Layout rules are scoped to iPad-sized screens: min-width 601px AND min-height 501px (phones in portrait are
+   <= 600 wide, phones in landscape are <= 500 tall, both keep their v1.12.8 layout). The rating / camera / locked
+   footer pieces at the bottom of this file apply to all sizes. */
+
+@media (min-width: 601px) and (min-height: 501px) {
+  /* ---- 1. The header scrolls away with the page (not fixed); only the footer stays docked ---- */
+  html, body { height: auto; min-height: 100%; }
+  #app, .app { height: auto; min-height: 100%; }
+  .app > .roster { flex: none; overflow: visible; }
+
+  /* ---- 1/3. One compact header row: logo | centered date | [Coach Mode badge] [stack] [menu] ---- */
+  .topbar,
+  .topbar--student, .topbar--locked, .topbar--coach, .topbar--coach-on,
+  .topbar--student-badge {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: "brand date end";
+    grid-template-rows: auto; align-items: center; column-gap: 12px; row-gap: 0; padding: 5px var(--pad-x) 4px;
+  }
+  .topbar > .brand { grid-area: brand; justify-self: start; }
+  .topbar > .dateheader-wrap { grid-area: date; justify-self: center; }
+  .topbar > .topbar__end, .topbar > .topbar__right { grid-area: end; justify-self: stretch; min-width: 0; }
+  .topbar .topbar__end { display: flex; align-items: flex-start; justify-content: flex-end; gap: 10px; min-width: 0; }
+  .topbar .topbar__right { display: flex; justify-content: flex-end; }
+
+  /* Logo: same art, a little smaller */
+  .brand--mima { padding: 4px 12px 4px 6px; gap: 8px; border-radius: 10px; box-shadow: none; }
+  .brand--mima .logo, .brand--mima .logo > .logo__mark { width: 26px; height: 33px; }
+  .brand--mima .brand-wordmark__name { font-size: 17px; line-height: 19px; }
+  .brand--mima .brand-wordmark__tagline { font-size: 10px; line-height: 12px; margin-top: 0; }
+
+  /* Date: centered, no dead space under it */
+  .dateheader { min-height: 0; padding: 2px 8px; gap: 0; }
+  .dateheader__date, .topbar--coach-on .dateheader__date { font-size: 21px; line-height: 24px; }
+  .dateheader__sub { margin-top: 0; font-size: 12px; line-height: 15px; }
+  .datepicker { top: 74px; }
+
+  /* The Coach Mode / Student Mode badge slides into the space the old stack used, centered in it */
+  .topbar .coach-mode-slot { flex: 1 1 auto; min-width: 0; display: flex; justify-content: center; align-self: center; }
+  .topbar--coach-on .coach-mode-btn { min-height: 0; height: auto; padding: 6px 14px 6px 12px; gap: 9px; border-radius: 12px; box-shadow: none; }
+  .topbar--coach-on .coach-mode-btn__dot { width: 11px; height: 11px; box-shadow: 0 0 0 3px rgba(95, 211, 138, 0.28); }
+  .topbar--coach-on .coach-mode-btn__text { gap: 1px; }
+  .topbar--coach-on .coach-mode-btn__text b { font-size: 19px !important; line-height: 21px; letter-spacing: -0.4px; }
+  .topbar--coach-on .coach-mode-btn__text small { font-size: 11px; line-height: 13px; }
+
+  /* The stack: [bell + Synced], [N of M present], [+ Add student], all the same width, left edges aligned */
+  .topbar .count-stack--tidy {
+    flex: none; width: 176px; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 3px;
+  }
+  .topbar .count-stack--tidy .count-stack__row { display: flex; justify-content: flex-start; align-items: center; gap: 6px; width: 100%; }
+  .topbar .count-stack--tidy .msg-bell { flex: none; width: 26px; height: 26px; border-radius: 8px; border-width: 1px; }
+  .topbar .count-stack--tidy .msg-bell svg { width: 17px; height: 17px; }
+  .topbar .count-stack--tidy .sync-chip { flex: 1 1 auto; min-width: 0; height: 26px; justify-content: center; box-sizing: border-box; }
+  .topbar .count-stack--tidy .present-box {
+    width: 100%; min-width: 0; height: 26px; line-height: 24px; padding: 0 8px; box-sizing: border-box; border-radius: 8px;
+    font-size: 13px; justify-content: center; border-width: 1px;
+  }
+  .topbar .count-stack--tidy .present-box b { font-size: 17px; }
+  .topbar .count-stack--tidy .btn-add-student {
+    width: 100%; min-width: 0 !important; height: 28px; margin: 0; padding: 0 8px; font-size: 14px; border-radius: 8px; box-shadow: none; box-sizing: border-box;
+  }
+  .topbar .count-stack--tidy .btn-add-student svg { width: 15px; height: 15px; }
+
+  /* The three-line menu sits right of the stack, about as tall as the [bell + Synced] + present rows */
+  .topbar .coach-menu { flex: none; align-self: flex-start; }
+  .topbar .coach-menu__btn { width: 44px; height: 55px; border-radius: 10px; }
+  .topbar .coach-menu__list { position: absolute; top: calc(100% + 6px); right: 0; left: auto; }
+
+  /* ---- 3. No gap between the class tabs and the cards ---- */
+  .tabsrow { padding-top: 0; padding-bottom: 4px; }
+  .tab { height: 32px; }
+  .noticerow--quiet { min-height: 0; height: 0; padding: 0; }
+
+  /* ---- 5. Cards: bigger (5 per row landscape, 4 portrait), the photo is square and fills the card's top ---- */
+  .grid, .roster--locked .grid { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 10px; }
+  .card { padding: 0; border-width: 1px; border-radius: 11px; overflow: visible; }
+  .card__photo { aspect-ratio: 1 / 1 !important; width: 100%; border-radius: 10px 10px 0 0; }
+  .card__belt, .card .belt { aspect-ratio: auto !important; height: 12px; }
+  .card__belt { border-radius: 0; }
+  .card__meta { padding: 3px 6px 2px; gap: 1px; }
+  .card__name { font-size: 15px; line-height: 18px; letter-spacing: -0.2px; }
+  .card .badge { margin-top: 2px; height: 17px; padding: 0 7px; font-size: 9px; }
+  .card__sub { font-size: 11px; margin-top: 1px; }
+  .card__row { min-height: 30px; gap: 4px; }
+  .card__icons { gap: 4px; }
+  .card__icons .card__eye { width: 36px; height: 28px; }
+  .card__icons .card__star { width: 28px; height: 28px; }
+
+  /* ---- 11. Footer about half as tall (56 -> 32px) ---- */
+  :root { --footer-h: 32px; }
+  .footer { gap: 10px; }
+  .footer .complete-bar .btn-complete--big { height: 26px; padding: 0 14px; font-size: 14px; border-radius: 8px; }
+  .footer .lf-btn { height: 26px; padding: 0 10px; font-size: 13px; border-radius: 8px; border-width: 1px; margin-right: 0; white-space: nowrap; }
+  .footer .lf-btn svg { width: 15px; height: 15px; }
+  .footer .legend { font-size: 10.5px; gap: 10px; }
+  .footer__env, .footer__version, .footer .testmode { flex: none; white-space: nowrap; }
+}
+@media (min-width: 601px) and (min-height: 501px) and (orientation: portrait) {
+  .grid, .roster--locked .grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+}
+/* Portrait iPads (820 / 834 / 744 wide): three equal columns leave too little room for the badge, so the date is
+   centered in the space BETWEEN the logo and the end block instead of on the whole screen, and everything is a bit
+   narrower. */
+@media (min-width: 601px) and (max-width: 900px) and (min-height: 501px) {
+  .topbar,
+  .topbar--student, .topbar--locked, .topbar--coach, .topbar--coach-on,
+  .topbar--student-badge { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 8px; }
+  .topbar > .dateheader-wrap { justify-self: center; min-width: 0; }
+  .topbar .topbar__end { gap: 8px; }
+  .topbar .count-stack--tidy { width: 142px; }
+  .topbar .coach-mode-slot { flex: none; }
+  .brand--mima .brand-wordmark__name { font-size: 15px; line-height: 17px; }
+  .brand--mima .brand-wordmark__tagline { font-size: 9px; }
+  .topbar--coach-on .coach-mode-btn { padding: 5px 10px 5px 9px; gap: 7px; }
+  .topbar--coach-on .coach-mode-btn__text b { font-size: 16px !important; line-height: 18px; }
+  .topbar--coach-on .coach-mode-btn__text small { font-size: 10px; }
+  .dateheader__date, .topbar--coach-on .dateheader__date { font-size: 18px; line-height: 21px; }
+  .footer .legend { display: none; } /* keeps the footer one row: version, Left-behind, Mark attendance completed */
+}
+@media (min-width: 601px) and (max-width: 780px) and (min-height: 501px) {
+  .dateheader__long { display: none; }
+  .dateheader__short { display: inline; }
+}
+
+/* ---- 9/10. Coach-mode card icons (all sizes): rating at the photo's top left, camera at the bottom right ---- */
+.card--picking { z-index: 40; }
+.card__rate {
+  position: absolute; top: 5px; left: 5px; z-index: 5; display: inline-flex; align-items: center; gap: 4px;
+  height: 26px; min-width: 26px; padding: 0 6px; box-sizing: border-box; border-radius: 13px; border: 1px solid rgba(255, 255, 255, 0.9);
+  background: rgba(22, 40, 62, 0.55); color: #fff; font: inherit; font-size: 11px; font-weight: 800; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.card__rate::before { content: ''; position: absolute; top: -8px; right: -8px; bottom: -8px; left: -8px; }
+.card__rate--excellent { background: #1f9d55; }
+.card__rate--poor { background: #ec7a12; }
+.card__rate--unacceptable { background: #d6293e; }
+.card--rated::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; border-radius: 0 0 10px 10px; pointer-events: none; }
+.card--rate-excellent { border-color: #1f9d55 !important; }
+.card--rate-excellent::after { background: #1f9d55; }
+.card--rate-poor { border-color: #ec7a12 !important; }
+.card--rate-poor::after { background: #ec7a12; }
+.card--rate-unacceptable { border-color: #d6293e !important; }
+.card--rate-unacceptable::after { background: #d6293e; }
+.rate-pick__scrim { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 6; background: transparent; }
+.rate-pick {
+  position: absolute; top: 36px; left: 5px; z-index: 7; display: flex; flex-direction: column; gap: 4px; padding: 6px; min-width: 150px;
+  background: #fff; border-radius: 12px; border: 1px solid rgba(22, 40, 62, 0.14); box-shadow: 0 10px 26px rgba(22, 40, 62, 0.28);
+}
+.rate-pick__opt {
+  display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 10px; border-radius: 9px; border: 1.5px solid transparent;
+  background: #f4f7fa; color: #16284a; font: inherit; font-size: 15px; font-weight: 800; text-align: left; cursor: pointer;
+}
+.rate-pick__dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+.rate-pick__opt--excellent .rate-pick__dot { background: #1f9d55; }
+.rate-pick__opt--poor .rate-pick__dot { background: #ec7a12; }
+.rate-pick__opt--unacceptable .rate-pick__dot { background: #d6293e; }
+.rate-pick__opt--excellent.is-on { border-color: #1f9d55; background: #e6f6ec; }
+.rate-pick__opt--poor.is-on { border-color: #ec7a12; background: #fdf0e3; }
+.rate-pick__opt--unacceptable.is-on { border-color: #d6293e; background: #fbe6e9; }
+.rate-pick__opt--clear { background: #fff; border-color: #d5dde6; color: #5a6675; font-size: 13px; height: 34px; justify-content: center; }
+.card__icons .card__camera {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 28px; padding: 0;
+  border-radius: 8px; border: 1px solid #c9d3de; background: #fff; color: #16284a; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.card__icons .card__camera::before { content: ''; position: absolute; top: -6px; right: -4px; bottom: -6px; left: -4px; }
+@media (max-width: 600px), (orientation: landscape) and (max-height: 500px) {
+  .card__rate { top: 3px; left: 3px; height: 20px; min-width: 20px; padding: 0 4px; font-size: 0; }
+  .card__rate svg { width: 11px; height: 11px; }
+  .card__rate-label { display: none; }
+  .card__icons .card__camera { width: 24px; height: 24px; }
+  .card__icons .card__camera svg { width: 14px; height: 14px; }
+  .rate-pick { top: 26px; left: 3px; min-width: 130px; }
+}
+
+/* ---- t294u: locked roster. The lock text + Coach unlock sit on the footer's one bottom row ---- */
+.locked-dock--footer {
+  flex: none; display: inline-flex; align-items: center; gap: 10px; padding: 0; margin: 0 0 0 6px; border: 0; background: none;
+}
+.locked-dock--footer .locked-dock__label { font-size: 14px; gap: 6px; font-weight: 800; letter-spacing: -0.2px; white-space: nowrap; }
+.locked-dock--footer .locked-dock__short { display: none; }
+.locked-dock--footer .btn-unlock, .locked-dock--footer .btn-unlock.btn-brand {
+  width: auto; height: 26px; padding: 0 12px; gap: 6px; font-size: 13px; border-radius: 8px; white-space: nowrap;
+}
+.footer:has(.locked-dock--footer) .legend { display: none; }
+@media (max-width: 600px) {
+  .locked-dock--footer { gap: 6px; margin-left: 2px; }
+  .locked-dock--footer .locked-dock__long { display: none; }
+  .locked-dock--footer .locked-dock__short { display: inline; }
+  .locked-dock--footer .locked-dock__label { font-size: 12px; }
+  .locked-dock--footer .btn-unlock, .locked-dock--footer .btn-unlock.btn-brand { height: 28px; padding: 0 8px; font-size: 12px; }
+}
+
+/* ======================================================================================================================
+   v1.14.17 design review (Claude Bot: Gemini review + 72 sample-data screenshots of v1.14.15): items 4 and 6-12.
+   ====================================================================================================================== */
+/* 4. Every small card icon (star, eye, camera) gets a 44x44 hit area; the drawn icon stays small. */
+.photo-cam { position: relative; } /* it is static (in flow); the others are already absolutely placed */
+.card__rate::after, .card__star::after, .card__eye::after, .photo-cam::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); border-radius: 12px;
+}
+
+/* 6. The end-of-day banner ("That was the last class today...") always sits above the footer, however tall it is. */
+.eod-banner { bottom: max(132px, calc(var(--footer-live-h, 64px) + 16px)); }
+@media (max-width: 600px) { .eod-banner { bottom: max(150px, calc(var(--footer-live-h, 56px) + 16px)); } }
+
+/* 7. LOOK UP!: "Yes, I'm sure. Mark them absent" is the big primary button; "Whoops, cancel" is the smaller second one. */
+.complete-takeover__buttons { align-items: center; }
+.complete-takeover__buttons .complete-takeover__yes { min-height: 72px; padding: 0 34px; font-size: 26px; flex: 1 1 360px; max-width: 520px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
+.complete-takeover__buttons .complete-takeover__cancel { min-height: 56px; font-size: 19px; flex: 0 1 auto; }
+
+/* 8. Office: "Airtable had more ..." is a compact inline warning, not a full-width red strip; the tabs stay on one row. */
+.office__warn {
+  display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; max-width: min(720px, calc(100% - 32px));
+  margin: 8px 16px 0; padding: 6px 12px; border-radius: 10px; border: 1px solid #f0c36d; background: #fff8e6;
+  color: #6b4a00; font-size: 13px; font-weight: 600; line-height: 1.35;
+}
+.office__warn::before { content: '!'; flex: 0 0 18px; height: 18px; border-radius: 50%; background: #e0a000; color: #fff; font-weight: 800; font-size: 12px; line-height: 18px; text-align: center; }
+.office__body .office__warn { margin: 0 0 10px; }
+.office__tabs { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+.office__tabs::-webkit-scrollbar { display: none; }
+.office__tabs > * { flex: 0 0 auto; white-space: nowrap; }
+
+/* 9. Empty states (Check-ins, Messages): centred, an 18px bold headline. */
+.office__empty, .msg-empty { text-align: center; font-size: 18px; font-weight: 700; color: var(--ink-2, #3a4654); margin: 28px auto; padding: 0 16px; max-width: 560px; }
+
+/* 10. App feedback: room to write. */
+.feedback__text { min-height: 120px; }
+
+/* 11. iPad landscape: long lists (Promotions, Check-ins, Added by hand) are a readable ~800px column, centred. */
+@media (min-width: 900px) {
+  .office--promotions .office__body > *, .office--retention .office__body > *, .office__body > .wlk { max-width: 800px; margin-left: auto; margin-right: auto; }
+}
+
+/* 12. Coach menu: as wide as its longest label (never a fixed 250px that clips or leaves a gap), inside the screen. */
+.coach-menu__list { width: max-content; min-width: 220px; max-width: calc(100vw - 16px); }

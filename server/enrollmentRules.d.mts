@@ -1,0 +1,11 @@
+import type { EnrollmentFullness } from '../src/api/enrollmentWrites';
+export const ENROLL_FIELDS: Readonly<Record<'student' | 'classLink' | 'status' | 'firstDay' | 'lastDay' | 'pauseStart' | 'pauseEnd' | 'defaultDetail', string>>;
+export const ENROLL_STATUS: Readonly<Record<'enrolled' | 'waitlist' | 'trial' | 'cancelling' | 'switching' | 'reducing' | 'held' | 'released' | 'previous' | 'remove', string>>;
+export const ENROLL_ALLOWED_STATUSES: readonly string[];
+export const ENROLL_RESTORE_STATUSES: readonly string[];
+export function enrollmentWritesEnabled(env?: Record<string, string>, profile?: string, baseId?: string): boolean;
+export function enrollmentWriteScope(cfg: { enrollWrites?: boolean; profile?: string; baseId?: string }): boolean;
+export function countsEnrollmentSpot(raw: unknown): boolean;
+export function enrollmentFullness(rows: { status: unknown; lastDay?: string | null }[], capacity: unknown, today: string): EnrollmentFullness;
+export function validEnrollmentDate(value: unknown): boolean;
+export function isEnrollmentWriteBody(body: unknown, options?: { create?: boolean; restore?: boolean }): boolean;

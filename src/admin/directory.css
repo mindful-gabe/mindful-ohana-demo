@@ -1,0 +1,46 @@
+.mima-admin-directory-search {
+  align-items: flex-end;
+  margin: 12px 0;
+}
+
+.mima-admin-directory-search label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.mima-admin-directory-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.mima-admin-contact {
+  padding: 16px;
+  overflow-wrap: anywhere;
+}
+
+.mima-admin-contact dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 12px;
+  margin-bottom: 0;
+}
+
+.mima-admin-contact dt {
+  font-weight: 600;
+}
+
+.mima-admin-contact dd,
+.mima-admin-contact ul {
+  margin: 0;
+}
+
+.mima-admin-contact ul {
+  padding-inline-start: 1.2em;
+}
+
+.mima-admin-settings th[scope="row"] {
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,15 @@
+.mima-admin-store-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 10px;
+  margin-block: 14px;
+}
+
+.mima-admin-store-grid h3,
+.mima-admin-store-grid p {
+  margin: 0;
+}
+
+.mima-admin-store-grid p {
+  margin-top: 4px;
+}

@@ -1,0 +1,290 @@
+/* Nov 28, 2026: Past-date editing session UI (MIMA_PAST_EDIT_SESSION) */
+
+.past-locked-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 8px 16px 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #edf0f4;
+  border: 1px solid #cbd2dc;
+  color: #1f2937;
+}
+
+.past-locked-bar__text {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.past-locked-bar__btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.past-edit-banner {
+  margin: 8px 16px 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fff4e5;
+  border: 2px solid #d97706;
+  color: #7c2d12;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.past-edit-banner--error {
+  background: #fef2f2;
+  border-color: #b91c1c;
+  color: #7f1d1d;
+}
+
+.past-edit-banner__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.past-edit-banner__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.past-edit-banner__tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #b45309;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.past-edit-banner--error .past-edit-banner__tag {
+  background: #b91c1c;
+}
+
+.past-edit-banner__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.past-edit-banner__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(180, 83, 9, 0.12);
+  color: #7c2d12;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.past-edit-banner__status--saved {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.past-edit-banner__retry {
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid #b91c1c;
+  background: #b91c1c;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+
+.past-edit-banner__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.past-edit-banner__undo {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid #b45309;
+  background: #ffffff;
+  color: #7c2d12;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.past-edit-banner__done {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: none;
+  background: #9a3412;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.past-edit-banner__done:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.past-edit-idle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid rgba(180, 83, 9, 0.25);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.past-edit-idle__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.past-edit-summary {
+  max-width: 480px;
+  width: calc(100% - 24px);
+}
+
+.past-edit-summary__sub {
+  margin: 4px 0 12px;
+  font-size: 14px;
+  color: var(--ink-2, #4b5563);
+  font-weight: 600;
+}
+
+.past-edit-summary__empty {
+  margin: 8px 0 14px;
+  font-size: 15px;
+  color: var(--ink-2, #4b5563);
+}
+
+.past-edit-summary__count {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.past-edit-summary__list {
+  margin: 0 0 12px;
+  padding-left: 20px;
+  max-height: 220px;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.past-edit-summary__list li + li {
+  margin-top: 4px;
+}
+
+.past-edit-summary__pending {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #fff4e5;
+  border: 1px solid #f59e0b;
+  color: #7c2d12;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.past-edit-summary__credit {
+  margin: 0 0 14px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #f3f4f6;
+  color: #374151;
+  font-size: 13px;
+}
+
+.past-edit-summary__actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.past-edit-summary__actions .btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 18px;
+}
+
+/* Date picker past class-day markers (keep #e7eaee background on past class days for existing checks) */
+.datepicker .day--has-classes {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.datepicker .day__class-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: #2563eb;
+  display: block;
+  flex-shrink: 0;
+}
+
+.datepicker .day--past.day--no-classes {
+  opacity: 0.55;
+  border-style: dashed;
+}
+
+/* Brief highlight when tapping a failed save in the past-edit banner to locate the card */
+.card--past-retry-flash {
+  outline: 3px solid #b91c1c;
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .past-locked-bar,
+  .past-edit-banner {
+    margin: 6px 8px 0;
+    padding: 8px 10px;
+  }
+}

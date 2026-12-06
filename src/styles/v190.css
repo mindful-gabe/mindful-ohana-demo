@@ -1,0 +1,138 @@
+/* v1.9.0: tenure on roster cards + swipe the header to change the date.
+   Loaded after v175.css and before phone.css. */
+
+/* ---------- tenure ("2y, 3mo") ---------- */
+.card { container-type: inline-size; container-name: card; }
+.tenure {
+  display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px 0 6px; border-radius: 11px;
+  font-size: 11.5px; font-weight: 700; letter-spacing: -0.1px; white-space: nowrap; color: #6a4b00;
+  background: #fff4cf; border: 1px solid #f1dc93; min-width: 0;
+}
+.tenure__icon { flex: none; opacity: 0.75; }
+.tenure__long { display: none; }
+.tenure--new { color: #0b5cad; background: #e6f2ff; border-color: #b9d9fb; }
+.card--present .tenure { filter: saturate(0.75); }
+.card--locked .tenure { opacity: 0.85; }
+/* Coach mode: a smaller chip next to the badge (the row keeps the rates + 60-day count). */
+.tenure--inline { height: 16px; padding: 0 6px 0 4px; margin: 4px 0 0 4px; font-size: 9.5px; gap: 3px; vertical-align: top; }
+.tenure--inline .tenure__icon { width: 9px; height: 9px; }
+/* Where space allows, the long form ("2 years, 3 months"). */
+@container card (min-width: 215px) {
+  .tenure:not(.tenure--inline) .tenure__short { display: none; }
+  .tenure:not(.tenure--inline) .tenure__long { display: inline; }
+}
+
+/* ---------- swipe the header to change the date ---------- */
+.topbar { touch-action: pan-y; }
+.topbar--swiping, .topbar--swiping * { user-select: none; -webkit-user-select: none; cursor: grabbing; }
+.dateheader { will-change: transform; }
+.dateheader--dragging { transition: none !important; }
+.dateheader--settle { transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 180ms ease-out; }
+.swipe-hint {
+  position: absolute; top: 50%; transform: translateY(-50%); font-size: 22px; font-weight: 700; color: var(--brand-blue, #128efe);
+  pointer-events: none; opacity: 0; transition: opacity 120ms;
+}
+.swipe-hint--prev { left: -18px; }
+.swipe-hint--next { right: -18px; }
+.dateheader-wrap { position: relative; }
+@media (prefers-reduced-motion: reduce) {
+  .dateheader--settle { transition: none; }
+}
+
+/* ---------- §33 end-of-day review ---------- */
+.review-bar {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 18px; background: #eef7ff;
+  border-bottom: 1px solid #cfe5fb; font-size: 14px; color: var(--ink);
+}
+.review-bar--off { background: #fff8e1; border-bottom-color: #f1dc93; }
+.review-bar > span:first-child { flex: 1 1 260px; min-width: 0; }
+.review-bar__who { display: flex; align-items: center; gap: 10px; }
+.review-bar__who small { display: block; color: var(--muted); font-size: 12px; margin-top: 1px; }
+.review-pick__avatar {
+  flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 800;
+  background: var(--brand-blue, #128efe); color: #fff; font-size: 16px;
+}
+.review-pick {
+  background: #fff; border-radius: 18px; padding: 22px; width: min(520px, 92vw); box-shadow: 0 20px 60px rgba(0,0,0,.25);
+  display: flex; flex-direction: column; gap: 12px;
+}
+.review-pick h2 { margin: 0; font-size: 22px; }
+.review-pick__lede, .review-pick__none { margin: 0; color: var(--ink-2); font-size: 14px; line-height: 1.4; }
+.review-pick__none { background: #fff8e1; border: 1px solid #f1dc93; padding: 10px 12px; border-radius: 10px; }
+.review-pick__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.review-pick__who {
+  display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 10px 12px; border-radius: 14px; text-align: left;
+  border: 1.5px solid #d6e3f0; background: #f7fbff; font: inherit; color: var(--ink); cursor: pointer;
+}
+.review-pick__who:hover { border-color: var(--brand-blue, #128efe); }
+.review-pick__who b { display: block; font-size: 16px; }
+.review-pick__who small { color: var(--muted); font-size: 12px; }
+.msg-card__review { font-size: 13px; color: #0b5cad; background: #eef7ff; border-radius: 8px; padding: 6px 10px; }
+.msg-card__preview summary { cursor: pointer; font-size: 13px; color: var(--ink-2); }
+.msg-card__preview pre { white-space: pre-wrap; font: inherit; font-size: 14px; background: #f7f9fb; border: 1px dashed #c9d3de; border-radius: 8px; padding: 8px 10px; margin: 6px 0 0; }
+.eod-banner {
+  position: fixed; z-index: 55; left: 50%; bottom: 76px; transform: translateX(-50%); width: min(760px, 94vw);
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 16px; border-radius: 16px;
+  background: #16283e; color: #fff; box-shadow: 0 14px 40px rgba(0,0,0,.3); font-size: 15px;
+}
+.eod-banner__text { flex: 1 1 280px; }
+.eod-banner .msg-btn--ghost { color: #fff; border-color: rgba(255,255,255,.4); background: transparent; }
+.eod-banner .msg-btn--primary { background: var(--brand-blue, #128efe); border-color: #ffd23f; color: #fff; }
+.eod-banner { bottom: 132px; }
+@media (max-width: 600px) { .eod-banner { bottom: 150px; font-size: 14px; } .review-bar { padding: 10px 14px; } }
+
+/* v1.10.8: "Attending for 2 years, 3 months (since Feb 2024)" */
+.attending-for__since { font-size: 0.8em; font-weight: 500; opacity: 0.7; white-space: nowrap; }
+
+/* v1.11.0: greyed "Coming soon" tiles (same place as the real tile). */
+.soon-tile { position: relative; }
+.soon-tile__soon { display: block; font-size: 9px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--muted, #5b6776); line-height: 1; margin-top: 1px; }
+button.soon-tile:disabled { cursor: default; }
+
+/* v1.11.0: eight coach tiles (some greyed) must not stack into a tall column on the iPad header: 3 per row, compact,
+   on their own line (bell + sync wrap below), so the Coach Mode badge keeps its width. */
+@media (min-width: 701px) {
+  .count-stack--coach .count-stack__row { flex-wrap: wrap; justify-content: center; row-gap: 6px; max-width: 300px; }
+  .count-stack--coach .coach-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; flex: 0 0 100%; width: 100%; }
+  .count-stack--coach .coach-tools .office-btn { padding: 3px 5px; font-size: 12.5px; min-height: 36px; justify-content: center; white-space: nowrap; }
+  .coach-tools .soon-tile { flex-wrap: wrap; gap: 0 4px; line-height: 1.05; align-content: center; }
+  .coach-tools .soon-tile .soon-tile__soon { flex-basis: 100%; text-align: center; margin: 0; }
+  .coach-tools .office-btn__label { display: inline; }
+}
+@media (orientation: landscape) and (min-width: 701px) and (max-width: 1100px) {
+  .topbar.topbar--coach-on .count-stack--coach .count-stack__row { max-width: 316px; }
+  .topbar.topbar--coach-on .count-stack--coach .coach-tools .office-btn { font-size: 11.5px; padding: 3px 3px; gap: 3px; height: auto; min-height: 36px; }
+  .topbar.topbar--coach-on .coach-mode-btn__text b { font-size: 16px; }
+  .topbar.topbar--coach-on .coach-mode-btn { padding: 8px 12px; gap: 8px; }
+}
+
+/* v1.11.2 (Gabe t265u): compact header + student cards on iPad (phones keep their own layout in phone.css).
+   Bell sized like the Synced pill; "X of N present" pill, Add student and the cards shorter. Tap targets stay >= 44px
+   (invisible ::before / ::after padding on the small controls). */
+@media (min-width: 701px) {
+  .topbar { padding-top: 8px; padding-bottom: 4px; }
+  .topbar .count-stack, .topbar .count-stack--coach { gap: 4px; }
+  .topbar .present-box { height: 30px; line-height: 30px; min-width: 128px; padding: 0 10px; border-radius: 7px; font-size: 12px; }
+  .topbar .present-box b { font-size: 19px; }
+  .topbar .msg-bell { width: 28px; height: 28px; border-radius: 14px; }
+  .topbar .msg-bell svg { width: 15px; height: 15px; }
+  .topbar .msg-bell::before { content: ''; position: absolute; inset: -8px; border-radius: 50%; }
+  .topbar .btn-add-student, .tabsrow .btn-add-student, .count-stack--coach .btn-add-student { height: 36px; min-width: 190px; font-size: 15px; margin-top: 0; }
+  .tabsrow { padding-top: 0; padding-bottom: 0; }
+  /* cards */
+  .card { padding: 3px 3px 0; }
+  .card__photo { aspect-ratio: 8 / 5; }
+  .card__meta { padding: 2px 2px 3px; gap: 1px; }
+  .card__row { min-height: 30px; gap: 5px; }
+  .card__icons .gear { width: 28px; height: 28px; }
+  .card__icons .gear::before { inset: -8px; }
+  .roster { row-gap: 8px; }
+}
+@media (min-width: 701px) {
+  /* v1.11.2: the Student/Coach Mode badge was the tallest thing in the header row */
+  .topbar.topbar--coach-on .coach-mode-btn, .topbar .coach-mode-btn { padding-top: 4px; padding-bottom: 4px; min-height: 0; }
+  .topbar--coach-on .coach-mode-btn__text b, .topbar .coach-mode-btn__text b { font-size: 20px; }
+  .topbar--coach-on .coach-mode-btn__text small, .topbar .coach-mode-btn__text small { font-size: 11px; }
+  .card__row .tenure { padding: 0 6px 0 5px; gap: 3px; }
+  .card__row { gap: 3px; }
+}

@@ -1,0 +1,104 @@
+.mima-admin-filter-fields > .mima-admin-enrollment-spot-filter {
+  align-self: end;
+  margin: 0;
+  padding: 0 6px;
+  border: 0;
+}
+.mima-admin-enrollment-status { position: relative; align-self: end; }
+.mima-admin .mima-admin-enrollment-status summary { background: white; border-color: #a7b8c9; }
+.mima-admin-enrollment-status .mima-admin-filter-checks {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 4px);
+  z-index: 2;
+  display: grid;
+  width: min(260px, calc(100vw - 56px));
+  padding: 6px 12px;
+  border: 1px solid #a7b8c9;
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 8px 18px #182e402e;
+}
+.mima-admin .mima-admin-enrollment-status[open] > .mima-admin-filter-checks { border: 1px solid #a7b8c9; }
+.mima-admin-enrollment-table { overflow-x: auto; margin-bottom: 12px; }
+.mima-admin-enrollment-table table { min-width: 960px; }
+.mima-admin .mima-admin-enrollment-sort {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  font-weight: 700;
+  text-align: left;
+}
+.mima-admin-enrollment-sort span { color: #596e81; }
+.mima-admin-enrollment-table th[aria-sort] .mima-admin-enrollment-sort { color: #155985; }
+.mima-admin-enrollment-table th, .mima-admin-enrollment-table td { padding: 8px; }
+
+.mima-admin-enrollment-table tbody tr { cursor: pointer; }
+
+.mima-admin-enrollment-chip { color: #323d4e; white-space: normal; }
+.mima-admin-enrollment-raw-status { display: block; margin-top: 3px; font-size: 0.8rem; color: #526477; }
+.mima-admin-enrollment-card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 6px; }
+.mima-admin-enrollment-card-meta .mima-admin-enrollment-raw-status { display: inline; margin-top: 0; }
+.mima-admin-enrollment-dates { font-size: 0.85rem; color: #526477; }
+.mima-admin-enrollment-ref { display: block; margin-top: 3px; font-size: 0.8rem; font-weight: 400; color: #526477; overflow-wrap: anywhere; }
+.mima-admin-enrollment-card-meta .mima-admin-enrollment-ref { display: inline; margin-top: 0; }
+.mima-admin-enrollment-ref-code { font-variant-numeric: tabular-nums; font-weight: 600; color: #323d4e; letter-spacing: 0.02em; }
+/* Table only: keep the record id on one line (easier to read back); the table's own scroll container takes the width.
+   Cards keep wrapping so a narrow phone never overflows. */
+.mima-admin-enrollment-table .mima-admin-enrollment-ref-code { white-space: nowrap; }
+.mima-admin-enrollment-chip[data-tone="0"] { color: #165634; background: #d8f3e1; }
+.mima-admin-enrollment-chip[data-tone="1"] { color: #694300; background: #ffefba; }
+.mima-admin-enrollment-chip[data-tone="2"] { color: #89232e; background: #ffdde0; }
+.mima-admin-enrollment-chip[data-tone="3"] { color: #78390d; background: #ffe4d1; }
+.mima-admin-enrollment-chip[data-tone="4"] { color: #244a87; background: #dce9ff; }
+.mima-admin-enrollment-chip[data-tone="5"] { color: #593080; background: #eee1ff; }
+.mima-admin-enrollment-chip[data-tone="6"] { color: #384453; background: #e6ebf1; }
+.mima-admin-enrollment-cards, .mima-admin-filter-fields > .mima-admin-enrollment-touch-sort { display: none; }
+.mima-admin-enrollment-card { padding: 12px 16px; }
+.mima-admin-enrollment-card details { margin-top: 12px; }
+.mima-admin-enrollment-card dl, .mima-admin-student-dates dl { display: grid; grid-template-columns: minmax(108px, auto) 1fr; gap: 6px 10px; margin: 8px 0; }
+.mima-admin-enrollment-card dd, .mima-admin-student-dates dd { margin: 0; }
+
+.mima-admin-enrollment-person-cell {
+  min-width: 220px;
+  font-weight: 400;
+}
+.mima-admin-enrollment-person { margin-bottom: 8px; }
+.mima-admin-enrollment-person h3 { margin: 0; }
+.mima-admin-enrollment-person-cell .mima-admin-link,
+.mima-admin-enrollment-person .mima-admin-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 0;
+  font-weight: 600;
+}
+.mima-admin-enrollment-person-cell .person-line__since,
+.mima-admin-enrollment-person .person-line__since {
+  font-size: 0.875rem;
+  line-height: 1.3;
+  color: #526477;
+}
+
+@media (max-width: 600px), (pointer: coarse) and (max-height: 500px) {
+  .mima-admin-enrollment-table { display: none; }
+  .mima-admin-filter-fields > .mima-admin-enrollment-touch-sort { display: grid; }
+  .mima-admin-enrollment-cards { display: grid; gap: 10px; margin-bottom: 12px; }
+  .mima-admin-enrollment-card h3, .mima-admin-student-card h3 { font-size: 1.2rem; }
+  .mima-admin-student-directory { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .mima-admin-filter-fields > .mima-admin-enrollment-spot-filter,
+  .mima-admin-enrollment-status { align-self: start; }
+  .mima-admin .mima-admin-enrollment-status .mima-admin-filter-checks {
+    position: static;
+    width: auto;
+    margin-top: 4px;
+    box-shadow: none;
+  }
+}

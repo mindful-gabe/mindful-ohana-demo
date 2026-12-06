@@ -1,0 +1,1459 @@
+[
+ {
+  "step": "classInfo",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "https://api.airtable.com/v0/appDemohSDeqkOvhL/tblDemoSCRuFZWgTH?filterByFormula=OR%28RECORD_ID%28%29%3D%27recDemoixXtlpeFhy%27%2CRECORD_ID%28%29%3D%27recDemonFwtvECYya%27%29&pageSize=100&returnFieldsByFieldId=true&fields%5B%5D=fldDemoTlTjehkjWX&fields%5B%5D=fldDemoYDZxEDuULF&fields%5B%5D=fldDemogACBpmIYPe&fields%5B%5D=fldDemoVjQSTgbQeO"
+   }
+  ],
+  "result": {
+   "map": [
+    [
+     "recDemoixXtlpeFhy",
+     {
+      "name": "a-kjWX",
+      "simpleName": "t-uULF",
+      "day": "5yrs",
+      "active": "7"
+     }
+    ],
+    [
+     "recDemonFwtvECYya",
+     {
+      "name": "2026-11-16",
+      "simpleName": "recDemoXeYncIeMWV",
+      "day": "7",
+      "active": "5yrs"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "step": "studentCounts",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "https://api.airtable.com/v0/appDemohSDeqkOvhL/tblDemoYbCKcAQWGf?filterByFormula=OR%28RECORD_ID%28%29%3D%27recDemoSEATCbMNds%27%2CRECORD_ID%28%29%3D%27recDemozlAHLGvIOC%27%29&pageSize=100&returnFieldsByFieldId=true&fields%5B%5D=fldDemomFWQdVcUKF"
+   }
+  ],
+  "result": {
+   "map": [
+    [
+     "recDemozlAHLGvIOC",
+     7
+    ]
+   ]
+  }
+ },
+ {
+  "step": "studentFacts",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "https://api.airtable.com/v0/appDemohSDeqkOvhL/tblDemoYbCKcAQWGf?filterByFormula=OR%28RECORD_ID%28%29%3D%27recDemoSEATCbMNds%27%2CRECORD_ID%28%29%3D%27recDemozlAHLGvIOC%27%29&pageSize=100&returnFieldsByFieldId=true&fields%5B%5D=fldDemomFWQdVcUKF&fields%5B%5D=fldDemokNhkQNPExl&fields%5B%5D=fldDemoglMadgfDDS&fields%5B%5D=fldDemoXHhJxXOYZf"
+   }
+  ],
+  "result": {
+   "map": [
+    [
+     "recDemoSEATCbMNds",
+     {
+      "presents60Any": null,
+      "startedOn": null
+     }
+    ],
+    [
+     "recDemozlAHLGvIOC",
+     {
+      "presents60Any": 7,
+      "startedOn": null
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "step": "attendanceRow",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "https://api.airtable.com/v0/appDemohSDeqkOvhL/tblDemoBtlcYXsjdg?filterByFormula=RECORD_ID%28%29%3D%27recDemoxmVKPYEoVK%27&pageSize=100&returnFieldsByFieldId=true&fields%5B%5D=fldDemoGnUMhzyagw&fields%5B%5D=fldDemoRJZCnyniBR&fields%5B%5D=fldDemokyOGSvrdpy&fields%5B%5D=fldDemoNGvSZjUkeG&fields%5B%5D=fldDemoFUVCIYeraR&fields%5B%5D=fldDemoQcwuFVMfVf&fields%5B%5D=fldDemolmLvtfqmVI&fields%5B%5D=fldDemokSSEJJpvpt&fields%5B%5D=fldDemorSfWeITcDx&fields%5B%5D=fldDemokhjzjzRaPH&fields%5B%5D=fldDemoEONaThXVmm&fields%5B%5D=fldDemovHFTpZsbKZ&fields%5B%5D=fldDemotvAQmBPRvs&fields%5B%5D=fldDemowxTgOzAwhL&fields%5B%5D=fldDemoZHoykdiCNX"
+   }
+  ],
+  "result": {
+   "id": "recDemoxmVKPYEoVK",
+   "createdTime": "2026-11-16T00:00:00.000Z",
+   "fields": {
+    "fldDemoGnUMhzyagw": "t-yagw",
+    "fldDemoRJZCnyniBR": [
+     {
+      "id": "att000000000001",
+      "url": "https://example.invalid/p.jpg",
+      "filename": "p.jpg"
+     }
+    ],
+    "fldDemokyOGSvrdpy": [
+     "a-rdpy"
+    ],
+    "fldDemoNGvSZjUkeG": true,
+    "fldDemoFUVCIYeraR": true,
+    "fldDemoQcwuFVMfVf": 7,
+    "fldDemolmLvtfqmVI": true,
+    "fldDemokSSEJJpvpt": "5yrs",
+    "fldDemorSfWeITcDx": [
+     {
+      "id": "att000000000001",
+      "url": "https://example.invalid/p.jpg",
+      "filename": "p.jpg"
+     }
+    ],
+    "fldDemokhjzjzRaPH": [
+     "recDemoXeYncIeMWV"
+    ],
+    "fldDemoEONaThXVmm": "2026-11-16",
+    "fldDemovHFTpZsbKZ": [
+     "a-sbKZ"
+    ],
+    "fldDemotvAQmBPRvs": [
+     "recDemoXeYncIeMWV"
+    ],
+    "fldDemowxTgOzAwhL": [
+     {
+      "id": "att000000000001",
+      "url": "https://example.invalid/p.jpg",
+      "filename": "p.jpg"
+     }
+    ],
+    "fldDemoZHoykdiCNX": [
+     {
+      "id": "att000000000001",
+      "url": "https://example.invalid/p.jpg",
+      "filename": "p.jpg"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "step": "studentRecord",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "https://api.airtable.com/v0/appDemohSDeqkOvhL/tblDemoYbCKcAQWGf?filterByFormula=RECORD_ID%28%29%3D%27recDemoSEATCbMNds%27&pageSize=100&returnFieldsByFieldId=true&fields%5B%5D=fldDemoanOklPBrtX&fields%5B%5D=fldDemoGBkxrkzESK&fields%5B%5D=fldDemotSFyTotrZn"
+   }
+  ],
+  "result": {
+   "id": "recDemoSEATCbMNds",
+   "createdTime": "2026-11-16T00:00:00.000Z",
+   "fields": {
+    "fldDemoanOklPBrtX": [
+     {
+      "id": "att000000000001",
+      "url": "https://example.invalid/p.jpg",
+      "filename": "p.jpg"
+     }
+    ],
+    "fldDemoGBkxrkzESK": "5yrs",
+    "fldDemotSFyTotrZn": "t-trZn"
+   }
+  }
+ },
+ {
+  "step": "enrollmentRecords",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "https://api.airtable.com/v0/appDemohSDeqkOvhL/tblDemouxUHCNlnbX?filterByFormula=RECORD_ID%28%29%3D%27recDemoLCVepbUxbz%27&pageSize=100&returnFieldsByFieldId=true&fields%5B%5D=fldDemoeFWHxbNLBq&fields%5B%5D=fldDemoqJSITiVjfF&fields%5B%5D=fldDemomgEDiquecf&fields%5B%5D=fldDemoJDzLfbHsfn&fields%5B%5D=fldDemoSEXBISaUKt"
+   }
+  ],
+  "result": [
+   {
+    "id": "recDemoLCVepbUxbz",
+    "createdTime": "2026-11-16T00:00:00.000Z",
+    "fields": {
+     "fldDemoeFWHxbNLBq": true,
+     "fldDemoqJSITiVjfF": "2026-11-16",
+     "fldDemomgEDiquecf": "2026-11-16",
+     "fldDemoJDzLfbHsfn": "5yrs",
+     "fldDemoSEXBISaUKt": [
+      "recDemoXeYncIeMWV"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "step": "studentRows",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "https://api.airtable.com/v0/appDemohSDeqkOvhL/tblDemoBtlcYXsjdg?filterByFormula=AND%28FIND%28%22Kai+Sample%22%2C+ARRAYJOIN%28%7Bstudent_linked%7D%29%29%2C+OR%28IS_AFTER%28%7Battendance_date%7D%2C+DATEADD%28TODAY%28%29%2C+-61%2C+%27days%27%29%29%2C+%7Bpresent_yes_no%7D%29%29&pageSize=100&returnFieldsByFieldId=true&fields%5B%5D=fldDemoGnUMhzyagw&fields%5B%5D=fldDemoRJZCnyniBR&fields%5B%5D=fldDemokyOGSvrdpy&fields%5B%5D=fldDemoNGvSZjUkeG&fields%5B%5D=fldDemorSfWeITcDx&fields%5B%5D=fldDemovHFTpZsbKZ&fields%5B%5D=fldDemokhjzjzRaPH&fields%5B%5D=fldDemoZHoykdiCNX"
+   }
+  ],
+  "result": {
+   "records": [
+    {
+     "id": "recDemowHMwUrEzTu",
+     "createdTime": "2026-11-16T00:00:00.000Z",
+     "fields": {
+      "fldDemoGnUMhzyagw": "2026-11-16",
+      "fldDemoRJZCnyniBR": [
+       {
+        "id": "att000000000001",
+        "url": "https://example.invalid/p.jpg",
+        "filename": "p.jpg"
+       }
+      ],
+      "fldDemokyOGSvrdpy": [
+       "a-rdpy"
+      ],
+      "fldDemoNGvSZjUkeG": "5yrs",
+      "fldDemorSfWeITcDx": [
+       {
+        "id": "att000000000001",
+        "url": "https://example.invalid/p.jpg",
+        "filename": "p.jpg"
+       }
+      ],
+      "fldDemovHFTpZsbKZ": [
+       "a-sbKZ"
+      ],
+      "fldDemokhjzjzRaPH": [
+       "recDemoXeYncIeMWV"
+      ],
+      "fldDemoZHoykdiCNX": [
+       {
+        "id": "att000000000001",
+        "url": "https://example.invalid/p.jpg",
+        "filename": "p.jpg"
+       }
+      ]
+     }
+    },
+    {
+     "id": "recDemoleBFONCBXM",
+     "createdTime": "2026-11-16T00:00:00.000Z",
+     "fields": {
+      "fldDemoGnUMhzyagw": "2026-11-16",
+      "fldDemoRJZCnyniBR": [
+       {
+        "id": "att000000000001",
+        "url": "https://example.invalid/p.jpg",
+        "filename": "p.jpg"
+       }
+      ],
+      "fldDemokyOGSvrdpy": [
+       "a-rdpy"
+      ],
+      "fldDemoNGvSZjUkeG": "5yrs",
+      "fldDemorSfWeITcDx": [
+       {
+        "id": "att000000000001",
+        "url": "https://example.invalid/p.jpg",
+        "filename": "p.jpg"
+       }
+      ],
+      "fldDemovHFTpZsbKZ": [
+       "a-sbKZ"
+      ],
+      "fldDemokhjzjzRaPH": [
+       "recDemoXeYncIeMWV"
+      ],
+      "fldDemoZHoykdiCNX": [
+       {
+        "id": "att000000000001",
+        "url": "https://example.invalid/p.jpg",
+        "filename": "p.jpg"
+       }
+      ]
+     }
+    }
+   ],
+   "complete": true,
+   "tagged": 0
+  }
+ },
+ {
+  "step": "rosterWindowRows",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "https://api.airtable.com/v0/appDemohSDeqkOvhL/tblDemoBtlcYXsjdg?filterByFormula=AND%28IS_AFTER%28%7Battendance_date%7D%2C+DATEADD%28TODAY%28%29%2C+-61%2C+%27days%27%29%29%2C+OR%28FIND%28%22Kai+Sample%22%2C+ARRAYJOIN%28%7Bstudent_linked%7D%29%29%2C+FIND%28%22Lani+Example%22%2C+ARRAYJOIN%28%7Bstudent_linked%7D%29%29%29%29&pageSize=100&returnFieldsByFieldId=true&fields%5B%5D=fldDemoGnUMhzyagw&fields%5B%5D=fldDemoRJZCnyniBR&fields%5B%5D=fldDemokyOGSvrdpy&fields%5B%5D=fldDemoNGvSZjUkeG&fields%5B%5D=fldDemorSfWeITcDx&fields%5B%5D=fldDemovHFTpZsbKZ&fields%5B%5D=fldDemokhjzjzRaPH&fields%5B%5D=fldDemoZHoykdiCNX"
+   }
+  ],
+  "result": {
+   "records": [
+    {
+     "id": "recDemowHMwUrEzTu",
+     "createdTime": "2026-11-16T00:00:00.000Z",
+     "fields": {
+      "fldDemoGnUMhzyagw": "2026-11-16",
+      "fldDemoRJZCnyniBR": [
+       {
+        "id": "att000000000001",
+        "url": "https://example.invalid/p.jpg",
+        "filename": "p.jpg"
+       }
+      ],
+      "fldDemokyOGSvrdpy": [
+       "a-rdpy"
+      ],
+      "fldDemoNGvSZjUkeG": "5yrs",
+      "fldDemorSfWeITcDx": [
+       {
+        "id": "att000000000001",
+        "url": "https://example.invalid/p.jpg",
+        "filename": "p.jpg"
+       }
+      ],
+      "fldDemovHFTpZsbKZ": [
+       "a-sbKZ"
+      ],
+      "fldDemokhjzjzRaPH": [
+       "recDemoXeYncIeMWV"
+      ],
+      "fldDemoZHoykdiCNX": [
+       {
+        "id": "att000000000001",
+        "url": "https://example.invalid/p.jpg",
+        "filename": "p.jpg"
+       }
+      ]
+     }
+    },
+    {
+     "id": "recDemoleBFONCBXM",
+     "createdTime": "2026-11-16T00:00:00.000Z",
+     "fields": {
+      "fldDemoGnUMhzyagw": "2026-11-16",
+      "fldDemoRJZCnyniBR": [
+       {
+        "id": "att000000000001",
+        "url": "https://example.invalid/p.jpg",
+        "filename": "p.jpg"
+       }
+      ],
+      "fldDemokyOGSvrdpy": [
+       "a-rdpy"
+      ],
+      "fldDemoNGvSZjUkeG": "5yrs",
+      "fldDemorSfWeITcDx": [
+       {
+        "id": "att000000000001",
+        "url": "https://example.invalid/p.jpg",
+        "filename": "p.jpg"
+       }
+      ],
+      "fldDemovHFTpZsbKZ": [
+       "a-sbKZ"
+      ],
+      "fldDemokhjzjzRaPH": [
+       "recDemoXeYncIeMWV"
+      ],
+      "fldDemoZHoykdiCNX": [
+       {
+        "id": "att000000000001",
+        "url": "https://example.invalid/p.jpg",
+        "filename": "p.jpg"
+       }
+      ]
+     }
+    }
+   ],
+   "complete": true
+  }
+ },
+ {
+  "step": "historicalCount",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "https://api.airtable.com/v0/appDemohSDeqkOvhL/tblDemopToUGowiRc?filterByFormula=AND%28FIND%28%22Kai+Sample%22%2C+ARRAYJOIN%28%7Bstudent_linked%7D%29%29%2C+OR%28%7Battendance_code%7D%3D%22Present%22%2C+%7Battendance_code%7D%3D%22CREDIT%22%29%29&pageSize=100&returnFieldsByFieldId=true&fields%5B%5D=fldDemoGgYbuiFlAW&fields%5B%5D=fldDemoRgDsHcmmOs&fields%5B%5D=fldDemoHhOcsNpTnZ"
+   }
+  ],
+  "result": 0
+ },
+ {
+  "step": "listByDate",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "https://api.airtable.com/v0/appDemohSDeqkOvhL/tblDemoBtlcYXsjdg?filterByFormula=DATETIME_FORMAT%28%7Battendance_date%7D%2C+%27YYYY-MM-DD%27%29+%3D+%272026-11-16%27&pageSize=100&returnFieldsByFieldId=true&fields%5B%5D=fldDemoGnUMhzyagw&fields%5B%5D=fldDemoRJZCnyniBR&fields%5B%5D=fldDemokyOGSvrdpy&fields%5B%5D=fldDemoNGvSZjUkeG&fields%5B%5D=fldDemoFUVCIYeraR&fields%5B%5D=fldDemoQcwuFVMfVf&fields%5B%5D=fldDemolmLvtfqmVI&fields%5B%5D=fldDemokSSEJJpvpt&fields%5B%5D=fldDemorSfWeITcDx&fields%5B%5D=fldDemokhjzjzRaPH&fields%5B%5D=fldDemoEONaThXVmm&fields%5B%5D=fldDemovHFTpZsbKZ&fields%5B%5D=fldDemotvAQmBPRvs&fields%5B%5D=fldDemowxTgOzAwhL&fields%5B%5D=fldDemoZHoykdiCNX"
+   }
+  ],
+  "result": [
+   {
+    "id": "recDemowHMwUrEzTu",
+    "createdTime": "2026-11-16T00:00:00.000Z",
+    "fields": {
+     "fldDemoGnUMhzyagw": "2026-11-16",
+     "fldDemoRJZCnyniBR": [
+      {
+       "id": "att000000000001",
+       "url": "https://example.invalid/p.jpg",
+       "filename": "p.jpg"
+      }
+     ],
+     "fldDemokyOGSvrdpy": [
+      "a-rdpy"
+     ],
+     "fldDemoNGvSZjUkeG": "5yrs",
+     "fldDemoFUVCIYeraR": "5yrs",
+     "fldDemoQcwuFVMfVf": 7,
+     "fldDemolmLvtfqmVI": "5yrs",
+     "fldDemokSSEJJpvpt": true,
+     "fldDemorSfWeITcDx": [
+      {
+       "id": "att000000000001",
+       "url": "https://example.invalid/p.jpg",
+       "filename": "p.jpg"
+      }
+     ],
+     "fldDemokhjzjzRaPH": [
+      "recDemoXeYncIeMWV"
+     ],
+     "fldDemoEONaThXVmm": "t-XVmm",
+     "fldDemovHFTpZsbKZ": [
+      "a-sbKZ"
+     ],
+     "fldDemotvAQmBPRvs": [
+      "recDemoXeYncIeMWV"
+     ],
+     "fldDemowxTgOzAwhL": [
+      {
+       "id": "att000000000001",
+       "url": "https://example.invalid/p.jpg",
+       "filename": "p.jpg"
+      }
+     ],
+     "fldDemoZHoykdiCNX": [
+      {
+       "id": "att000000000001",
+       "url": "https://example.invalid/p.jpg",
+       "filename": "p.jpg"
+      }
+     ]
+    }
+   },
+   {
+    "id": "recDemoleBFONCBXM",
+    "createdTime": "2026-11-16T00:00:00.000Z",
+    "fields": {
+     "fldDemoGnUMhzyagw": "2026-11-16",
+     "fldDemoRJZCnyniBR": [
+      {
+       "id": "att000000000001",
+       "url": "https://example.invalid/p.jpg",
+       "filename": "p.jpg"
+      }
+     ],
+     "fldDemokyOGSvrdpy": [
+      "a-rdpy"
+     ],
+     "fldDemoNGvSZjUkeG": "5yrs",
+     "fldDemoFUVCIYeraR": "5yrs",
+     "fldDemoQcwuFVMfVf": 7,
+     "fldDemolmLvtfqmVI": "5yrs",
+     "fldDemokSSEJJpvpt": true,
+     "fldDemorSfWeITcDx": [
+      {
+       "id": "att000000000001",
+       "url": "https://example.invalid/p.jpg",
+       "filename": "p.jpg"
+      }
+     ],
+     "fldDemokhjzjzRaPH": [
+      "recDemoXeYncIeMWV"
+     ],
+     "fldDemoEONaThXVmm": "t-XVmm",
+     "fldDemovHFTpZsbKZ": [
+      "a-sbKZ"
+     ],
+     "fldDemotvAQmBPRvs": [
+      "recDemoXeYncIeMWV"
+     ],
+     "fldDemowxTgOzAwhL": [
+      {
+       "id": "att000000000001",
+       "url": "https://example.invalid/p.jpg",
+       "filename": "p.jpg"
+      }
+     ],
+     "fldDemoZHoykdiCNX": [
+      {
+       "id": "att000000000001",
+       "url": "https://example.invalid/p.jpg",
+       "filename": "p.jpg"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "step": "patchAttendance",
+  "calls": [
+   {
+    "method": "PATCH",
+    "url": "https://api.airtable.com/v0/appDemohSDeqkOvhL/tblDemoBtlcYXsjdg/recDemoxmVKPYEoVK",
+    "body": {
+     "fields": {
+      "fldDemoRJZCnyniBR": true,
+      "fldDemokyOGSvrdpy": false
+     },
+     "typecast": false,
+     "returnFieldsByFieldId": true
+    }
+   }
+  ],
+  "result": {
+   "id": "recDemoxmVKPYEoVK",
+   "fields": {
+    "fldDemoRJZCnyniBR": true,
+    "fldDemokyOGSvrdpy": false
+   }
+  }
+ },
+ {
+  "step": "hideAttendance",
+  "calls": [
+   {
+    "method": "PATCH",
+    "url": "https://api.airtable.com/v0/appDemohSDeqkOvhL/tblDemoBtlcYXsjdg/recDemoxmVKPYEoVK",
+    "body": {
+     "fields": {
+      "fldDemorSfWeITcDx": "Hidden by Coach"
+     },
+     "typecast": false,
+     "returnFieldsByFieldId": true
+    }
+   }
+  ],
+  "result": {
+   "id": "recDemoxmVKPYEoVK",
+   "fields": {
+    "fldDemorSfWeITcDx": "Hidden by Coach"
+   }
+  }
+ },
+ {
+  "step": "searchStudents",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "https://api.airtable.com/v0/appDemohSDeqkOvhL/tblDemoYbCKcAQWGf?filterByFormula=AND%28OR%28FIND%28%22ka%22%2C+LOWER%28%7Bfirst_name%7D%26%22%22%29%29%3D1%2C+FIND%28%22ka%22%2C+LOWER%28%7Blast_name%7D%26%22%22%29%29%3D1%29%2C+OR%28%7Benrolled%3F%7D%26%22%22+%3D+%22yes%22%2C+FIND%28%22drop-in+student%22%2C+LOWER%28%7Btype_student_or_prospect%7D%26%22%22%29%29%2C+FIND%28%22changing_class_schedule%22%2C+LOWER%28%7Btype_student_or_prospect%7D%26%22%22%29%29%2C+FIND%28%22parent%22%2C+LOWER%28%7Btype_student_or_prospect%7D%26%22%22%29%29%2C+FIND%28%22staff%2Fadvisor%22%2C+LOWER%28%7Btype_student_or_prospect%7D%26%22%22%29%29%29%29&pageSize=25&maxRecords=25&returnFieldsByFieldId=true&sort%5B0%5D%5Bfield%5D=student&fields%5B%5D=fldDemoanOklPBrtX&fields%5B%5D=fldDemoGBkxrkzESK&fields%5B%5D=fldDemoDfDwqWDFou&fields%5B%5D=fldDemotSFyTotrZn&fields%5B%5D=fldDemohdbCjvlnYN&fields%5B%5D=fldDemoOpchgloHXk&fields%5B%5D=fldDemoWdXjjjACku&fields%5B%5D=fldDemoKTfdDOUabq&fields%5B%5D=fldDemoqgPSAYIuoQ&fields%5B%5D=fldDemokNhkQNPExl&fields%5B%5D=fldDemoglMadgfDDS&fields%5B%5D=fldDemoXHhJxXOYZf&fields%5B%5D=fldDemoLYmoHsCiGR"
+   }
+  ],
+  "result": [
+   {
+    "id": "recDemowHMwUrEzTu",
+    "createdTime": "2026-11-16T00:00:00.000Z",
+    "fields": {
+     "fldDemoanOklPBrtX": "2026-11-16",
+     "fldDemoGBkxrkzESK": [
+      "recDemoXeYncIeMWV"
+     ],
+     "fldDemoDfDwqWDFou": "t-DFou",
+     "fldDemotSFyTotrZn": 7,
+     "fldDemohdbCjvlnYN": [
+      "recDemoXeYncIeMWV"
+     ],
+     "fldDemoOpchgloHXk": "2026-11-16",
+     "fldDemoWdXjjjACku": "t-ACku",
+     "fldDemoKTfdDOUabq": [
+      {
+       "id": "att000000000001",
+       "url": "https://example.invalid/p.jpg",
+       "filename": "p.jpg"
+      }
+     ],
+     "fldDemoqgPSAYIuoQ": "t-IuoQ",
+     "fldDemokNhkQNPExl": "5yrs",
+     "fldDemoglMadgfDDS": 7,
+     "fldDemoXHhJxXOYZf": [
+      "recDemoXeYncIeMWV"
+     ],
+     "fldDemoLYmoHsCiGR": 7
+    }
+   },
+   {
+    "id": "recDemoleBFONCBXM",
+    "createdTime": "2026-11-16T00:00:00.000Z",
+    "fields": {
+     "fldDemoanOklPBrtX": "2026-11-16",
+     "fldDemoGBkxrkzESK": [
+      "recDemoXeYncIeMWV"
+     ],
+     "fldDemoDfDwqWDFou": "t-DFou",
+     "fldDemotSFyTotrZn": 7,
+     "fldDemohdbCjvlnYN": [
+      "recDemoXeYncIeMWV"
+     ],
+     "fldDemoOpchgloHXk": "2026-11-16",
+     "fldDemoWdXjjjACku": "t-ACku",
+     "fldDemoKTfdDOUabq": [
+      {
+       "id": "att000000000001",
+       "url": "https://example.invalid/p.jpg",
+       "filename": "p.jpg"
+      }
+     ],
+     "fldDemoqgPSAYIuoQ": "t-IuoQ",
+     "fldDemokNhkQNPExl": "5yrs",
+     "fldDemoglMadgfDDS": 7,
+     "fldDemoXHhJxXOYZf": [
+      "recDemoXeYncIeMWV"
+     ],
+     "fldDemoLYmoHsCiGR": 7
+    }
+   }
+  ]
+ },
+ {
+  "step": "uploadMainPhoto",
+  "calls": [
+   {
+    "method": "POST",
+    "url": "https://content.airtable.com/v0/appDemohSDeqkOvhL/recDemoSEATCbMNds/fldDemotSFyTotrZn/uploadAttachment",
+    "body": {
+     "contentType": "image/jpeg",
+     "file": "AAAA",
+     "filename": "kai.jpg"
+    }
+   }
+  ],
+  "result": {
+   "id": "att000000000009",
+   "url": "https://example.invalid/new.jpg",
+   "filename": "new.jpg"
+  }
+ },
+ {
+  "step": "recordExistsStudent",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "https://api.airtable.com/v0/appDemohSDeqkOvhL/tblDemoYbCKcAQWGf?filterByFormula=RECORD_ID%28%29%3D%27recDemoSEATCbMNds%27&pageSize=1&maxRecords=1&returnFieldsByFieldId=true&fields%5B%5D=fldDemoanOklPBrtX"
+   }
+  ],
+  "result": true
+ },
+ {
+  "step": "recordExistsClass",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "https://api.airtable.com/v0/appDemohSDeqkOvhL/tblDemoSCRuFZWgTH?filterByFormula=RECORD_ID%28%29%3D%27recDemoixXtlpeFhy%27&pageSize=1&maxRecords=1&returnFieldsByFieldId=true"
+   }
+  ],
+  "result": true
+ },
+ {
+  "step": "setStudent",
+  "calls": [
+   {
+    "method": "PATCH",
+    "url": "https://api.airtable.com/v0/appDemohSDeqkOvhL/tblDemoBtlcYXsjdg/recDemoxmVKPYEoVK",
+    "body": {
+     "fields": {
+      "fldDemoNGvSZjUkeG": [
+       "recDemozlAHLGvIOC"
+      ]
+     },
+     "typecast": false,
+     "returnFieldsByFieldId": true
+    }
+   }
+  ],
+  "result": {
+   "id": "recDemoxmVKPYEoVK",
+   "fields": {
+    "fldDemoNGvSZjUkeG": [
+     "recDemozlAHLGvIOC"
+    ]
+   }
+  }
+ },
+ {
+  "step": "createWalkIn",
+  "calls": [
+   {
+    "method": "POST",
+    "url": "https://api.airtable.com/v0/appDemohSDeqkOvhL/tblDemoBtlcYXsjdg",
+    "body": {
+     "fields": {
+      "fldDemoNGvSZjUkeG": [
+       "recDemoSEATCbMNds"
+      ],
+      "fldDemovHFTpZsbKZ": [
+       "recDemoixXtlpeFhy"
+      ],
+      "fldDemoGnUMhzyagw": "2026-11-16",
+      "fldDemorSfWeITcDx": "Make Up",
+      "fldDemoRJZCnyniBR": true,
+      "fldDemorwnnKrMePt": "student",
+      "fldDemoEhFWQwRpqt": "iPad Attendance App (coach walk-in)",
+      "fldDemovhGHaPsylq": "Walk-in added on the iPad by a coach on 11/16/26"
+     },
+     "typecast": false,
+     "returnFieldsByFieldId": true
+    }
+   }
+  ],
+  "result": {
+   "id": "recDemoNew0000018",
+   "createdTime": "2026-11-16T00:00:00.000Z",
+   "fields": {
+    "fldDemoNGvSZjUkeG": [
+     "recDemoSEATCbMNds"
+    ],
+    "fldDemovHFTpZsbKZ": [
+     "recDemoixXtlpeFhy"
+    ],
+    "fldDemoGnUMhzyagw": "2026-11-16",
+    "fldDemorSfWeITcDx": "Make Up",
+    "fldDemoRJZCnyniBR": true,
+    "fldDemorwnnKrMePt": "student",
+    "fldDemoEhFWQwRpqt": "iPad Attendance App (coach walk-in)",
+    "fldDemovhGHaPsylq": "Walk-in added on the iPad by a coach on 11/16/26"
+   }
+  }
+ },
+ {
+  "step": "guardiansOfStudent",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "https://api.airtable.com/v0/appDemohSDeqkOvhL/tblDemoYbCKcAQWGf/recDemoSEATCbMNds?returnFieldsByFieldId=true"
+   },
+   {
+    "method": "GET",
+    "url": "https://api.airtable.com/v0/appDemohSDeqkOvhL/tblDemoYzEzPfdHry/recDemoXeYncIeMWV?returnFieldsByFieldId=true"
+   }
+  ],
+  "result": {
+   "guardians": [
+    {
+     "name": "Guardian",
+     "phone": "2026-11-16",
+     "primary": false
+    }
+   ],
+   "pronoun": null,
+   "studentName": null
+  }
+ },
+ {
+  "step": "createNewStudent",
+  "calls": [
+   {
+    "method": "POST",
+    "url": "https://api.airtable.com/v0/appDemohSDeqkOvhL/tblDemoYbCKcAQWGf",
+    "body": {
+     "fields": {
+      "fldDemoGBkxrkzESK": "Sample",
+      "fldDemoDfDwqWDFou": "Student",
+      "fldDemoLlvEhlIoaE": "Added from iPad attendance on 11/16/26, needs admin review."
+     },
+     "typecast": false,
+     "returnFieldsByFieldId": true
+    }
+   },
+   {
+    "method": "POST",
+    "url": "https://api.airtable.com/v0/appDemohSDeqkOvhL/tblDemoYzEzPfdHry",
+    "body": {
+     "fields": {
+      "fldDemoGuUXsqqGPT": "Pat",
+      "fldDemobGQEKwlEMh": "Example",
+      "fldDemoLGGfDkUdCu": "(808) 555-0100",
+      "fldDemoBCujxVWrJU": [
+       "recDemoNew0000021"
+      ]
+     },
+     "typecast": false,
+     "returnFieldsByFieldId": true
+    }
+   },
+   {
+    "method": "POST",
+    "url": "https://api.airtable.com/v0/appDemohSDeqkOvhL/tblDemoBtlcYXsjdg",
+    "body": {
+     "fields": {
+      "fldDemoNGvSZjUkeG": [
+       "recDemoNew0000021"
+      ],
+      "fldDemovHFTpZsbKZ": [
+       "recDemoixXtlpeFhy"
+      ],
+      "fldDemoGnUMhzyagw": "2026-11-16",
+      "fldDemorSfWeITcDx": "Make Up",
+      "fldDemoRJZCnyniBR": true,
+      "fldDemorwnnKrMePt": "student",
+      "fldDemoEhFWQwRpqt": "iPad Attendance App (coach new student)",
+      "fldDemovhGHaPsylq": "New student added on the iPad by a coach on 11/16/26",
+      "fldDemoXafdymnevW": "Admin To Review"
+     },
+     "typecast": false,
+     "returnFieldsByFieldId": true
+    }
+   }
+  ],
+  "result": {
+   "studentId": "recDemoNew0000021",
+   "guardianId": "recDemoNew0000022",
+   "row": {
+    "id": "recDemoNew0000023",
+    "createdTime": "2026-11-16T00:00:00.000Z",
+    "fields": {
+     "fldDemoNGvSZjUkeG": [
+      "recDemoNew0000021"
+     ],
+     "fldDemovHFTpZsbKZ": [
+      "recDemoixXtlpeFhy"
+     ],
+     "fldDemoGnUMhzyagw": "2026-11-16",
+     "fldDemorSfWeITcDx": "Make Up",
+     "fldDemoRJZCnyniBR": true,
+     "fldDemorwnnKrMePt": "student",
+     "fldDemoEhFWQwRpqt": "iPad Attendance App (coach new student)",
+     "fldDemovhGHaPsylq": "New student added on the iPad by a coach on 11/16/26",
+     "fldDemoXafdymnevW": "Admin To Review"
+    }
+   },
+   "warnings": []
+  }
+ },
+ {
+  "step": "officeStudents",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "https://api.airtable.com/v0/appDemohSDeqkOvhL/tblDemoYbCKcAQWGf?filterByFormula=OR%28AND%28FIND%28%22active+prospect%22%2C+%7Btype_student_or_prospect%7D%26%22%22%29%2C+NOT%28FIND%28%22inactive+prospect%22%2C+%7Btype_student_or_prospect%7D%26%22%22%29%29%29%2C+FIND%28%22scheduled+prospect%22%2C+%7Btype_student_or_prospect%7D%26%22%22%29%2C+%7BTrialing%7D%2C+AND%28%7Baction_needed_by%7D%26%22%22+%21%3D+%22%22%2C+IS_BEFORE%28%7Baction_needed_by%7D%2C+DATEADD%28TODAY%28%29%2C+15%2C+%27days%27%29%29%29%2C+AND%28%7BTrial+Date%7D%26%22%22+%21%3D+%22%22%2C+IS_AFTER%28%7BTrial+Date%7D%2C+DATEADD%28TODAY%28%29%2C+-35%2C+%27days%27%29%29%29%29&pageSize=100&returnFieldsByFieldId=true&fields%5B%5D=fldDemoanOklPBrtX&fields%5B%5D=fldDemoGBkxrkzESK&fields%5B%5D=fldDemoDfDwqWDFou&fields%5B%5D=fldDemoWdXjjjACku&fields%5B%5D=fldDemohdbCjvlnYN&fields%5B%5D=fldDemoOpchgloHXk&fields%5B%5D=fldDemocfJhMgxepi&fields%5B%5D=fldDemoreanKaGmSX&fields%5B%5D=fldDemoBgPTeWAYER&fields%5B%5D=fldDemoOQqViGigBC&fields%5B%5D=fldDemoOKKOcqRzqp&fields%5B%5D=fldDemoMartlpaRAu&fields%5B%5D=fldDemoKUIYiYQvKm&fields%5B%5D=fldDemoTpWhZnqjhK&fields%5B%5D=fldDemoegAMLchREo&fields%5B%5D=fldDemoUmAcuYZJPr&fields%5B%5D=fldDemoZTYAemPPRA&fields%5B%5D=fldDemoWUMzJZahvu&fields%5B%5D=fldDemoQWacMQsCZB&fields%5B%5D=fldDemoAYecOvuVAT&fields%5B%5D=fldDemoLJnijOUpbs"
+   }
+  ],
+  "result": {
+   "records": [
+    {
+     "id": "recDemowHMwUrEzTu",
+     "createdTime": "2026-11-16T00:00:00.000Z",
+     "fields": {
+      "fldDemoanOklPBrtX": "2026-11-16",
+      "fldDemoGBkxrkzESK": [
+       "recDemoXeYncIeMWV"
+      ],
+      "fldDemoDfDwqWDFou": "t-DFou",
+      "fldDemoWdXjjjACku": "t-ACku",
+      "fldDemohdbCjvlnYN": [
+       "recDemoXeYncIeMWV"
+      ],
+      "fldDemoOpchgloHXk": "2026-11-16",
+      "fldDemocfJhMgxepi": [
+       {
+        "id": "att000000000001",
+        "url": "https://example.invalid/p.jpg",
+        "filename": "p.jpg"
+       }
+      ],
+      "fldDemoreanKaGmSX": "2026-11-16",
+      "fldDemoBgPTeWAYER": [
+       "recDemoXeYncIeMWV"
+      ],
+      "fldDemoOQqViGigBC": "5yrs",
+      "fldDemoOKKOcqRzqp": "2026-11-16",
+      "fldDemoMartlpaRAu": "t-aRAu",
+      "fldDemoKUIYiYQvKm": [
+       {
+        "id": "att000000000001",
+        "url": "https://example.invalid/p.jpg",
+        "filename": "p.jpg"
+       }
+      ],
+      "fldDemoTpWhZnqjhK": "2026-11-16",
+      "fldDemoegAMLchREo": "t-hREo",
+      "fldDemoUmAcuYZJPr": [
+       "recDemoXeYncIeMWV"
+      ],
+      "fldDemoZTYAemPPRA": 7,
+      "fldDemoWUMzJZahvu": 7,
+      "fldDemoQWacMQsCZB": "5yrs",
+      "fldDemoAYecOvuVAT": "2026-11-16",
+      "fldDemoLJnijOUpbs": [
+       "a-Upbs"
+      ]
+     }
+    },
+    {
+     "id": "recDemoleBFONCBXM",
+     "createdTime": "2026-11-16T00:00:00.000Z",
+     "fields": {
+      "fldDemoanOklPBrtX": "2026-11-16",
+      "fldDemoGBkxrkzESK": [
+       "recDemoXeYncIeMWV"
+      ],
+      "fldDemoDfDwqWDFou": "t-DFou",
+      "fldDemoWdXjjjACku": "t-ACku",
+      "fldDemohdbCjvlnYN": [
+       "recDemoXeYncIeMWV"
+      ],
+      "fldDemoOpchgloHXk": "2026-11-16",
+      "fldDemocfJhMgxepi": [
+       {
+        "id": "att000000000001",
+        "url": "https://example.invalid/p.jpg",
+        "filename": "p.jpg"
+       }
+      ],
+      "fldDemoreanKaGmSX": "2026-11-16",
+      "fldDemoBgPTeWAYER": [
+       "recDemoXeYncIeMWV"
+      ],
+      "fldDemoOQqViGigBC": "5yrs",
+      "fldDemoOKKOcqRzqp": "2026-11-16",
+      "fldDemoMartlpaRAu": "t-aRAu",
+      "fldDemoKUIYiYQvKm": [
+       {
+        "id": "att000000000001",
+        "url": "https://example.invalid/p.jpg",
+        "filename": "p.jpg"
+       }
+      ],
+      "fldDemoTpWhZnqjhK": "2026-11-16",
+      "fldDemoegAMLchREo": "t-hREo",
+      "fldDemoUmAcuYZJPr": [
+       "recDemoXeYncIeMWV"
+      ],
+      "fldDemoZTYAemPPRA": 7,
+      "fldDemoWUMzJZahvu": 7,
+      "fldDemoQWacMQsCZB": "5yrs",
+      "fldDemoAYecOvuVAT": "2026-11-16",
+      "fldDemoLJnijOUpbs": [
+       "a-Upbs"
+      ]
+     }
+    }
+   ],
+   "complete": true,
+   "tagged": 0
+  }
+ },
+ {
+  "step": "retentionStudents",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "https://api.airtable.com/v0/appDemohSDeqkOvhL/tblDemoYbCKcAQWGf?filterByFormula=%7Benrolled%3F%7D%26%22%22+%3D+%22yes%22&pageSize=100&returnFieldsByFieldId=true&fields%5B%5D=fldDemoanOklPBrtX&fields%5B%5D=fldDemoGBkxrkzESK&fields%5B%5D=fldDemoDfDwqWDFou&fields%5B%5D=fldDemoOpchgloHXk&fields%5B%5D=fldDemoLJnijOUpbs&fields%5B%5D=fldDemoLYmoHsCiGR&fields%5B%5D=fldDemomFWQdVcUKF&fields%5B%5D=fldDemovLBRBXUIwJ&fields%5B%5D=fldDemokNhkQNPExl&fields%5B%5D=fldDemoglMadgfDDS&fields%5B%5D=fldDemoXHhJxXOYZf&fields%5B%5D=fldDemoWdXjjjACku&fields%5B%5D=fldDemohdbCjvlnYN&fields%5B%5D=fldDemotSFyTotrZn"
+   }
+  ],
+  "result": {
+   "records": [
+    {
+     "id": "recDemowHMwUrEzTu",
+     "createdTime": "2026-11-16T00:00:00.000Z",
+     "fields": {
+      "fldDemoanOklPBrtX": "2026-11-16",
+      "fldDemoGBkxrkzESK": [
+       "recDemoXeYncIeMWV"
+      ],
+      "fldDemoDfDwqWDFou": "t-DFou",
+      "fldDemoOpchgloHXk": "2026-11-16",
+      "fldDemoLJnijOUpbs": [
+       "a-Upbs"
+      ],
+      "fldDemoLYmoHsCiGR": 7,
+      "fldDemomFWQdVcUKF": true,
+      "fldDemovLBRBXUIwJ": 7,
+      "fldDemokNhkQNPExl": "5yrs",
+      "fldDemoglMadgfDDS": 7,
+      "fldDemoXHhJxXOYZf": [
+       "recDemoXeYncIeMWV"
+      ],
+      "fldDemoWdXjjjACku": "t-ACku",
+      "fldDemohdbCjvlnYN": [
+       "recDemoXeYncIeMWV"
+      ],
+      "fldDemotSFyTotrZn": 7
+     }
+    },
+    {
+     "id": "recDemoleBFONCBXM",
+     "createdTime": "2026-11-16T00:00:00.000Z",
+     "fields": {
+      "fldDemoanOklPBrtX": "2026-11-16",
+      "fldDemoGBkxrkzESK": [
+       "recDemoXeYncIeMWV"
+      ],
+      "fldDemoDfDwqWDFou": "t-DFou",
+      "fldDemoOpchgloHXk": "2026-11-16",
+      "fldDemoLJnijOUpbs": [
+       "a-Upbs"
+      ],
+      "fldDemoLYmoHsCiGR": 7,
+      "fldDemomFWQdVcUKF": true,
+      "fldDemovLBRBXUIwJ": 7,
+      "fldDemokNhkQNPExl": "5yrs",
+      "fldDemoglMadgfDDS": 7,
+      "fldDemoXHhJxXOYZf": [
+       "recDemoXeYncIeMWV"
+      ],
+      "fldDemoWdXjjjACku": "t-ACku",
+      "fldDemohdbCjvlnYN": [
+       "recDemoXeYncIeMWV"
+      ],
+      "fldDemotSFyTotrZn": 7
+     }
+    }
+   ],
+   "complete": true,
+   "tagged": 0
+  }
+ },
+ {
+  "step": "retentionEnrollments",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "https://api.airtable.com/v0/appDemohSDeqkOvhL/tblDemouxUHCNlnbX?filterByFormula=FIND%28%22Enrolled%21%22%2C+%7Bstatus%7D%26%22%22%29&pageSize=100&returnFieldsByFieldId=true&fields%5B%5D=fldDemoTYEQJkdOCx&fields%5B%5D=fldDemoeFWHxbNLBq&fields%5B%5D=fldDemoqJSITiVjfF&fields%5B%5D=fldDemomgEDiquecf&fields%5B%5D=fldDemoJDzLfbHsfn&fields%5B%5D=fldDemotrdkuiZBlE&fields%5B%5D=fldDemoZTTxioMuvD"
+   }
+  ],
+  "result": {
+   "records": [
+    {
+     "id": "recDemowHMwUrEzTu",
+     "createdTime": "2026-11-16T00:00:00.000Z",
+     "fields": {
+      "fldDemoTYEQJkdOCx": true,
+      "fldDemoeFWHxbNLBq": "t-NLBq",
+      "fldDemoqJSITiVjfF": "5yrs",
+      "fldDemomgEDiquecf": "5yrs",
+      "fldDemoJDzLfbHsfn": "2026-11-16",
+      "fldDemotrdkuiZBlE": [
+       "recDemoXeYncIeMWV"
+      ],
+      "fldDemoZTTxioMuvD": [
+       "recDemoXeYncIeMWV"
+      ]
+     }
+    },
+    {
+     "id": "recDemoleBFONCBXM",
+     "createdTime": "2026-11-16T00:00:00.000Z",
+     "fields": {
+      "fldDemoTYEQJkdOCx": true,
+      "fldDemoeFWHxbNLBq": "t-NLBq",
+      "fldDemoqJSITiVjfF": "5yrs",
+      "fldDemomgEDiquecf": "5yrs",
+      "fldDemoJDzLfbHsfn": "2026-11-16",
+      "fldDemotrdkuiZBlE": [
+       "recDemoXeYncIeMWV"
+      ],
+      "fldDemoZTTxioMuvD": [
+       "recDemoXeYncIeMWV"
+      ]
+     }
+    }
+   ],
+   "complete": true,
+   "tagged": 0
+  }
+ },
+ {
+  "step": "retentionWindowRows",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "https://api.airtable.com/v0/appDemohSDeqkOvhL/tblDemoBtlcYXsjdg?filterByFormula=IS_AFTER%28%7Battendance_date%7D%2C+DATEADD%28TODAY%28%29%2C+-31%2C+%27days%27%29%29&pageSize=100&returnFieldsByFieldId=true&fields%5B%5D=fldDemoGnUMhzyagw&fields%5B%5D=fldDemoRJZCnyniBR&fields%5B%5D=fldDemokyOGSvrdpy&fields%5B%5D=fldDemoNGvSZjUkeG&fields%5B%5D=fldDemorSfWeITcDx&fields%5B%5D=fldDemovHFTpZsbKZ&fields%5B%5D=fldDemokhjzjzRaPH&fields%5B%5D=fldDemoZHoykdiCNX"
+   }
+  ],
+  "result": {
+   "records": [
+    {
+     "id": "recDemowHMwUrEzTu",
+     "createdTime": "2026-11-16T00:00:00.000Z",
+     "fields": {
+      "fldDemoGnUMhzyagw": "2026-11-16",
+      "fldDemoRJZCnyniBR": [
+       {
+        "id": "att000000000001",
+        "url": "https://example.invalid/p.jpg",
+        "filename": "p.jpg"
+       }
+      ],
+      "fldDemokyOGSvrdpy": [
+       "a-rdpy"
+      ],
+      "fldDemoNGvSZjUkeG": "5yrs",
+      "fldDemorSfWeITcDx": [
+       {
+        "id": "att000000000001",
+        "url": "https://example.invalid/p.jpg",
+        "filename": "p.jpg"
+       }
+      ],
+      "fldDemovHFTpZsbKZ": [
+       "a-sbKZ"
+      ],
+      "fldDemokhjzjzRaPH": [
+       "recDemoXeYncIeMWV"
+      ],
+      "fldDemoZHoykdiCNX": [
+       {
+        "id": "att000000000001",
+        "url": "https://example.invalid/p.jpg",
+        "filename": "p.jpg"
+       }
+      ]
+     }
+    },
+    {
+     "id": "recDemoleBFONCBXM",
+     "createdTime": "2026-11-16T00:00:00.000Z",
+     "fields": {
+      "fldDemoGnUMhzyagw": "2026-11-16",
+      "fldDemoRJZCnyniBR": [
+       {
+        "id": "att000000000001",
+        "url": "https://example.invalid/p.jpg",
+        "filename": "p.jpg"
+       }
+      ],
+      "fldDemokyOGSvrdpy": [
+       "a-rdpy"
+      ],
+      "fldDemoNGvSZjUkeG": "5yrs",
+      "fldDemorSfWeITcDx": [
+       {
+        "id": "att000000000001",
+        "url": "https://example.invalid/p.jpg",
+        "filename": "p.jpg"
+       }
+      ],
+      "fldDemovHFTpZsbKZ": [
+       "a-sbKZ"
+      ],
+      "fldDemokhjzjzRaPH": [
+       "recDemoXeYncIeMWV"
+      ],
+      "fldDemoZHoykdiCNX": [
+       {
+        "id": "att000000000001",
+        "url": "https://example.invalid/p.jpg",
+        "filename": "p.jpg"
+       }
+      ]
+     }
+    }
+   ],
+   "complete": true,
+   "tagged": 0
+  }
+ },
+ {
+  "step": "officeStudentFields",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "https://api.airtable.com/v0/appDemohSDeqkOvhL/tblDemoYbCKcAQWGf?filterByFormula=RECORD_ID%28%29%3D%27recDemoSEATCbMNds%27&pageSize=100&returnFieldsByFieldId=true&fields%5B%5D=fldDemoegAMLchREo&fields%5B%5D=fldDemoUmAcuYZJPr&fields%5B%5D=fldDemoZTYAemPPRA&fields%5B%5D=fldDemoKUIYiYQvKm&fields%5B%5D=fldDemoTpWhZnqjhK"
+   }
+  ],
+  "result": {
+   "id": "recDemoSEATCbMNds",
+   "createdTime": "2026-11-16T00:00:00.000Z",
+   "fields": {
+    "fldDemoegAMLchREo": 7,
+    "fldDemoUmAcuYZJPr": "5yrs",
+    "fldDemoZTYAemPPRA": "t-PPRA",
+    "fldDemoKUIYiYQvKm": "2026-11-16",
+    "fldDemoTpWhZnqjhK": [
+     {
+      "id": "att000000000001",
+      "url": "https://example.invalid/p.jpg",
+      "filename": "p.jpg"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "step": "patchOfficeStudent",
+  "calls": [],
+  "error": "table_not_allowed: Only reads on Students/Classes/Enrollments/Historical_Attendances."
+ },
+ {
+  "step": "notesToRenee",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "https://api.airtable.com/v0/appDemohSDeqkOvhL/tblDemodqGuglhXId?filterByFormula=IS_AFTER%28LAST_MODIFIED_TIME%28%29%2C+DATEADD%28TODAY%28%29%2C+-45%2C+%27days%27%29%29&pageSize=100&returnFieldsByFieldId=true&fields%5B%5D=fldDemoPbKFKcFuJy&fields%5B%5D=fldDemoiGEXGsNYSF&fields%5B%5D=fldDemoqXFCATjYtO&fields%5B%5D=fldDemoIkSkaPWVte&fields%5B%5D=fldDemoLknrREksdN&fields%5B%5D=fldDemozCHqNTWZTp"
+   }
+  ],
+  "result": {
+   "records": [
+    {
+     "id": "recDemowHMwUrEzTu",
+     "createdTime": "2026-11-16T00:00:00.000Z",
+     "fields": {
+      "fldDemoPbKFKcFuJy": "t-FuJy",
+      "fldDemoiGEXGsNYSF": [
+       {
+        "id": "att000000000001",
+        "url": "https://example.invalid/p.jpg",
+        "filename": "p.jpg"
+       }
+      ],
+      "fldDemoqXFCATjYtO": [
+       {
+        "id": "att000000000001",
+        "url": "https://example.invalid/p.jpg",
+        "filename": "p.jpg"
+       }
+      ],
+      "fldDemoIkSkaPWVte": "t-WVte",
+      "fldDemoLknrREksdN": "5yrs",
+      "fldDemozCHqNTWZTp": 7
+     }
+    },
+    {
+     "id": "recDemoleBFONCBXM",
+     "createdTime": "2026-11-16T00:00:00.000Z",
+     "fields": {
+      "fldDemoPbKFKcFuJy": "t-FuJy",
+      "fldDemoiGEXGsNYSF": [
+       {
+        "id": "att000000000001",
+        "url": "https://example.invalid/p.jpg",
+        "filename": "p.jpg"
+       }
+      ],
+      "fldDemoqXFCATjYtO": [
+       {
+        "id": "att000000000001",
+        "url": "https://example.invalid/p.jpg",
+        "filename": "p.jpg"
+       }
+      ],
+      "fldDemoIkSkaPWVte": "t-WVte",
+      "fldDemoLknrREksdN": "5yrs",
+      "fldDemozCHqNTWZTp": 7
+     }
+    }
+   ],
+   "complete": true,
+   "tagged": 0
+  }
+ },
+ {
+  "step": "getRecord",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "https://api.airtable.com/v0/appDemohSDeqkOvhL/tblDemoBtlcYXsjdg/recDemoxmVKPYEoVK?returnFieldsByFieldId=true"
+   }
+  ],
+  "result": {
+   "id": "recDemoxmVKPYEoVK",
+   "createdTime": "2026-11-16T00:00:00.000Z",
+   "fields": {
+    "fldDemoRJZCnyniBR": [
+     {
+      "id": "att000000000001",
+      "url": "https://example.invalid/p.jpg",
+      "filename": "p.jpg"
+     }
+    ],
+    "fldDemoAYecOvuVAT": "t-uVAT",
+    "fldDemoYfgWSgdrcq": "2026-11-16",
+    "fldDemorEzneJNNav": "2026-11-16",
+    "fldDemoUmAcuYZJPr": [
+     "recDemoXeYncIeMWV"
+    ],
+    "fldDemoGuUXsqqGPT": "t-qGPT",
+    "fldDemomgEDiquecf": true,
+    "fldDemoXHhJxXOYZf": [
+     "recDemoXeYncIeMWV"
+    ],
+    "fldDemomkhblsCVAb": "2026-11-16",
+    "fldDemoTlTjehkjWX": "t-kjWX",
+    "fldDemokSSEJJpvpt": "5yrs",
+    "fldDemoZTYAemPPRA": 7,
+    "fldDemoeFWHxbNLBq": "2026-11-16",
+    "fldDemoRgDsHcmmOs": 7,
+    "fldDemonUmkYYivIQ": [
+     "a-ivIQ"
+    ],
+    "fldDemoKUIYiYQvKm": [
+     {
+      "id": "att000000000001",
+      "url": "https://example.invalid/p.jpg",
+      "filename": "p.jpg"
+     }
+    ],
+    "fldDemocqTAMqRUEw": "5yrs",
+    "fldDemoNGvSZjUkeG": true,
+    "fldDemoPTxSMvOcLb": [
+     "a-OcLb"
+    ],
+    "fldDemotSFyTotrZn": 7,
+    "fldDemoTYEQJkdOCx": "5yrs",
+    "fldDemoGjgsXRgsSf": [
+     "a-gsSf"
+    ],
+    "fldDemoBgPTeWAYER": [
+     "recDemoXeYncIeMWV"
+    ],
+    "fldDemorSfWeITcDx": [
+     {
+      "id": "att000000000001",
+      "url": "https://example.invalid/p.jpg",
+      "filename": "p.jpg"
+     }
+    ],
+    "fldDemoFUVCIYeraR": true,
+    "fldDemozCHqNTWZTp": 7,
+    "fldDemoEONaThXVmm": "2026-11-16",
+    "fldDemoOpchgloHXk": "t-oHXk",
+    "fldDemoSEXBISaUKt": [
+     {
+      "id": "att000000000001",
+      "url": "https://example.invalid/p.jpg",
+      "filename": "p.jpg"
+     }
+    ],
+    "fldDemoQcwuFVMfVf": 7,
+    "fldDemoBtwKVejEuG": true,
+    "fldDemohdbCjvlnYN": [
+     "recDemoXeYncIeMWV"
+    ],
+    "fldDemoLlvEhlIoaE": 7,
+    "fldDemokNhkQNPExl": true,
+    "fldDemoTpWhZnqjhK": "t-qjhK",
+    "fldDemocfJhMgxepi": [
+     {
+      "id": "att000000000001",
+      "url": "https://example.invalid/p.jpg",
+      "filename": "p.jpg"
+     }
+    ],
+    "fldDemoGgYbuiFlAW": "2026-11-16",
+    "fldDemobGQEKwlEMh": "t-lEMh",
+    "fldDemoKTfdDOUabq": [
+     {
+      "id": "att000000000001",
+      "url": "https://example.invalid/p.jpg",
+      "filename": "p.jpg"
+     }
+    ],
+    "fldDemorwnnKrMePt": true,
+    "fldDemoHhOcsNpTnZ": [
+     {
+      "id": "att000000000001",
+      "url": "https://example.invalid/p.jpg",
+      "filename": "p.jpg"
+     }
+    ],
+    "fldDemolmLvtfqmVI": true,
+    "fldDemoreanKaGmSX": "t-GmSX",
+    "fldDemoduziIRFwLM": "t-FwLM",
+    "fldDemoQWacMQsCZB": true,
+    "fldDemokyOGSvrdpy": [
+     "a-rdpy"
+    ],
+    "fldDemoEhFWQwRpqt": "t-Rpqt",
+    "fldDemoMartlpaRAu": "2026-11-16",
+    "fldDemovLBRBXUIwJ": 7,
+    "fldDemoLknrREksdN": true,
+    "fldDemoPbKFKcFuJy": "2026-11-16",
+    "fldDemoIDYovaNRnm": "t-NRnm",
+    "fldDemokhjzjzRaPH": [
+     "recDemoXeYncIeMWV"
+    ],
+    "fldDemoLJnijOUpbs": [
+     "a-Upbs"
+    ],
+    "fldDemoVjQSTgbQeO": true,
+    "fldDemoqgPSAYIuoQ": "2026-11-16",
+    "fldDemoLGGfDkUdCu": true,
+    "fldDemoOKKOcqRzqp": "t-Rzqp",
+    "fldDemomztrLYErJs": [
+     "recDemoXeYncIeMWV"
+    ],
+    "fldDemoZTTxioMuvD": [
+     "recDemoXeYncIeMWV"
+    ],
+    "fldDemoOQqViGigBC": true,
+    "fldDemoqJSITiVjfF": true,
+    "fldDemoWdXjjjACku": "2026-11-16",
+    "fldDemoLYmoHsCiGR": 7,
+    "fldDemoGnUMhzyagw": "t-yagw",
+    "fldDemoYDZxEDuULF": [
+     "a-uULF"
+    ],
+    "fldDemotvAQmBPRvs": [
+     "recDemoXeYncIeMWV"
+    ],
+    "fldDemomFWQdVcUKF": "5yrs",
+    "fldDemoKogqlpyYyR": [
+     {
+      "id": "att000000000001",
+      "url": "https://example.invalid/p.jpg",
+      "filename": "p.jpg"
+     }
+    ],
+    "fldDemovhGHaPsylq": 7,
+    "fldDemogACBpmIYPe": [
+     {
+      "id": "att000000000001",
+      "url": "https://example.invalid/p.jpg",
+      "filename": "p.jpg"
+     }
+    ],
+    "fldDemoGBkxrkzESK": [
+     "recDemoXeYncIeMWV"
+    ],
+    "fldDemoegAMLchREo": "2026-11-16",
+    "fldDemovHFTpZsbKZ": [
+     "a-sbKZ"
+    ],
+    "fldDemobmGqXotVHR": true,
+    "fldDemoqXFCATjYtO": [
+     {
+      "id": "att000000000001",
+      "url": "https://example.invalid/p.jpg",
+      "filename": "p.jpg"
+     }
+    ],
+    "fldDemoiGEXGsNYSF": [
+     {
+      "id": "att000000000001",
+      "url": "https://example.invalid/p.jpg",
+      "filename": "p.jpg"
+     }
+    ],
+    "fldDemoXafdymnevW": "2026-11-16",
+    "fldDemoJDzLfbHsfn": "t-Hsfn",
+    "fldDemoofxtKcmxeY": true,
+    "fldDemoDlyHcBZZkA": "5yrs",
+    "fldDemoWUMzJZahvu": 7,
+    "fldDemoIkSkaPWVte": "2026-11-16",
+    "fldDemoBCujxVWrJU": [
+     "recDemoXeYncIeMWV"
+    ],
+    "fldDemoanOklPBrtX": "t-BrtX",
+    "fldDemoglMadgfDDS": 7,
+    "fldDemotrdkuiZBlE": [
+     "recDemoXeYncIeMWV"
+    ],
+    "fldDemowxTgOzAwhL": [
+     {
+      "id": "att000000000001",
+      "url": "https://example.invalid/p.jpg",
+      "filename": "p.jpg"
+     }
+    ],
+    "fldDemoDfDwqWDFou": "2026-11-16"
+   }
+  }
+ }
+]

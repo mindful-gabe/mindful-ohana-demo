@@ -1,0 +1,282 @@
+/* v1.14 (Gabe t300u): end-of-day review (recipient picker, reason chip, recent messages, Ask AI answer, No text needed). */
+.msg-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0; }
+.msg-pick__label { font-size: 13px; color: #4A5560; margin-right: 2px; }
+.msg-pick__opt { min-height: 36px; padding: 0 12px; border-radius: 18px; border: 1.5px solid #9AA6B2; background: #fff; color: #22303C; font-size: 14px; cursor: pointer; }
+.msg-pick__opt.is-on { background: var(--navy, #16324A); border-color: var(--navy, #16324A); color: #fff; }
+.msg-chip { display: inline-block; margin: 4px 0; padding: 3px 10px; border-radius: 12px; background: #FFF3C4; color: #6B5300; font-size: 13px; font-weight: 600; }
+.msg-recent { margin-top: 6px; font-size: 13px; color: #33404D; }
+.msg-recent ul { margin: 4px 0 0; padding-left: 16px; }
+.msg-recent li { margin: 2px 0; }
+.msg-recent__date { color: #6A7682; }
+.msg-recent__load { margin-top: 6px; }
+.msg-card__askai { margin-top: 6px; }
+.msg-card__answer { margin-top: 6px; padding: 8px 10px; border-radius: 8px; background: #EEF4FF; color: #17325C; font-size: 14px; white-space: pre-wrap; }
+.msg-btn--flag { background: #FFF3C4; border-color: #C9A400; color: #5A4500; }
+.msg-notext > summary { font-weight: 600; }
+
+/* ---------------- v1.14 roster cards ---------------- */
+.card__photowrap { position: relative; }
+.grid .card .photo-initials { font-size: 52px; font-weight: 850; }
+@media (max-width: 600px), (orientation: landscape) and (max-height: 500px) {
+  .grid .card .photo-initials { font-size: 34px; }
+}
+
+/* C4: the eye on the photo's bottom-right corner (the Present check stays top right). 44 px tap area. */
+.grid .card .card__eye--photo {
+  position: absolute; right: 6px; bottom: 6px; z-index: 4; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 9px; border: 1px solid rgba(22, 40, 62, 0.35); background: rgba(255, 255, 255, 0.76); color: #16284a; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.grid .card .card__eye--photo::before, .grid .card .card__eye--photo::after { content: none; }
+/* C7: the star (coach marks) top left; gold when Move of the Day is on, rating colours as before. */
+.grid .card .card__mark { gap: 3px; }
+.grid .card .card__mark--motd { color: #FFD731; }
+.grid .card .card__mark--motd:not(.card__rate--excellent):not(.card__rate--poor):not(.card__rate--unacceptable) { background: rgba(22, 40, 62, 0.8); }
+.rate-pick__opt--motd { border-top: 1px solid #e3e8ee; }
+.rate-pick__opt--motd.is-on { border-color: #e0b800; background: #fff8d6; }
+.grid .card .motd-badge { top: auto; bottom: 6px; left: 6px; }
+.grid .card .badge--class-type { height: auto; min-height: 21px; padding: 2px 10px; font-size: 12px; }
+@media (max-width: 600px), (orientation: landscape) and (max-height: 500px) {
+  .grid .card .badge--class-type { min-height: 18px; padding: 2px 8px; font-size: 10px; }
+}
+/* C2: the tenure line under the name */
+.card__tenure { font-size: 11px; line-height: 14px; color: #4A5560; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* v1.14.10: the card carries both forms of the line; phones show the short one (v1128.css). */
+.card__tenure-short { display: none; }
+/* C6: photo states. Not checked in = grayscale; Absent = 50% darker + black border; Present = a bold bright green border. */
+.grid .card.card--mark-blank:not(.card--planned) .photo-img,
+.grid .card.card--mark-blank:not(.card--planned) .photo-initials { filter: grayscale(1) !important; opacity: 1; }
+.grid .card.card--absent .photo-img,
+.grid .card.card--absent .photo-initials { filter: brightness(0.5) !important; opacity: 1; }
+/* v1.14.2 (t310u): the borders sit on an overlay ABOVE the photo (an inset box-shadow on .card__photo itself is painted under
+   the <img>, so a real photo hid it; initials cards showed it). Present keeps v1.13's brighter photo. */
+.grid .card.card--absent .card__photo::after,
+.grid .card.card--present .card__photo::after {
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; border-radius: inherit; pointer-events: none; z-index: 3;
+}
+.grid .card.card--absent .card__photo::after { box-shadow: inset 0 0 0 4px #000; }
+.grid .card.card--present .card__photo::after { box-shadow: inset 0 0 0 6px #00E676, inset 0 0 0 7px rgba(0, 90, 40, 0.55); }
+.grid .card.card--present .card__photo { box-shadow: 0 0 0 2px #00C853, 0 0 14px 3px rgba(0, 230, 118, 0.5); }
+/* C3: belt bars 50% taller than v1.13.0 (iPad 12 -> 18 px, phone 10 -> 15 px). */
+.cv-top__pic .card__belt, .grid .card .card__belt, .grid .card .belt { height: 18px; aspect-ratio: auto !important; }
+@media (max-width: 600px), (orientation: landscape) and (max-height: 500px) {
+  .cv-top__pic .card__belt, .grid .card .card__belt, .grid .card .belt { height: 15px; }
+  .card__tenure { font-size: 10px; line-height: 12px; white-space: normal; overflow: visible; }
+  .grid .card .card__eye--photo { right: 4px; bottom: 4px; }
+  .grid .card .card__eye--photo svg { width: 16px; height: 16px; }
+}
+.card__row .card__camera .photo-cam { width: 32px; height: 28px; }
+.photo-menu__note { margin: 2px 4px 6px; font-size: 13px; line-height: 17px; color: #33404D; max-width: 200px; }
+.photo-menu__item--go { background: var(--navy, #16324A); color: #fff; }
+/* C1: on the card the photo menu button sits in the Coach row (not over the photo like in Student details). */
+.card__row .photo-cam-wrap.card__camera { position: relative; right: auto; bottom: auto; z-index: 2; }
+.card__row .card__camera .photo-cam { border-radius: 8px; }
+
+/* ---------------- v1.14 phone fixes ---------------- */
+.btn-complete__short { display: none; }
+@media (max-width: 600px) {
+  /* The footer wraps instead of overlapping: a flex row, safe-area padding, no fixed height, no absolute children. */
+  :root { --footer-h: 56px; }
+  .footer {
+    height: auto; min-height: calc(var(--footer-h) + env(safe-area-inset-bottom)); flex-wrap: wrap; align-content: center; row-gap: 4px; column-gap: 8px;
+    padding-top: 6px; padding-bottom: max(6px, env(safe-area-inset-bottom));
+    padding-left: max(10px, env(safe-area-inset-left)); padding-right: max(10px, env(safe-area-inset-right));
+  }
+  .footer > * { position: static; }
+  .footer__start { flex: 1 1 auto; min-width: 0; flex-wrap: wrap; row-gap: 4px; }
+  .footer .legend { display: none; } /* the photo itself shows Present / Absent / not marked (v1.14 C6) */
+  .footer .complete-bar { flex: 0 1 auto; min-width: 0; }
+  .footer .complete-bar .btn-complete--big { min-height: 44px; height: auto; padding: 0 14px; font-size: 15px; white-space: nowrap; overflow: visible; text-overflow: clip; max-width: none; }
+  .footer .complete-bar .btn-complete__long { display: none; }
+  .footer .complete-bar .btn-complete__short { display: inline; }
+  .footer .lf-btn { min-height: 44px; }
+  /* Sharp logo and bell: vector, whole-pixel box, never scaled or put on a blurred layer. */
+  .brand--mima .logo, .brand--mima .logo > .logo__mark, .msg-bell svg, .msg-bell {
+    transform: none !important; will-change: auto !important; filter: none !important; -webkit-backface-visibility: visible; backface-visibility: visible;
+  }
+  .brand--mima .logo > .logo__mark, .msg-bell svg { shape-rendering: geometricPrecision; }
+}
+
+/* ---------------- v1.14 App feedback ---------------- */
+.feedback__dictate { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0; }
+.feedback__live { font-size: 13px; font-weight: 700; color: #c0392b; }
+.feedback__note { font-size: 13px; color: #5A6672; }
+.photo-menu--confirm { max-width: 240px; }
+.grid .card.card--menu-open { z-index: 60; position: relative; }
+/* v1.14.1 "Dev replies" */
+.feedback__mine { margin: 8px 0; }
+.feedback__list { list-style: none; margin: 0; padding: 0; max-height: 220px; overflow-y: auto; display: grid; gap: 8px; }
+.feedback__item { font-size: 13px; color: #22303C; }
+.feedback__reply { margin-top: 3px; padding: 6px 8px; border-radius: 8px; background: #EEF4FF; color: #17325C; font-size: 13px; }
+.feedback__noreply { margin-top: 2px; font-size: 12px; color: #6A7682; }
+
+/* ---------------- v1.14.2 (Gabe t308u) "LOOK UP!" full-screen check before marking blanks Absent ---------------- */
+.complete-takeover {
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 200; display: flex; flex-direction: column; align-items: center;
+  padding: max(28px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom)); background: #B71C1C; color: #fff; text-align: center; overflow-y: auto;
+}
+.complete-takeover__look { margin: 0; font-size: clamp(72px, 16vw, 168px); line-height: 1; font-weight: 900; letter-spacing: 2px; color: #FFEB3B; }
+.complete-takeover__q { margin: 18px 0 6px; font-size: clamp(22px, 4vw, 34px); font-weight: 800; max-width: 900px; }
+.complete-takeover__class { font-size: 16px; opacity: 0.9; margin-bottom: 10px; }
+.complete-takeover__names { list-style: none; margin: 0 0 18px; padding: 12px 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 12px; max-width: 980px; }
+.complete-takeover__names li { padding: 6px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); font-size: 22px; font-weight: 700; }
+.complete-takeover__buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; min-height: 64px; margin-top: auto; }
+.complete-takeover__buttons button { min-height: 64px; padding: 0 26px; border-radius: 16px; font-size: 22px; font-weight: 800; border: 0; cursor: pointer; }
+.complete-takeover__yes { background: #fff; color: #B71C1C; }
+.complete-takeover__cancel { background: #1B1B1B; color: #fff; border: 2px solid #fff !important; }
+@media (max-width: 600px) {
+  .complete-takeover__names li { font-size: 17px; }
+  .complete-takeover__buttons button { width: 100%; font-size: 19px; }
+}
+
+/* ---- v1.14.3 (Gabe t319u/t320u): Student details > Attendance history (shared component, student + coach mode) ---- */
+.ahist { margin: 14px 0 6px; }
+.ahist__pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
+.ahist__pill {
+  min-height: 40px; padding: 0 16px; border-radius: 20px; border: 1.5px solid #c9d6e6; background: #fff; color: #16283e;
+  font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.ahist__pill.is-on { background: #16283e; border-color: #16283e; color: #fff; }
+.ahist__pill--other:not(.is-on), .ahist__pill--all:not(.is-on) { background: #f3f6fa; }
+.ahist__panel { border: 1px solid #dfe7f1; border-radius: 14px; background: #fff; padding: 12px 14px; }
+.ahist__head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.ahist__pct { font-size: 30px; font-weight: 800; color: #16283e; line-height: 1.1; }
+.ahist__pctnote { font-size: 13px; color: #4a5b70; }
+.ahist__counts { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 10px; }
+.ahist__count { font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 12px; }
+.ahist__count--present { background: #e3f6ea; color: #126b36; }
+.ahist__count--absent { background: #fde7ea; color: #a1182b; }
+.ahist__count--unmarked { background: #eef1f5; color: #4a5b70; }
+.ahist__list { list-style: none; margin: 0; padding: 0; }
+.ahist__row { display: grid; grid-template-columns: 9.5em 1fr auto; gap: 10px; align-items: center; padding: 8px 2px; border-top: 1px solid #eef2f7; font-size: 15px; }
+.ahist__date { font-weight: 700; color: #16283e; white-space: nowrap; }
+.ahist__class { color: #2c3e55; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ahist__tag { font-style: normal; font-size: 12px; font-weight: 700; margin-left: 6px; padding: 1px 7px; border-radius: 9px; background: #fff3d6; color: #7a5200; }
+.ahist__status { font-size: 13px; font-weight: 800; padding: 3px 10px; border-radius: 12px; text-align: center; min-width: 5.5em; }
+.ahist__status--present { background: #1f9d55; color: #fff; }
+.ahist__status--absent { background: #d6293e; color: #fff; }
+.ahist__status--unmarked { background: #fff; color: #4a5b70; border: 1.5px dashed #9aa9bb; }
+.ahist__more { margin-top: 8px; }
+.ahist__none { font-size: 14px; color: #4a5b70; margin: 6px 0; }
+@media (max-width: 600px) {
+  .ahist__row { grid-template-columns: 7.2em 1fr auto; font-size: 14px; gap: 6px; }
+  .ahist__pill { font-size: 14px; padding: 0 12px; }
+}
+
+/* ---- v1.14.4 (gap audit, Gabe t300u C6 "photo grayscale"): the SAME three photo states on the big photo in Student details
+   (.sv2__photo), Coach details (.cv-top__photo) and the Coach view essentials (.essentials__photo), not only on the roster
+   cards. Before this they still used the v1.7.5 look (unmarked only slightly dimmed, absent grey with no black border). ---- */
+.sv2__photo.photo-mark--blank .photo-img, .sv2__photo.photo-mark--blank .photo-initials,
+.cv-top__photo.photo-mark--blank .photo-img, .cv-top__photo.photo-mark--blank .photo-initials,
+.essentials__photo.photo-mark--blank .photo-img, .essentials__photo.photo-mark--blank .photo-initials { filter: grayscale(1) !important; opacity: 1; }
+.sv2__photo.photo-mark--absent .photo-img, .sv2__photo.photo-mark--absent .photo-initials,
+.cv-top__photo.photo-mark--absent .photo-img, .cv-top__photo.photo-mark--absent .photo-initials,
+.essentials__photo.photo-mark--absent .photo-img, .essentials__photo.photo-mark--absent .photo-initials { filter: brightness(0.5) !important; opacity: 1; }
+.sv2__photo.photo-mark--absent::after, .cv-top__photo.photo-mark--absent::after, .essentials__photo.photo-mark--absent::after,
+.sv2__photo.photo-mark--present::after, .cv-top__photo.photo-mark--present::after, .essentials__photo.photo-mark--present::after {
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; border-radius: inherit; pointer-events: none; z-index: 3;
+}
+.sv2__photo.photo-mark--absent::after, .cv-top__photo.photo-mark--absent::after, .essentials__photo.photo-mark--absent::after { box-shadow: inset 0 0 0 4px #000; }
+.sv2__photo.photo-mark--present::after, .cv-top__photo.photo-mark--present::after, .essentials__photo.photo-mark--present::after { box-shadow: inset 0 0 0 6px #00E676, inset 0 0 0 7px rgba(0, 90, 40, 0.55); }
+.sv2__photo.photo-mark--present, .cv-top__photo.photo-mark--present, .essentials__photo.photo-mark--present { box-shadow: 0 0 0 2px #00C853, 0 0 14px 3px rgba(0, 230, 118, 0.5); }
+.sv2__photo.photo-mark--absent, .cv-top__photo.photo-mark--absent, .essentials__photo.photo-mark--absent { box-shadow: none; }
+
+/* v1.14.4 (gap audit): phone Student details header. The title, the "Coach Mode / Student Mode · tap to exit" pill and the class
+   line no longer overlap: the pill sits under the name and the class + date go to their own row. */
+@media (max-width: 600px) {
+  .cv .cv__head { grid-template-columns: auto minmax(0, 1fr); row-gap: 6px; }
+  .cv .cv__head .cv__heading--extra { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .cv .cv__head .cv__heading h1 { white-space: nowrap; }
+  .cv .cv__head .cv__sub { white-space: normal; }
+  .cv .cv__head .cv__when { grid-column: 1 / -1; text-align: left; display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; }
+}
+/* v1.14.4: Ask AI before the AI key is set */
+.msg-card__aioff { flex: 1 1 100%; font-size: 13px; color: #6a5200; background: #fff6d8; border: 1px solid #f0dc9a; border-radius: 8px; padding: 6px 10px; }
+
+/* v1.14.5 (Gabe 1:38 PM, item 1): the star "Rate" button on the PHONE card. It was an 11 px star in a 20 px pill (hard to see,
+   tiny to tap). Now a 28 px round button, white star on a dark disc with a white ring, 44 px tap area; rated = the colour. */
+@media (max-width: 600px), (orientation: landscape) and (max-height: 500px) {
+  .grid .card .card__rate.card__mark {
+    top: 4px; left: 4px; width: 28px; height: 28px; min-width: 28px; padding: 0; border-radius: 50%;
+    justify-content: center; border: 1.5px solid #fff; background: rgba(22, 40, 62, 0.82); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  }
+  .grid .card .card__rate.card__mark svg { width: 16px; height: 16px; }
+  .grid .card .card__rate.card__mark::before { top: -8px; right: -8px; bottom: -8px; left: -8px; }
+  .grid .card .card__rate.card__rate--excellent { background: #1f9d55; }
+  .grid .card .card__rate.card__rate--poor { background: #ec7a12; }
+  .grid .card .card__rate.card__rate--unacceptable { background: #d6293e; }
+}
+/* v1.14.5: Office > Upcoming attendance */
+.upcoming__sum { font-size: 15px; margin: 10px 0 6px; }
+.upcoming__days { list-style: none; padding: 0; margin: 6px 0 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px; }
+.upcoming__days li { display: flex; justify-content: space-between; border: 1px solid #dfe7f1; border-radius: 10px; padding: 6px 10px; background: #fff; font-size: 14px; }
+.upcoming__go { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; }
+.upcoming__ok { font-size: 14px; display: flex; gap: 6px; align-items: center; }
+/* v1.14.6: Lost & Found as the first step of the end-of-day review */
+.msg-lf { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; border: 1.5px solid #f0dc9a; background: #fff9e6; border-radius: 14px; padding: 12px 14px; margin: 4px 0 14px; }
+.msg-lf__text { flex: 1 1 260px; font-size: 15px; color: #3d3320; }
+.msg-lf__count { color: #6a5200; font-weight: 700; }
+
+/* v1.14.125 (Gabe 28 Nov): "LOOK UP!" shows the students' photos (a grid with names), like the roster. */
+.complete-takeover__people { list-style: none; margin: 0 0 18px; padding: 8px 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 14px; width: 100%; max-width: 980px; max-height: 52vh; overflow-y: auto; }
+.complete-takeover__people li { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 18px; font-weight: 700; text-align: center; }
+.complete-takeover__photo { width: 104px; height: 104px; border-radius: 14px; object-fit: cover; border: 3px solid rgba(255, 255, 255, 0.85); background: rgba(255, 255, 255, 0.16); }
+@media (max-width: 600px) {
+  .complete-takeover__people { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 10px; }
+  .complete-takeover__photo { width: 80px; height: 80px; }
+  .complete-takeover__people li { font-size: 15px; }
+}
+/* v1.14.125: Share My Contact Info picker rows look like the roster: photo, name, belt, "Member since". */
+.share-person__card { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.share-person__photo { flex: none; width: 56px; height: 56px; border-radius: 12px; object-fit: cover; }
+.share-person__text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.share-person__name { font-size: 17px; }
+.share-person__belt { width: 96px; height: 14px; }
+.share-person__since { color: #5b6b7a; font-size: 13px; }
+.complete-takeover__photo.photo-initials, .share-person__photo.photo-initials { display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 22px; }
+/* the roster's photo styles fill a card absolutely; in these lists the photo sits in the flow */
+.complete-takeover__photo.photo-img, .complete-takeover__photo.photo-initials, .share-person__photo.photo-img, .share-person__photo.photo-initials { position: static; inset: auto; flex: none; }
+.complete-takeover__photo.photo-initials { width: 104px; height: 104px; background: rgba(255, 255, 255, 0.22); color: #fff; }
+.share-person__photo.photo-initials { width: 56px; height: 56px; background: #dfe7ef; color: #34465a; }
+@media (max-width: 600px) { .complete-takeover__photo.photo-initials { width: 80px; height: 80px; } }
+.complete-takeover__people { display: flex; flex-wrap: wrap; justify-content: center; }
+.complete-takeover__people li { width: 124px; }
+.share-person__since span { white-space: nowrap; }
+@media (max-width: 600px) { .complete-takeover__people li { width: 92px; } }
+
+/* GDB-25: the ONE Lost & Found card, the bulk skip bar and the default-message editor. */
+.msg-lf--one { align-items: flex-start; }
+.msg-lf__pick { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; flex: 1 1 100%; }
+.msg-lf__slots { display: flex; gap: 6px; }
+.msg-lf__date { display: flex; gap: 6px; align-items: center; font-weight: 600; color: #3d3320; }
+.msg-lf__date input { font: inherit; padding: 6px 8px; border: 1px solid #d8c98f; border-radius: 8px; background: #fff; }
+.msg-lf__count { flex: 1 1 100%; }
+.msg-lf__preview { flex: 1 1 100%; background: #fff; border: 1px solid #eadfb4; border-radius: 10px; padding: 8px 10px; font-size: 14px; }
+.msg-lf__preview p { margin: 4px 0 0; white-space: pre-wrap; }
+.msg-lf__previewlabel { font-size: 12px; font-weight: 700; color: #6a5200; text-transform: uppercase; letter-spacing: .03em; }
+.msg-lf__confirm, .msg-bulk__confirm, .msg-bulk__undo { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #fff; border: 1.5px solid #e0b84a; border-radius: 10px; padding: 10px 12px; }
+.msg-lf__confirm span, .msg-bulk__confirm span, .msg-bulk__undo span { flex: 1 1 260px; }
+.msg-lf__waiting { flex: 1 1 100%; }
+.msg-bulk { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.msg-bulk__log { flex: 1 1 100%; font-size: 13px; color: #555; }
+.msg-bulk__log ul { margin: 4px 0 0 18px; padding: 0; }
+.tpl-edit__open { background: none; border: 0; padding: 2px 0; color: #1f5fbf; text-decoration: underline; cursor: pointer; font: inherit; font-size: 14px; }
+.tpl-edit { background: #fff; border-radius: 16px; padding: 18px 20px; width: min(640px, 94vw); max-height: 90vh; overflow: auto; box-shadow: 0 12px 40px rgba(0,0,0,.25); }
+.tpl-edit h2 { margin: 0 0 6px; font-size: 20px; }
+.tpl-edit__keys { margin: 6px 0 10px 18px; padding: 0; font-size: 14px; }
+.tpl-edit textarea { display: block; width: 100%; box-sizing: border-box; min-height: 120px; font: inherit; font-size: 15px; line-height: 1.4; padding: 8px 10px; border: 1px solid #c9d3df; border-radius: 10px; resize: vertical; }
+.tpl-edit__keys code { background: #f3f0e6; border-radius: 4px; padding: 1px 4px; }
+.tpl-edit__preview { background: #f7f9fc; border: 1px solid #dfe6f0; border-radius: 10px; padding: 8px 10px; margin: 10px 0; font-size: 14px; }
+.tpl-edit__preview span { font-size: 12px; font-weight: 700; color: #555; }
+.tpl-edit__preview p { margin: 4px 0 0; }
+.tpl-edit__hint { font-size: 13px; color: #666; }
+/* GDB-25 review: friendly placeholder chips, the "Reads as" line, other-day Lost & Found copies, undo for older bulk skips. */
+.tpl-edit__keys { list-style: none; margin-left: 0; }
+.tpl-edit__keys li { margin: 0 0 4px; }
+.tpl-edit__chip { font: inherit; font-size: 14px; background: #fff7dd; border: 1px solid #e0c86a; border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+.tpl-edit__chip code { background: none; color: #7a6520; font-size: 12px; }
+.tpl-edit__what { font-size: 13px; color: #555; }
+.tpl-edit__reads { margin: 8px 0 0; font-size: 14px; line-height: 1.7; color: #333; }
+.tpl-edit__reads > span:first-child { font-size: 12px; font-weight: 700; color: #555; }
+.tpl-edit__tag { background: #fff0b8; border: 1px solid #e0c86a; border-radius: 6px; padding: 0 5px; font-weight: 600; }
+.msg-bulk__undoold { margin-left: 8px; }

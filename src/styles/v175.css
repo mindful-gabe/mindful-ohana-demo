@@ -1,0 +1,375 @@
+/* ================= v1.7.5 (Gabe, 16 Nov 2026): one photo mark everywhere ================= */
+/* Roster card, Coach view, Students' View / Info all use .photo-mark + <PhotoMarks> (src/ui/PhotoMarks.tsx).
+   These rules are the roster card's v9/v10 look; loaded after app.css so no view can draw a big check. */
+.photo-mark { position: relative; }
+.photo-mark .photo-img, .photo-mark .photo-initials { transition: filter 0.18s ease; }
+/* Not yet marked: softly dimmed, still recognizable. */
+.photo-mark--blank .photo-img, .photo-mark--blank .photo-initials { filter: brightness(0.88) saturate(0.82) contrast(0.97); }
+/* Present: full color, a mint ring, and the small green check top right. */
+.photo-mark--present .photo-img, .photo-mark--present .photo-initials { filter: brightness(1.14) saturate(1.22) contrast(1.04) !important; opacity: 1; }
+.photo-mark--present { box-shadow: 0 0 0 2px #8eefb4, 0 0 14px 3px rgba(80, 210, 130, 0.45); }
+.photo-mark--present::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3;
+  box-shadow: inset 0 0 0 3px rgba(212, 251, 224, 0.95), inset 0 0 18px 5px rgba(46, 180, 100, 0.38);
+}
+.photo-mark .present-check {
+  position: absolute !important; top: 6px !important; right: 6px !important; left: auto !important; bottom: auto !important;
+  width: 30px !important; height: 30px !important; margin: 0 !important; pointer-events: none; z-index: 5; overflow: visible;
+  filter: none !important; transform: none !important;
+}
+/* Absent: muted photo, a neutral ring, and the small "Absent" pill top right (never green). */
+.photo-mark--absent .photo-img, .photo-mark--absent .photo-initials { filter: grayscale(0.85) brightness(0.86) contrast(0.92) !important; opacity: 0.82; }
+.photo-mark--absent { box-shadow: 0 0 0 2px #b9bdc3; }
+.photo-mark .absent-mark { position: absolute; top: 6px; right: 6px; left: auto; bottom: auto; z-index: 5; }
+
+/* ================= v1.7.5: attendance details pop-up (the "i" next to the percentages) ================= */
+.rate-tile__extra { font-size: 12px; font-weight: 700; color: #6a4a00; }
+.ainfo-wrap { z-index: 60; align-items: center; padding: 24px; }
+.ainfo {
+  width: min(720px, 100%); max-height: calc(100vh - 48px); overflow: auto; background: var(--surface);
+  border-radius: 18px; box-shadow: var(--shadow-2); padding: 18px 22px 20px; -webkit-overflow-scrolling: touch;
+}
+.ainfo__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.ainfo__head h2 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.5px; }
+.ainfo__lede { margin: 0 0 12px; color: var(--ink-2); font-size: 14px; font-weight: 500; line-height: 1.45; }
+.ainfo__part { border-top: 1px solid var(--line-soft); padding: 12px 0 4px; }
+.ainfo__part h3 { margin: 0 0 4px; font-size: 18px; font-weight: 800; }
+.ainfo__count { font-size: 16px; font-weight: 700; color: var(--green); }
+.ainfo__owed { margin-top: 4px; font-size: 15px; font-weight: 700; color: var(--ink); }
+.ainfo__owed--none { color: var(--muted); font-weight: 600; }
+.ainfo__lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 8px; }
+.ainfo__lists ul { margin: 4px 0 0; padding-left: 18px; font-size: 14px; font-weight: 600; line-height: 1.6; }
+.ainfo__lists .section-label { font-size: 11px; }
+.ainfo__none { font-size: 14px; color: var(--muted); }
+
+/* v1.7.7: Coach mode, every roster card: "92% / 100%" (this class / all classes, last 60 days). */
+.card-rates { display: flex; align-items: baseline; gap: 3px; margin-top: 3px; font-size: 12px; font-weight: 800; line-height: 1.2; color: var(--ink, #1f2933); font-variant-numeric: tabular-nums; }
+.card-rates__slash { color: var(--muted); font-weight: 600; }
+.card-rates__pct--low { color: var(--danger, #C53030); }
+.card-rates__pct--none { color: var(--muted); font-weight: 600; }
+
+/* v1.7.8: Add student: type chips, pinned Create new student, New student form. */
+.sp__create { margin-top: 10px; flex: none; }
+.sp__btn--wide { width: 100%; font-size: 20px; padding: 16px 20px; }
+.sp__types { margin: 12px 0 6px; text-align: left; }
+.sp__label { display: block; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.sp__label i { font-style: normal; font-weight: 600; text-transform: none; letter-spacing: 0; }
+.sp__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.sp__type { font: inherit; font-size: 17px; font-weight: 700; padding: 8px 16px; border-radius: 999px; border: 2px solid #c9d3de; background: #fff; color: var(--ink); min-height: 44px; }
+.sp__type.is-on { background: #1b2a41; border-color: #1b2a41; color: #fff; }
+.sp__form { display: flex; flex-direction: column; gap: 10px; overflow: auto; min-height: 0; }
+.sp__back { align-self: flex-start; font: inherit; font-weight: 700; font-size: 16px; padding: 8px 14px; border-radius: 10px; border: 0; background: #eef1f5; color: var(--ink); }
+.sp__form-title { margin: 0; font-size: 30px; letter-spacing: -0.5px; }
+.sp__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+.sp__field { display: flex; flex-direction: column; }
+.sp__text { font: inherit; font-size: 20px; font-weight: 600; padding: 12px 14px; border-radius: 12px; border: 2px solid #d6dde6; background: #fff; color: var(--ink); min-height: 50px; }
+.sp__text:focus { outline: none; border-color: var(--brand-blue, #128EFE); }
+.sp__fine { font-size: 13px; color: var(--muted); }
+.sp__match { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+.sp__match .sp__btn { margin-left: auto; min-width: 0; padding: 8px 14px; font-size: 16px; }
+
+/* v1.7.8: "Booked as:" secondary line and the duplicate-rows flag in Coach view Details. */
+.av__booked { font-size: 15px; color: var(--ink); margin: 10px 2px 0; }
+.av__booked-label { font-weight: 800; color: var(--muted); }
+.av__booked-note { color: var(--muted); font-size: 13px; }
+.av__dup-flag { margin-top: 12px; padding: 10px 14px; border-radius: 12px; background: #fff4d6; border: 1px solid #e9c46a; font-size: 15px; color: #5c4400; }
+
+/* v1.7.8: role/type pills on one row, unselected ones readable; phone note instead of "—". */
+.cv-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.cv-chips::-webkit-scrollbar { display: none; }
+.cv-chips .chip { flex: none; height: 30px; padding: 0 11px; font-size: 14px; }
+.cv-chips .chip.is-disabled { opacity: 1; filter: none; background: #fff; border: 1.5px solid #b9c3cf; color: #3a4654; }
+.cv-guardian__phone--soon { font-size: 13px; opacity: 0.8; }
+
+/* v1.7.8: Coach Notes with outlined chips, a yellow banner, the textarea visible. */
+.cv-notes--v178 { display: flex; flex-direction: column; gap: 8px; }
+.cv-notes__banner { padding: 10px 14px; border-radius: 12px; background: #fff4d6; border: 1px solid #e9c46a; color: #5c4400; font-weight: 600; font-size: 15px; }
+.chip--outline { background: #fff; border: 1.5px solid #1b2a41; color: #1b2a41; font-weight: 700; }
+.chip--outline:disabled { opacity: 1; cursor: default; }
+.admin-note--banner { border-color: #ecd48f; background: #fff7e3; color: #5c4400; font-size: 15px; }
+.cv-notes__text { min-height: 84px; background: #fff; border: 1.5px solid #c9d3de; color: var(--ink); opacity: 1; }
+
+/* v1.7.8: skeletons while loading; captions that name the class and the window. */
+.skel { display: inline-block; border-radius: 8px; background: linear-gradient(90deg, #e8edf2 0%, #f4f6f9 50%, #e8edf2 100%); background-size: 200% 100%; animation: skel 1.2s ease-in-out infinite; }
+.skel--big { width: 2.6em; height: 0.9em; }
+.skel--line { width: 9em; height: 0.9em; margin: 4px 0; display: block; }
+@keyframes skel { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.rate-tile--skeleton { display: flex; flex-direction: column; gap: 4px; }
+.rate-duo__caption { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.section-label__hint { font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--muted-2, #8a94a1); margin-left: 6px; }
+
+/* v1.7.8: initials (no-photo) cards read clearly in all three states.
+   Not yet marked: a light slate tile with dark initials. Present: a green tile with white initials (plus the
+   ring and check). Absent: a dark grey tile, dimmed, with the Absent pill. */
+.photo-mark--blank .photo-initials { background: linear-gradient(180deg, #dfe5eb 0%, #cdd5de 100%); color: #3a4654; text-shadow: none; filter: none !important; }
+.photo-mark--present .photo-initials { background: linear-gradient(180deg, #3fae6a 0%, #2b8f53 100%); color: #fff; filter: none !important; }
+.photo-mark--absent .photo-initials, .card--absent .photo-initials { background: linear-gradient(180deg, #6b7480 0%, #565e69 100%); color: #d9dde2; filter: none !important; opacity: 0.9; }
+
+/* v1.8.0: Student Mode badge (same place and shape as the Coach Mode badge), "Tap to enter coach mode". */
+.topbar--coach-on .coach-mode-btn--student, .coach-mode-btn--student { background: #e7f6ec; border-color: #2b8f53; color: #146b38; box-shadow: 0 4px 12px rgba(20, 107, 56, 0.16); }
+.coach-mode-btn--student .coach-mode-btn__dot { background: #2b8f53; box-shadow: 0 0 0 4px rgba(43, 143, 83, 0.2); }
+.topbar--student-badge .topbar__right { justify-self: end; }
+
+/* v1.8.0: Messages (bell in the top bar + the review window). */
+.msg-bell { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px; border: 1.5px solid #c9d3de; background: #fff; color: var(--navy, #1b2a41); flex: none; }
+.msg-bell--badge { border-color: #d8a400; }
+.msg-bell__count { position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #c53030; color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.msg-sheet { position: fixed; z-index: 60; top: 4vh; bottom: 4vh; left: 50%; transform: translateX(-50%); width: min(820px, 94vw); background: #fff; border-radius: 18px; box-shadow: 0 20px 60px rgba(0,0,0,.25); display: flex; flex-direction: column; overflow: hidden; }
+.msg-sheet__head { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-bottom: 1px solid #e3e8ee; flex-wrap: wrap; }
+.msg-sheet__head h2 { margin: 0; font-size: 26px; }
+.msg-sheet__sub { flex: 1; color: var(--muted); font-size: 14px; min-width: 200px; }
+.msg-sheet__body { overflow: auto; padding: 14px 20px 20px; display: flex; flex-direction: column; gap: 14px; }
+.msg-empty { color: var(--muted); padding: 24px 0; text-align: center; }
+.msg-card { border: 1.5px solid #d6dde6; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; background: #fff; }
+.msg-card--approved { border-color: #2b8f53; background: #f4fbf6; }
+.msg-card--sent, .msg-card--skipped { opacity: .7; }
+.msg-card__head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.msg-card__kind { font-weight: 800; font-size: 15px; text-transform: uppercase; letter-spacing: .05em; color: #1b2a41; }
+.msg-card__meta { color: var(--muted); font-size: 14px; }
+.msg-card__status { margin-left: auto; font-weight: 800; font-size: 13px; padding: 2px 10px; border-radius: 999px; background: #e7f6ec; color: #146b38; }
+.msg-card__status--skipped { background: #eef1f5; color: #3a4654; }
+.msg-card__to { font-size: 15px; }
+.msg-card__text { font: inherit; font-size: 17px; line-height: 1.4; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #c9d3de; resize: vertical; min-height: 96px; color: var(--ink); background: #fff; }
+.msg-card__ai { display: flex; gap: 8px; }
+.msg-card__ask { flex: 1; font: inherit; font-size: 15px; padding: 9px 12px; border-radius: 10px; border: 1.5px solid #c9d3de; min-height: 42px; }
+.msg-card__note { font-size: 13px; color: #5c4400; background: #fff7e3; border-radius: 8px; padding: 6px 10px; }
+.msg-card__actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.msg-btn { font: inherit; font-weight: 700; font-size: 15px; padding: 9px 16px; border-radius: 10px; border: 1.5px solid #1b2a41; background: #fff; color: #1b2a41; text-decoration: none; display: inline-flex; align-items: center; min-height: 42px; }
+.msg-btn:disabled { opacity: .5; }
+.msg-btn--primary { background: #1b2a41; color: #fff; }
+.msg-btn--ghost { border-color: #c9d3de; color: #3a4654; }
+.msg-done summary { cursor: pointer; font-weight: 700; display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+.msg-done__clear { min-height: 32px; padding: 4px 10px; font-size: 13px; }
+.msg-settings { display: flex; gap: 10px; align-items: flex-end; border-top: 1px solid #e3e8ee; padding-top: 12px; }
+.msg-settings label { flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.count-stack__row { display: flex; align-items: center; gap: 8px; justify-content: center; }
+.cv-invite { display: flex; align-items: center; gap: 12px; padding: 10px 16px; margin-bottom: 10px; border-radius: 14px; border: 2px solid #c9d3de; background: #fff; cursor: pointer; }
+.cv-invite.is-on { border-color: #2b8f53; background: #f4fbf6; }
+.cv-invite input { width: 26px; height: 26px; accent-color: #2b8f53; flex: none; }
+.cv-invite span { display: flex; flex-direction: column; }
+.cv-invite b { font-size: 18px; }
+.cv-invite small { font-size: 13px; color: var(--muted); }
+button.cv-why { cursor: pointer; opacity: 1; height: 44px; font-size: 15px; padding: 0 16px; border-radius: 12px; }
+button.cv-why:active { background: #16283e; color: #fff; }
+
+/* v1.8.1: post-trial outcomes (Messages) and the purchase-link list */
+.trial-out { display: flex; flex-direction: column; gap: 10px; }
+.trial-out__kid { display: flex; flex-direction: column; gap: 6px; }
+.trial-out__who { font-size: 16px; }
+.trial-out__class { color: var(--muted); font-size: 14px; margin-left: 6px; }
+.trial-out__opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.trial-out__opt { font: inherit; font-size: 15px; font-weight: 700; text-align: left; min-height: 48px; padding: 8px 12px; border-radius: 10px; border: 1.5px solid #c9d3de; background: #fff; color: #1b2a41; display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+.trial-out__opt.is-on { border-color: #128EFE; background: #e9f5ff; box-shadow: inset 0 0 0 1.5px #128EFE; }
+.trial-out__tag { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: #8a6400; }
+.trial-out__other { display: flex; gap: 10px; align-items: center; font-size: 15px; font-weight: 700; }
+.trial-out__other select { font: inherit; font-size: 15px; min-height: 42px; padding: 6px 10px; border-radius: 10px; border: 1.5px solid #c9d3de; background: #fff; flex: 1; }
+.msg-links { border-top: 1px solid #e3e8ee; padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.msg-links summary { cursor: pointer; font-weight: 700; padding: 4px 0; }
+.msg-links__hint { font-size: 13px; color: var(--muted); margin: 4px 0 8px; }
+.msg-links__row { display: flex; gap: 8px; margin-bottom: 8px; }
+.msg-links__code { flex: 0 0 90px; }
+.msg-links__when { flex: 0 0 180px; }
+.msg-links__gi { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+
+/* v1.8.1: Coach view fits one iPad screen in landscape.
+   A compact top card; the lower panel takes the rest of the height and scrolls inside itself;
+   the Students' View tab fits with no scrolling (photo sized to the height left). */
+.cv-top__picwrap { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.cv-top__picwrap .cv-top__mark { margin-top: 0; font-size: 12px; line-height: 1.25; display: block; }
+@media (orientation: landscape) and (min-width: 1001px) {
+  .cv-wrap { padding: 20px 28px; }
+  .cv__head { padding: 10px 18px 8px; }
+  .cv__body { padding: 0 18px 16px; gap: 10px; }
+  /* v1.14.40 (P0): only the Coach view's split layout clips its body (its panes scroll inside themselves). This rule used to
+     hit every .cv__body, so Student-mode student details could not scroll on an iPad in landscape (> 1000 px wide). */
+  .cv--coach .cv__body { overflow: hidden; }
+  .cv-top { grid-template-columns: 128px minmax(0, 1fr) minmax(220px, 27%); gap: 16px; padding: 12px 14px; flex: none; }
+  .cv-top__name { font-size: 28px; margin-bottom: 6px; }
+  .cv-chips { margin-bottom: 6px; }
+  .cv-top__rank { font-size: 16px; }
+  .cv-top__rates { flex-wrap: nowrap; gap: 14px; margin-top: 4px; }
+  .cv-top__actions { margin-top: 0; gap: 6px; }
+  .cv-top__actions .ess-btn, .cv-top__actions button.cv-why { height: 40px; min-width: 210px; }
+  /* Guardian cards: name on top, phone note and Call/Text side by side; a third guardian scrolls inside the column. */
+  .cv-top__guardians { gap: 8px; max-height: 176px; overflow: auto; }
+  .cv-guardian { padding: 8px 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 8px; flex: none; }
+  .cv-guardian__name { grid-column: 1 / -1; font-size: 16px; }
+  .cv-guardian__phone { margin: 4px 0 0; font-size: 12px; line-height: 1.2; }
+  .cv-guardian__btns { margin-top: 4px; gap: 6px; }
+  .cv-guardian__btn { height: 32px; padding: 0 10px; font-size: 13px; }
+  .cv-invite { padding: 6px 14px; margin-bottom: 0; flex: none; }
+  .cv-split { flex: 1 1 0; min-height: 0; }
+  .cv-nav { overflow: auto; padding: 10px 8px; }
+  .cv-nav__item { padding: 10px 12px; font-size: 17px; }
+  .cv-pane { overflow: auto; min-height: 0; padding: 12px 18px 14px; -webkit-overflow-scrolling: touch; }
+  .cv-pane__title { font-size: 22px; margin-bottom: 8px; }
+  /* v1.8.3 (Gabe, 17 Nov 2:42 PM): the Students' View tab is the FULLER version: the whole window scrolls a little
+     instead of squeezing it, and the top card keeps its percentages. */
+  .cv--tab-student .cv__body { overflow: auto; }
+  .cv--tab-student .cv-split { flex: none; min-height: 520px; overflow: visible; }
+  .cv--tab-student .cv-pane { overflow: visible; }
+}
+
+/* v1.8.2: camera button on the Coach view photo, and the crop step's Retake / library buttons. */
+.cv-top__pic { position: relative; }
+.cv-top__cam { position: absolute; right: 6px; bottom: 22px; z-index: 6; width: 40px; height: 40px; border-radius: 50%; border: 2px solid #fff; background: rgba(22, 40, 62, 0.82); color: #fff; display: grid; place-items: center; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.cv-top__cam:disabled { opacity: .5; }
+.crop-overlay__retake { cursor: pointer; }
+.crop-overlay__retake.is-disabled { opacity: .5; pointer-events: none; }
+label.crop-overlay__textbtn { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; }
+/* v1.8.2: the crop square leaves room for the bar and tools on an iPad (zoom slider was hidden under it). */
+.crop-stage__frame { width: min(72vw, 72vh, calc(100vh - 300px)); height: min(72vw, 72vh, calc(100vh - 300px)); }
+/* v1.8.3: Send from the studio Quo line */
+.msg-btn--send { background: #128EFE; color: #fff; border: 2px solid #FFD731; box-shadow: 0 2px 6px rgba(18,142,254,.35); }
+.msg-btn--send:disabled { opacity: .6; }
+
+/* v1.8.3 (Gabe, 17 Nov 2:42 PM HST): Students' View, fuller. The top shows everything critical together: the photo with
+   the belt (color + rank) under it, then name, rank, both percentages and the 60-day class count side by side. */
+.cv--students { max-width: 1240px; }
+.sv2__pic { display: flex; flex-direction: column; gap: 0; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-2); background: #fff; }
+.sv2__pic .sv2__photo { border-radius: 0; box-shadow: none; }
+.sv2__pic .sv2__belt { height: 26px; }
+.sv2__beltname { padding: 8px 12px; font-size: 16px; font-weight: 700; color: var(--ink); background: #fff; }
+.sv2__key { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 18px 26px; margin-top: 4px; }
+.sv2__count { display: grid; gap: 2px; padding: 10px 14px; border-radius: 14px; background: #E9F5FF; min-width: 150px; }
+.sv2__count b { font-size: 44px; font-weight: 800; line-height: 1; letter-spacing: -1.5px; color: var(--ink); }
+.sv2__count span { font-size: 13px; font-weight: 650; color: var(--ink-2, #34425a); }
+.sv2__count--unknown b { color: var(--muted-2, #8a94a1); }
+
+/* v1.8.4 (UI only): Purchase window */
+.store { position: fixed; z-index: 60; top: 5vh; bottom: 5vh; left: 50%; transform: translateX(-50%); width: min(880px, 94vw); background: #fff; border-radius: 18px; box-shadow: 0 20px 60px rgba(0,0,0,.25); display: flex; flex-direction: column; overflow: hidden; }
+.store__head { display: flex; align-items: center; gap: 14px; padding: 14px 20px; border-bottom: 1px solid #e3e8ee; flex-wrap: wrap; }
+.store__head h2 { margin: 0; font-size: 26px; }
+.store__sub { flex: 1; color: var(--muted); font-size: 14px; min-width: 200px; }
+.store__body { flex: 1; min-height: 0; display: grid; grid-template-columns: 210px minmax(0, 1fr); }
+.store__nav { display: flex; flex-direction: column; gap: 4px; padding: 12px 8px; background: #f6f2ea; border-right: 1px solid #e3e8ee; overflow: auto; }
+.store__common { margin-left: 8px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: #8a6400; }
+.store__items { overflow: auto; padding: 14px 18px; display: flex; flex-direction: column; gap: 14px; }
+.store__group { display: flex; flex-direction: column; gap: 8px; }
+.store__item { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; padding: 10px 14px; border-radius: 12px; border: 1.5px solid #c9d3de; background: #fff; font: inherit; font-size: 16px; font-weight: 700; color: #1b2a41; text-align: left; }
+.store__item.is-pending { background: #f1f4f7; color: #5b6673; border-style: dashed; }
+.store__price { font-weight: 800; white-space: nowrap; }
+.store__soon { font-size: 13px; font-weight: 700; color: #5b6673; white-space: nowrap; }
+.store__review { padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; overflow: auto; }
+.store__line { display: flex; justify-content: space-between; gap: 12px; font-size: 20px; }
+.store__received { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.cv-purchase__hint { margin: 0; color: var(--muted); font-size: 15px; }
+/* v1.8.5 polish: the Coach view type chips fit on one row at 1024-1100 wide (they were cut off past "Coach"). */
+@media (orientation: landscape) and (max-width: 1100px) {
+  .cv-chips { gap: 4px; }
+  .cv-chips .chip { height: 28px; padding: 0 8px; font-size: 13px; }
+}
+/* v1.8.5 self-review: 44px touch targets in the v1.8.x screens (Messages, Purchase, camera, crop, side navs). */
+.msg-btn { min-height: 44px; }
+.cv-top__cam { width: 44px; height: 44px; }
+.crop-overlay__bar .btn, .crop-overlay__textbtn { min-height: 44px; display: inline-flex; align-items: center; }
+.crop-zoom input[type='range'] { height: 44px; }
+.cv-nav__item { min-height: 44px; }
+/* v1.8.5 (display only): link to the item's public store page */
+.store__link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: #128EFE; }
+
+/* v1.8.5 (Gabe, 17 Nov 4:38 PM HST, approved): 2⅓ rows of roster cards on the 11-inch iPad in landscape.
+   "Mark attendance completed" moves into the footer bar (44px tall) and its separate strip is gone; each card is a
+   3:2 photo (whole photo shown, never cropped), the belt bar, the name, then one row: rates (Coach mode), the
+   60-day count, "i" and the gear. The icons look 32px but each has a 44px tap area. */
+:root { --footer-h: 56px; }
+.footer { gap: 14px; }
+.footer .complete-bar { position: static; flex: none; padding: 0; margin: 0; display: flex; }
+.footer .complete-bar .btn-complete--big { height: 44px; min-width: 0; padding: 0 22px; font-size: 17px; border-radius: 12px; }
+.roster--docked, .roster--mode-coach { padding-bottom: calc(var(--footer-h) + env(safe-area-inset-bottom) + 12px); }
+.card__photo { aspect-ratio: 3 / 2; }
+.card__meta { display: flex; flex-direction: column; align-items: stretch; gap: 2px; min-height: 0; padding: 4px 2px 4px; }
+.card__name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card__row { display: flex; align-items: center; gap: 6px; min-height: 34px; }
+.card__row .card-rates { margin-top: 0; }
+.card__spacer { flex: 1; }
+.card__row .count60 { margin-top: 0; }
+.card__icons { display: flex; flex-direction: row; gap: 12px; }
+.card__icons .gear { position: relative; width: 32px; height: 32px; }
+.card__icons .gear::before { content: ''; position: absolute; inset: -6px; border-radius: 50%; }
+/* v1.8.5: narrow windows (iPad split view): the footer keeps the version and the button; the legend steps aside. */
+@media (max-width: 720px) { .footer .legend { display: none; } }
+
+/* v1.11.2 (Gabe t264u): rebuilt crop step. Still square frame, the photo moves under it; big bottom buttons.
+   Sized so the frame + slider + buttons fit at 1024×768 (old iPad), 1180×820 and 820×1180. */
+.crop2 { overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.crop2 .crop-overlay__bar { padding: 10px 16px; }
+.crop2 .crop-stage { padding: 4px 0; }
+.crop2 .crop-stage__frame {
+  width: min(86vw, calc(100vh - 290px)); height: min(86vw, calc(100vh - 290px));
+  touch-action: none; cursor: grab; -webkit-tap-highlight-color: transparent;
+}
+.crop2 .crop-stage__img { position: absolute; left: 0; top: 0; max-width: none; max-height: none; transform-origin: 0 0; pointer-events: none; will-change: transform; }
+.crop2__status { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; color: rgba(255,255,255,.8); font-weight: 700; }
+.crop2 .crop-overlay__tools { padding: 8px 20px 18px; gap: 8px; }
+.crop2__actions { display: flex; gap: 14px; width: min(760px, 94vw); justify-content: center; }
+.crop2__btn { flex: 1; min-height: 60px; font-size: 19px; font-weight: 800; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.crop2__btn--ghost { background: rgba(255,255,255,.12); color: #fff; border: 2px solid rgba(255,255,255,.5); }
+.crop2__btn--use { flex: 1.4; background: var(--brand-gold, #f2b705); color: #111; border: none; }
+.crop2__btn--use:disabled { opacity: .5; }
+.crop2__btn.is-disabled { opacity: .5; pointer-events: none; }
+
+/* v1.12.x (Gabe t266u): Coach Notes save */
+.cv-notes--v1120 { display: flex; flex-direction: column; gap: 8px; }
+.cv-notes__scope { display: flex; gap: 8px; }
+.cv-notes__bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.cv-notes__who { font-size: 14px; color: #44505c; display: flex; align-items: center; gap: 8px; }
+.cv-notes__me { padding: 4px 10px; font-size: 13px; }
+.cv-notes__save { min-height: 44px; padding: 0 20px; }
+.cv-notes__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; max-height: 260px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.cv-notes__list li { background: #f6f8fa; border: 1px solid #e1e6ec; border-radius: 10px; padding: 8px 12px; font-size: 14px; white-space: pre-wrap; }
+.cv-notes__empty { color: #6b7785; font-size: 14px; }
+
+/* v1.12.x: parent text + feedback sheets */
+.ptext { background: #fff; border-radius: 18px; padding: 20px 22px; width: min(560px, 92vw); max-height: 88vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,.25); display: flex; flex-direction: column; gap: 10px; }
+.ptext h2 { margin: 0; font-size: 21px; }
+.ptext h2 small { font-weight: 500; color: #6b7785; font-size: 15px; margin-left: 6px; }
+.ptext__lede { margin: 0; color: #44505c; font-size: 14px; }
+/* v1.14.43 (CALAHR 23 Nov J): the welcome / clock notice is readable at arm's length on the iPad */
+.clock-notice .ptext__lede { color: #1f2a37; font-size: 19px; line-height: 1.4; font-weight: 600; }
+.ptext__text { width: 100%; min-height: 110px; font-size: 16px; }
+.ptext__actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.feedback__shot { display: flex; align-items: center; gap: 10px; }
+.feedback__shot img { max-height: 90px; max-width: 160px; border-radius: 8px; border: 1px solid #d5dbe2; }
+/* v1.14.27 (Gabe item 6): the screenshot checkbox (ON by default), its thumbnail, and the small photo link */
+.feedback__shot { flex-wrap: wrap; min-height: 44px; }
+.feedback__shotcheck { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; cursor: pointer; }
+.feedback__shotcheck input { width: 22px; height: 22px; accent-color: var(--navy); }
+.feedback__thumb { box-shadow: 0 1px 4px rgba(0, 0, 0, .12); }
+.feedback__photolink { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; color: var(--navy); text-decoration: underline; cursor: pointer; }
+.feedback-btn { margin-left: 8px; padding: 4px 10px; min-height: 30px; border-radius: 999px; border: 1px solid #c9d3de; background: #fff; color: #33404d; font-size: 13px; font-weight: 600; }
+a.cv-guardian__btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.checkout__row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.checkout__lbl { font-weight: 600; color: #44505c; min-width: 64px; }
+.checkout__disc { min-width: 60px; text-align: center; font-weight: 600; }
+.checkout__total { font-size: 20px; }
+.checkout__payer { flex: 1 1 160px; min-height: 40px; }
+.checkout__sum { display: grid; grid-template-columns: 110px 1fr; gap: 6px 12px; margin: 0; font-size: 16px; }
+.checkout__sum dt { color: #6b7785; }
+.checkout__sum dd { margin: 0; font-weight: 600; }
+.checkout__result { display: flex; flex-direction: column; gap: 6px; font-size: 16px; }
+.checkout__url { word-break: break-all; }
+.checkout__mock { color: #9a5b00; font-weight: 600; }
+.checkout__who { color: #6b7785; font-size: 14px; }
+.trial-out__opt small { font-weight: 500; color: #2a7a3b; margin-left: 4px; }
+.apin__coaches { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.apin__coach { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.apin__staff { font-size: 12px; color: #6b7785; }
+.apin__form { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.apin__form select { min-height: 40px; }
+.checkout .chip.chip--on, .cv-notes--v1120 .chip.chip--on, .feedback .chip.chip--on { background: var(--navy); border-color: var(--navy); color: #fff; opacity: 1; }
+/* v1.12.4: record-only checkout + consent badges */
+.checkout__methods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.checkout__consent { display: flex; flex-direction: column; gap: 8px; }
+.checkout__text { width: 100%; min-height: 110px; font-size: 16px; line-height: 1.4; padding: 10px 12px; box-sizing: border-box; }
+.checkout__consent-preview { white-space: pre-wrap; font-weight: 500; }
+.store__replies { margin-top: auto; border-top: 1px solid #e3d9c6; }
+.consent-row { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border: 1.5px solid #c9d3de; border-radius: 12px; background: #fff; }
+.consent-row__top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.consent-row__reply { font-style: italic; color: #34414f; }
+.consent-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 800; white-space: nowrap; }
+.consent-badge--pending { background: #fff3d6; color: #7a5200; }
+.consent-badge--yes { background: #dff3e4; color: #1d6b34; }
+.consent-badge--no { background: #f1f4f7; color: #44505c; }
+.consent-badge--expired { background: #f1f4f7; color: #5b6673; }
+.consent-badge--review { background: #fde2e1; color: #9b1c17; }

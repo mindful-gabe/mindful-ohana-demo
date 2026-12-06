@@ -1,0 +1,22 @@
+/* t292 (Gabe t292u + t293u): clickable attendance-type pills, the More row, the confirm line and "Suggest as…". */
+.cv-types { margin-bottom: 8px; }
+.cv-types .cv-chips { margin-bottom: 0; flex-wrap: wrap; overflow: visible; row-gap: 6px; }
+.cv-chips--more { margin-top: 6px; }
+.cv-types .chip.chip--on { background: var(--navy); border-color: var(--navy); color: #fff; opacity: 1; filter: none; }
+.cv-chips .chip.chip--pick { background: #fff; border: 1.5px solid #1F6AF5; color: #0B3E8F; cursor: pointer; }
+.cv-chips .chip.chip--pick:active { background: #E6EFFF; }
+.cv-chips .chip.chip--more { background: #F2F4F7; border: 1.5px dashed #7A8794; color: #33404D; cursor: pointer; }
+.cv-chips .chip.chip--more-open { border-style: solid; background: #E3E6EA; }
+.cv-types__why { margin-top: 4px; font-size: 12px; color: #5A6672; }
+.cv-suggest--none { visibility: hidden; display: block; }
+.cv-suggest--done { background: #E3F0E6; color: #24573A; border-color: #9CC8AA; opacity: 1; }
+.detail-confirm h2 { font-size: 22px; }
+.detail-confirm__go { background: #1F6AF5; color: #fff; border-color: #1F6AF5; flex-direction: row; }
+.sug-list { display: grid; gap: 10px; }
+.sug-card { border: 1px solid #D5DCE3; border-radius: 12px; background: #fff; padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; }
+.sug-card--done { opacity: 0.6; }
+.sug-card__name { font-size: 16px; }
+.sug-card__when { font-size: 13px; color: #4A5560; margin-top: 2px; }
+.sug-card__label { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 600; color: #0B3E8F; background: #E6EFFF; border-radius: 10px; padding: 2px 8px; }
+.sug-card__notes { margin: 6px 0 0; font-size: 13px; color: #33404D; }
+.sug-card__actions { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; flex: none; }

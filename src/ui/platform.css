@@ -1,0 +1,75 @@
+/* Platform reliability: stale-data banner (src/ui/StaleBanner.tsx). Plain flexbox + no newer CSS, so it renders the
+   same on older iPad Safari. */
+.stale-banner {
+  display: flex; flex-wrap: wrap; align-items: center;
+  margin: 6px var(--pad-x, 24px) 0; padding: 8px 12px;
+  border: 1px solid var(--amber-line, #ecd48f); border-radius: 10px;
+  background: var(--amber-bg, #fff6dd); color: var(--amber-ink, #7a5300);
+  font-size: 14px; line-height: 1.35;
+}
+.stale-banner > * { margin: 2px 12px 2px 0; }
+.stale-banner strong { font-weight: 650; }
+.stale-banner--none { border-color: #e4a3a8; background: #fdeeee; color: #8a1c25; }
+.stale-banner--offline { border-color: var(--line, #dcd6cb); background: var(--surface, #fffdf8); color: var(--ink-2, #3a4a5c); }
+.stale-banner__meta { font-size: 13px; opacity: 0.85; }
+.stale-banner__btn {
+  margin-left: auto; min-height: 36px; padding: 0 14px; border-radius: 18px;
+  border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; font-weight: 600;
+}
+@media (max-width: 700px) {
+  .stale-banner { margin: 4px 10px 0; font-size: 13px; }
+  .stale-banner__btn { margin-left: 0; }
+}
+.stale-banner--offline-text,
+.stale-banner--offline-text .stale-banner__meta { font-size: 16px; opacity: 1; }
+
+/* Platform phase 2: gentle "New version" banner (calm blue, never covers the roster). */
+.update-banner {
+  display: flex; flex-wrap: wrap; align-items: center;
+  margin: 6px var(--pad-x, 24px) 0; padding: 7px 12px;
+  border: 1px solid #b9cfe6; border-radius: 10px;
+  background: #eef5fc; color: #1f4466; font-size: 14px; line-height: 1.35;
+}
+.update-banner > * { margin: 2px 10px 2px 0; }
+.update-banner__dot { width: 8px; height: 8px; border-radius: 50%; background: #3b7fc4; flex: none; }
+.update-banner__text { flex: 1 1 auto; }
+.update-banner__meta { opacity: 0.85; font-size: 13px; }
+.update-banner__btn {
+  margin-left: auto; padding: 6px 14px; min-height: 36px;
+  border: 1px solid #3b7fc4; border-radius: 999px; background: #fff; color: #1f4466;
+  font: inherit; font-weight: 600; cursor: pointer;
+}
+.update-banner__btn:disabled { opacity: 0.6; cursor: default; }
+
+/* Platform phase 2: this iPad's write log (Coach mode). */
+.audit-sheet { max-width: 720px; width: calc(100vw - 32px); padding: 18px 22px 16px; box-sizing: border-box; margin: 24px auto; }
+.audit-sheet h2 { margin: 0 0 4px; }
+.audit-sheet__note { font-size: 13px; color: var(--ink-2, #3a4a5c); margin: 0 0 8px; }
+.audit-filter { display: flex; gap: 6px; margin: 0 0 8px; flex-wrap: wrap; }
+.audit-filter button { padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line, #dcd6cb); background: #fff; font: inherit; font-size: 13px; }
+.audit-filter button[aria-pressed='true'] { background: #1f4466; color: #fff; border-color: #1f4466; }
+.audit-list { list-style: none; margin: 0 0 12px; padding: 0; max-height: 58vh; overflow: auto; -webkit-overflow-scrolling: touch; }
+.audit-row { display: grid; grid-template-columns: 74px 1fr auto; gap: 4px 10px; align-items: baseline; padding: 7px 2px; border-bottom: 1px solid var(--line, #ece7dd); font-size: 14px; }
+.audit-row__time { color: var(--ink-2, #3a4a5c); font-variant-numeric: tabular-nums; font-size: 13px; }
+.audit-row__who { font-weight: 600; }
+.audit-row__what { grid-column: 2; color: var(--ink-2, #3a4a5c); font-size: 13px; }
+.audit-row.audit-row__day { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2, #3a4a5c); padding: 10px 2px 2px; border-bottom: 0; }
+.audit-state { grid-row: 1 / span 2; grid-column: 3; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 650; white-space: nowrap; }
+.audit-state--synced { background: #e6f4ea; color: #1e6b34; }
+.audit-state--waiting { background: #fff6dd; color: #7a5300; }
+.audit-state--failed { background: #fdeeee; color: #8a1c25; }
+.audit-state--dropped { background: #f0eeea; color: #5b564c; }
+.audit-empty { padding: 18px 4px; color: var(--ink-2, #3a4a5c); }
+
+/* Platform phase 2: Office mode server log panel. */
+.serverlog { margin-top: 18px; border-top: 1px solid var(--line, #dcd6cb); padding-top: 12px; }
+.serverlog h3 { margin: 0 0 6px; font-size: 16px; }
+.serverlog__row { font-family: ui-monospace, Menlo, monospace; font-size: 12px; padding: 3px 0; border-bottom: 1px dashed #ece7dd; word-break: break-word; }
+.serverlog__head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+.audit-entry { margin: 6px var(--pad-x, 24px) 0; display: flex; justify-content: flex-end; }
+.audit-entry__btn { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line, #dcd6cb); background: var(--surface, #fffdf8); font: inherit; font-size: 13px; color: var(--ink-2, #3a4a5c); }
+@media (max-width: 600px) {
+  .update-banner { margin: 4px 10px 0; font-size: 13px; }
+  .update-banner__dot { display: none; }
+  .audit-row { grid-template-columns: 62px 1fr auto; }
+}

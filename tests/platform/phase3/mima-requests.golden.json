@@ -1,0 +1,18 @@
+{
+ "pause": "Aloha Pat! We've got Sample's pause noted. [Last class: DATE, back on: DATE.] Mahalo for letting us know, and we'll see Sample when you're back! - Mindful Martial Arts team",
+ "pause.bare": "Aloha there! We've got your child's pause noted. [Last class: DATE, back on: DATE.] Mahalo for letting us know, and we'll see your child when you're back! - Mindful Martial Arts team",
+ "class-switch": "Aloha Pat! We can switch Sample to [NEW CLASS] starting [DATE]. Sample's last [OLD CLASS] will be [DATE]. Mahalo! - Mindful Martial Arts team",
+ "class-switch.bare": "Aloha there! We can switch your child to [NEW CLASS] starting [DATE]. your child's last [OLD CLASS] will be [DATE]. Mahalo! - Mindful Martial Arts team",
+ "make-up": "Aloha Pat! Sample is welcome to make up a class. You can book it at https://www.mindfulmartialarts.org/book-a-makeup-class (code MAKE-UP) so we can plan for Sample. Mahalo! - Mindful Martial Arts team",
+ "make-up.bare": "Aloha there! your child is welcome to make up a class. You can book it at https://www.mindfulmartialarts.org/book-a-makeup-class (code MAKE-UP) so we can plan for your child. Mahalo! - Mindful Martial Arts team",
+ "cancel": "Aloha Pat, mahalo for letting us know. We've noted Sample's last class as [DATE]. If a pause or a different class time would help instead, we're happy to set that up. It's been a joy having Sample on the mat! - Mindful Martial Arts team",
+ "cancel.bare": "Aloha there, mahalo for letting us know. We've noted your child's last class as [DATE]. If a pause or a different class time would help instead, we're happy to set that up. It's been a joy having your child on the mat! - Mindful Martial Arts team",
+ "card-update": "Aloha Pat! Just a heads-up that the card on file for Sample's membership didn't go through this month. We emailed you a secure link to update it. Mahalo, and let us know if you have any questions! - Mindful Martial Arts team",
+ "card-update.bare": "Aloha there! Just a heads-up that the card on file for your child's membership didn't go through this month. We emailed you a secure link to update it. Mahalo, and let us know if you have any questions! - Mindful Martial Arts team",
+ "gi": "Aloha Pat! We can get Sample a gi in size [SIZE]. You can order it here: https://example.test/gi. We'll have it ready at class. Mahalo! - Mindful Martial Arts team",
+ "gi.bare": "Aloha there! We can get your child a gi in size [SIZE]. We'll have it ready at class. Mahalo! - Mindful Martial Arts team",
+ "schedule": "Aloha Pat! [ANSWER]. Mahalo for asking! - Mindful Martial Arts team",
+ "schedule.bare": "Aloha there! [ANSWER]. Mahalo for asking! - Mindful Martial Arts team",
+ "other": "Aloha Pat! - Mindful Martial Arts team",
+ "other.bare": "Aloha there! - Mindful Martial Arts team"
+}

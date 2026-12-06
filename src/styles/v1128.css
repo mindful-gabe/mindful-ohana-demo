@@ -1,0 +1,231 @@
+/* v1.12.8 (Gabe t289u, 19 Nov 2026, iPhone photo): "at least six cards, if not eight", header one-half to two-thirds
+   the size, not fixed (it scrolls away), logo and bell not fuzzy, trials right after coaches and assistants (roster.ts).
+   Loaded last. Everything layout-related is inside the phone media queries, so iPad layouts are unchanged. */
+
+/* ---- all sizes: the short date only shows on phones ---- */
+.dateheader__short { display: none; }
+
+/* ---- all sizes: sharpness ----
+   The swipe-to-change-day label carried a permanent `will-change: transform`, which keeps it on its own GPU layer.
+   WebKit then composites the overlapping header pieces too and draws them at fractional offsets, which softens small
+   vector art and text (the knot mark, the tagline, the bell). Only promote the label while it is actually moving. */
+.dateheader { will-change: auto; }
+.dateheader--dragging, .dateheader--settle { will-change: transform; }
+
+/* ---------------- phone portrait ---------------- */
+@media (max-width: 600px) {
+  /* 3. The header is NOT fixed: the whole page scrolls (header, tabs, cards); only the footer stays docked. */
+  html, body { height: auto; min-height: 100%; }
+  #app, .app { height: auto; min-height: 100%; }
+  .app > .roster { flex: none; overflow: visible; }
+
+  /* 2. Compact header, three slim rows on whole-pixel heights (no half-pixel centring that blurs the art):
+       row 1: logo ............ [menu] bell sync
+       row 2: date ............ N of M present
+       row 3: mode badge ...... + Add student          */
+  .topbar,
+  .topbar--student, .topbar--locked, .topbar--coach, .topbar--coach-on {
+    grid-template-rows: 32px 30px 32px; row-gap: 4px; column-gap: 6px; padding: 5px var(--pad-x) 4px;
+  }
+  .topbar:not(.topbar--coach-on) { grid-template-rows: 32px 30px; }
+
+  /* 4. Logo pill: no blurred blue glow round a blue pill (it read as a fuzzy edge); integer sizes for the knot. */
+  .brand--mima { height: 32px; box-sizing: border-box; padding: 4px 10px 4px 6px; gap: 6px; border-radius: 9px; box-shadow: none; }
+  .brand--mima .logo { width: 19px; height: 24px; }
+  .brand--mima .logo > .logo__mark { width: 19px; height: 24px; }
+  .brand--mima .brand-wordmark__name { font-size: 14px; line-height: 15px; letter-spacing: 0.03em; }
+  .brand--mima .brand-wordmark__tagline { font-size: 9px; line-height: 10px; margin-top: 0; letter-spacing: 0.02em; }
+
+  /* 4. Bell: 32px box, 1px border, 20px icon -> centred on whole pixels; 2px stroke instead of 1.5px. */
+  .topbar .msg-bell { width: 32px; height: 32px; border-radius: 9px; border-width: 1px; }
+  .topbar .msg-bell svg { width: 20px; height: 20px; stroke-width: 2.4; }
+  .topbar .msg-bell::before { content: ''; position: absolute; inset: -6px; }
+  .topbar .sync-chip { height: 24px; }
+  .coach-menu__btn { width: 36px; height: 32px; }
+  .coach-menu__list { top: 46px; }
+
+  /* Row 2: one-line short date + the present count */
+  .dateheader { flex-direction: row; gap: 6px; min-height: 0; height: 30px; padding: 0 4px; box-sizing: border-box; align-items: center; }
+  .dateheader__long { display: none; }
+  .dateheader__short { display: inline; }
+  .dateheader__date, .topbar--coach-on .dateheader__date { font-size: 18px; letter-spacing: -0.4px; line-height: 20px; }
+  .dateheader__sub { font-size: 11px; margin-top: 0; line-height: 14px; }
+  .topbar .present-box { height: 28px; line-height: 26px; padding: 0 10px; border-radius: 8px; border-width: 1px; font-size: 13px; }
+  .topbar .present-box b { font-size: 18px; }
+  .datepicker { top: 48px; }
+
+  /* Row 3: Student / Coach Mode badge and + Add student, 32px each */
+  .topbar--coach-on .coach-mode-btn { min-height: 0; height: 32px; padding: 0 12px 0 10px; gap: 8px; border-radius: 10px; border-width: 1px; box-shadow: none; }
+  .topbar--coach-on .coach-mode-btn__dot { width: 10px; height: 10px; box-shadow: 0 0 0 3px rgba(95, 211, 138, 0.28); }
+  .topbar--coach-on .coach-mode-btn__text { gap: 1px; }
+  .topbar--coach-on .coach-mode-btn__text b { font-size: 15px !important; line-height: 16px; }
+  .topbar--coach-on .coach-mode-btn__text small { font-size: 10px; line-height: 11px; }
+  .topbar .btn-add-student { height: 32px; font-size: 14px; border-radius: 10px; box-shadow: none; }
+  .topbar .btn-add-student svg { width: 16px; height: 16px; }
+
+  /* Class tabs: one slim row */
+  .tabsrow { gap: 6px; padding-bottom: 5px; }
+  .tabs { padding: 2px; border-radius: 9px; }
+  .tab { height: 28px; font-size: 14px; padding: 0 8px 0 10px; gap: 6px; }
+  .tab__count { min-width: 18px; height: 18px; font-size: 11px; }
+  .tabsrow__right .btn-add-student { height: 32px; }
+  .noticerow--quiet { min-height: 4px; padding-top: 0; padding-bottom: 0; }
+
+  /* 1. Cards: 3 columns of compact cards (square photo, 10px belt bar, name, badge, one row of chips + eye).
+     390 x 844 and 430 x 932 both show 9 whole cards above the footer (3 rows) with a 4th row peeking. */
+  .grid, .roster--locked .grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px; }
+  .roster--locked .grid { padding: 4px; }
+  .card { padding: 2px 2px 0; border-width: 1px; border-radius: 9px; }
+  .card__photo { border-radius: 6px 6px 0 0; }
+  .photo-initials { font-size: 26px; letter-spacing: -1px; }
+  .card__belt, .card .belt { aspect-ratio: auto; height: 10px; }
+  .card__belt { border-radius: 0 0 4px 4px; }
+  .card__meta { padding: 3px 1px 3px; gap: 1px; }
+  .card__name { font-size: 12px; line-height: 14px; letter-spacing: -0.3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .card .badge { margin-top: 2px; height: 14px; padding: 0 5px; font-size: 7.5px; letter-spacing: 0.5px; border-radius: 7px; }
+  .card__sub { font-size: 9px; margin-top: 1px; }
+  .card__row { min-height: 26px; gap: 3px; flex-wrap: wrap; row-gap: 2px; }
+  .card__row .tenure { height: 18px; padding: 0 5px 0 4px; font-size: 10px; gap: 2px; }
+  .card__row .tenure__icon { width: 9px; height: 9px; }
+  .tenure--inline { height: 14px; margin: 2px 0 0 3px; font-size: 8.5px; padding: 0 4px 0 3px; }
+  .card__row .card-rates { font-size: 10.5px; }
+  .card__row .count60 { height: 16px; min-width: 16px; font-size: 9.5px; padding: 0 3px; }
+  .card__icons { gap: 4px; }
+  .card__icons .card__eye { width: 30px; height: 24px; border-radius: 8px; border-width: 1px; }
+  .card__icons .card__eye svg { width: 18px; height: 18px; }
+  .card__icons .card__star { width: 24px; height: 24px; }
+  .card__icons .card__star svg { width: 14px; height: 14px; }
+  .motd-badge { font-size: 8px; padding: 1px 4px; }
+
+  /* Footer (stays docked): in Coach mode the store button squeezed "Mark attendance completed" into an ellipsis */
+  .footer { gap: 6px; }
+  .footer .complete-bar .btn-complete--big { font-size: 14px; padding: 0 10px; letter-spacing: -0.2px; }
+}
+
+/* ---------------- phone landscape ---------------- */
+@media (orientation: landscape) and (max-height: 500px) {
+  /* 3. Same here: the one-row header scrolls away with the cards. */
+  html, body { height: auto; min-height: 100%; }
+  #app, .app { height: auto; min-height: 100%; }
+  .app > .roster { flex: none; overflow: visible; }
+  .brand--mima { box-shadow: none; }
+}
+
+/* v1.14.10 (Gabe, iPhone screenshot of a Mini Ninjas class, 8 cards): "make the student photos bigger. With 8 cards in a
+   class, all 8 should be visible on one screen without scrolling, and at least the photo part of the bottom-row cards must
+   show. The text under the bottom-row photos can be cut off."
+   Phones only (iPad unchanged). The photo is square when the screen is tall enough, otherwise as tall as fits: two whole
+   rows of cards plus the third row's photos above the footer. --k = everything on screen that is not a photo (header, tabs,
+   footer, two cards' text and belt bars, gaps), measured at 390x844 and 375x667.
+   The text is one line each (name, badge, "Connected for 4y, 4mo"); in Coach mode the camera button sits on the photo's
+   bottom-left corner instead of taking its own row. */
+@media (max-width: 600px) {
+  .topbar,
+  .topbar--student, .topbar--locked, .topbar--coach, .topbar--coach-on { row-gap: 3px; padding-top: 4px; padding-bottom: 2px; }
+  .tabsrow { padding-bottom: 3px; }
+  .grid .card { --k: 366px; }
+  .grid .card .card__photo {
+    aspect-ratio: 1 / 1 !important; width: 100%; height: auto;
+    max-height: calc((100vh - var(--k) - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 3);
+    max-height: calc((100svh - var(--k) - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 3);
+  }
+  .grid .card .card__photo .photo-img { object-fit: cover; }
+  .grid .card .card__meta { position: relative; padding: 2px 1px 2px; }
+  .grid .card .card__name { display: block; -webkit-line-clamp: unset; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .grid .card .card__tenure { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 12px; }
+  .grid .card .card__tenure-long { display: none; }
+  .grid .card .card__tenure-short { display: inline; }
+  /* Coach mode: "75% / 77%" sits on the badge line (right side), so a coach card is no taller than a student card */
+  .grid .card .card__row { position: absolute; top: 23px; left: 1px; right: 1px; min-height: 0; height: 14px; display: flex; justify-content: flex-end; pointer-events: none; }
+  .grid .card .card__row > * { pointer-events: auto; }
+  /* the camera moves onto the photo (bottom-left; the eye is bottom-right, the star top-left, the mark top-right) */
+  .grid .card .card__camera { position: absolute; left: 2px; top: -69px; z-index: 4; }
+  .grid .card .card__camera .photo-cam { width: 30px; height: 26px; }
+  .grid .card .card__spacer { display: none; }
+}
+
+/* ======================================================================================================================
+   v1.14.17 design review (Claude Bot: Gemini review + 72 sample-data screenshots of v1.14.15), PHONE items 1-5.
+   ====================================================================================================================== */
+/* phones and iPads: + Add student's copy in the class row only shows on phones */
+.tabsrow__add-phone { display: none; }
+@media (max-width: 600px) {
+  /* 1. Header: TWO rows, about 92px with the class row (was ~147px over 4 rows).
+        row 1 (the sticky bar): logo mark · short date · Student/Coach pill · "2/5" · menu · bell (+ sync dot on the bell)
+        row 2 (scrolls with the page): class pills (scroll sideways) · + Add student */
+  .topbar,
+  .topbar--student, .topbar--locked, .topbar--coach, .topbar--coach-on,
+  .topbar:not(.topbar--coach-on) {
+    grid-template-columns: auto minmax(0, 1fr) auto auto auto auto;
+    grid-template-rows: 40px; grid-template-areas: "brand date coach present menu bell";
+    row-gap: 0; column-gap: 6px; padding-top: 4px; padding-bottom: 4px; align-items: center;
+  }
+  .topbar .brand--mima { width: 32px; height: 32px; padding: 4px 6px; justify-content: center; }
+  .topbar .brand--mima .brand-wordmark { display: none; }
+  .topbar .dateheader { height: 32px; padding: 0 2px; gap: 4px; min-width: 0; }
+  .topbar .dateheader__date, .topbar--coach-on .dateheader__date { font-size: 16px; line-height: 18px; white-space: nowrap; }
+  .topbar .dateheader__sub { font-size: 0; }
+  .topbar .dateheader__sub .chev { font-size: 12px; }
+  .topbar .coach-mode-btn, .topbar--coach-on .coach-mode-btn { height: 32px; padding: 0 10px 0 8px; gap: 6px; }
+  .topbar .coach-mode-btn__text { display: none; }
+  .topbar .coach-mode-btn::after { content: 'Coach'; font-size: 14px; font-weight: 800; line-height: 16px; }
+  .topbar .coach-mode-btn--student::after { content: 'Student'; }
+  .topbar .present-box { height: 32px; line-height: 30px; padding: 0 8px; font-size: 13px; white-space: nowrap; }
+  .topbar .present-box b { font-size: 17px; }
+  .topbar .present-box__word { display: none; }
+  .topbar .present-box__of { font-size: 0; }
+  .topbar .present-box__of::before { content: '/'; font-size: 14px; font-weight: 700; }
+  .topbar .coach-menu { grid-area: menu; }
+  .topbar .msg-bell { grid-area: bell; width: 32px; height: 32px; }
+  /* the sync state is a 10px dot on the bell's corner (its words stay for screen readers via role=status) */
+  .topbar .sync-chip {
+    grid-area: bell; align-self: start; justify-self: end; position: relative; z-index: 1; width: 12px; height: 12px; min-width: 0;
+    margin: -3px -3px 0 0; padding: 0; border-radius: 50%; font-size: 0; overflow: hidden; border: 2px solid var(--bg, #E9F5FF);
+  }
+  .topbar .sync-chip .sync-chip__dot { width: 8px; height: 8px; margin: 0; }
+  .topbar .count-stack__row { display: contents; }
+  .topbar .btn-add-student, .topbar .count-stack .btn-add-student, .topbar--coach-on .count-stack .btn-add-student { display: none !important; }
+  .topbar .present-box { min-width: 0 !important; width: auto; grid-area: present; justify-self: end; }
+  .topbar .coach-mode-slot { min-width: 0; justify-self: start; }
+  .topbar > .dateheader-wrap { min-width: 0; overflow: hidden; }
+  .tabsrow { flex-wrap: nowrap; height: 36px; gap: 6px; padding-top: 0; padding-bottom: 4px; }
+  .tabsrow .tabs { flex: 1 1 auto; min-width: 0; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
+  .tabsrow .tabs::-webkit-scrollbar { display: none; }
+  .tabsrow .tab { flex: 0 0 auto; }
+  .tabsrow__add-phone { display: inline-flex; flex: 0 0 auto; }
+  .tabsrow__add-phone .btn-add-student { display: inline-flex; height: 32px; padding: 0 10px; font-size: 14px; border-radius: 10px; box-shadow: none; white-space: nowrap; }
+  .tabsrow__right:empty { display: none; }
+  /* "+ Add" (the aria-label still says "Add student") so the class pill keeps its full name on a 375-390px screen */
+  .tabsrow__add-phone .btn-add-student { font-size: 0; gap: 4px; }
+  .tabsrow__add-phone .btn-add-student::after { content: 'Add'; font-size: 14px; font-weight: 800; }
+  .tabsrow__add-phone .btn-add-student svg { width: 16px; height: 16px; }
+  .datepicker { top: 46px; }
+  .coach-menu__list { top: 46px; }
+  /* the photos can use what the header gave back (55px), see the --k note above */
+  .grid .card { --k: 311px; }
+
+  /* 1. Footer at most 56px (one row) + the safe area; the roster always keeps clear of it (live height from Footer.tsx). */
+  :root { --footer-h: 56px; }
+  .footer { flex-wrap: nowrap; max-height: calc(56px + env(safe-area-inset-bottom)); min-height: 0; padding-top: 6px; padding-bottom: max(6px, env(safe-area-inset-bottom)); overflow: hidden; }
+  .footer .footer__version { display: none; }
+  .footer .complete-bar .btn-complete--big, .footer .lf-btn { min-height: 44px; }
+  .app > .roster, .roster--docked, .roster--mode-coach, .roster--mode-student { padding-bottom: calc(var(--footer-live-h, calc(56px + env(safe-area-inset-bottom))) + 16px); }
+
+  /* 2. Purchase window: categories in one scrollable row ABOVE the items; full-width item rows, names wrap, prices whole. */
+  .store { top: 2vh; bottom: 2vh; width: 96vw; }
+  .store__head { padding: 12px 14px; gap: 8px; }
+  .store__body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .store__nav { flex-direction: row; overflow-x: auto; overflow-y: hidden; gap: 6px; padding: 8px; border-right: 0; border-bottom: 1px solid #e3e8ee; scrollbar-width: none; }
+  .store__nav::-webkit-scrollbar { display: none; }
+  .store__nav .cv-nav__item { flex: 0 0 auto; white-space: nowrap; min-height: 44px; }
+  .store__replies { margin-top: 0; border-top: 0; margin-left: auto; }
+  .store__items { padding: 12px; }
+  .store__item { width: 100%; box-sizing: border-box; }
+  .store__item .store__name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+  .store__item .store__price, .store__item .store__soon { flex: 0 0 auto; }
+
+  /* 3. Student details (Coach view) sections: a segmented control, three to a row, nothing cut off. */
+  .cv-nav { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; overflow: visible !important; }
+  .cv-nav .cv-nav__spacer { display: none; }
+  .cv-nav .cv-nav__item { min-height: 44px; min-width: 0; padding: 4px 6px; font-size: 14px; line-height: 16px; white-space: normal; text-align: center; justify-content: center; border-radius: 10px; }
+}

@@ -1,0 +1,20 @@
+.mima-admin-birthdays { min-width: 0; overflow-wrap: anywhere; }
+.mima-admin-birthdays button, .mima-admin-birthdays select {
+  min-height: 44px; min-width: 44px; max-width: 100%; font: inherit; box-sizing: border-box; white-space: normal;
+}
+.mima-admin-birthdays-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+.mima-admin-birthdays-filters label { display: flex; flex-direction: column; gap: 6px; min-width: 0; font-weight: 600; }
+.mima-admin-birthdays select { width: 100%; padding: 8px; border: 1px solid #697889; border-radius: 8px; background: white; color: #183449; }
+.mima-admin-birthdays-totals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.mima-admin-birthdays dt { font-weight: 600; }
+.mima-admin-birthdays dd { margin: 4px 0 0; }
+.mima-admin-birthdays-dates { display: grid; gap: 16px; }
+.mima-admin-birthdays-dates > section { min-width: 0; }
+.mima-admin-birthdays-students { list-style: none; padding: 0; }
+.mima-admin-birthdays-students > li { padding: 12px 0; border-top: 1px solid #697889; }
+.mima-admin-birthdays-students h4 { margin: 0; }
+.mima-admin-birthdays-classes { padding-left: 20px; }
+.mima-admin-birthdays-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.mima-admin-birthdays :focus-visible { outline: 3px solid #185ba0; outline-offset: 3px; }
+@media (max-width: 900px) { .mima-admin-birthdays-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .mima-admin-birthdays-filters { grid-template-columns: minmax(0, 1fr); } }

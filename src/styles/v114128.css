@@ -1,0 +1,78 @@
+/* v1.14.128 (CALAHR on TEST 1.14.124, item f): taste. Loaded last. */
+
+/* Bigger text on the iPad (601px+ wide and 501px+ tall; phones keep their compact sizes): the Member since line, the 60-day %,
+   the legend and the bottom bar were 10.5-12px. */
+@media (min-width: 601px) and (min-height: 501px) {
+  .card__tenure { font-size: 14px; line-height: 18px; }
+  .card-rates, .card__row .card-rates { font-size: 16px; }
+  .footer .legend { font-size: 14px; gap: 14px; }
+  .footer__version, .footer__env, .footer .testmode { font-size: 14px; }
+  .footer .complete-bar .btn-complete--big { height: 36px; font-size: 16px; padding: 0 18px; }
+  .footer .lf-btn { height: 36px; font-size: 15px; }
+  /* v1.14.136 (CALAHR 1.14.128 item 5: tenure and stats still ~9-10px in Coach Mode on the iPad): the Coach Mode tenure chip, the
+     card's sub line and its type badge too */
+  .tenure, .card__row .tenure { height: 26px; font-size: 14px; padding: 0 9px 0 7px; }
+  .tenure__icon { width: 13px; height: 13px; }
+  .card__sub { font-size: 13px; }
+  .card .badge { height: 20px; font-size: 11px; padding: 0 8px; }
+  .card-rates__slash { font-size: 14px; }
+}
+
+/* Share My Contact Info: a real-size checkbox and a tidy pager row (were the browser's tiny box and bare text buttons). */
+.share-person { display: flex; align-items: center; gap: 14px; padding: 8px 12px; border: 1px solid #dfe5ea; border-radius: 14px; background: #fff; margin: 0 0 8px; }
+.share-person:has(input:checked) { border-color: #1f4e79; background: #eef4fa; }
+.share-person input[type='checkbox'] { appearance: none; -webkit-appearance: none; flex: none; width: 28px !important; height: 28px !important; margin: 0 !important; border: 2px solid #9aa8b6; border-radius: 8px; background: #fff; display: inline-grid; place-content: center; cursor: pointer; }
+.share-person input[type='checkbox']::before { content: ''; width: 14px; height: 8px; border: solid #fff; border-width: 0 0 3px 3px; transform: rotate(-45deg) translate(1px, -1px); opacity: 0; }
+.share-person input[type='checkbox']:checked { background: #1f4e79; border-color: #1f4e79; }
+.share-person input[type='checkbox']:checked::before { opacity: 1; }
+.share-person input[type='checkbox']:disabled { opacity: 0.4; cursor: not-allowed; }
+.share-pager { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 0 16px; }
+.share-pager button { min-height: 44px; min-width: 104px; padding: 0 16px; border: 1px solid #cfd8e0; border-radius: 12px; background: #fff; font-size: 15px; font-weight: 600; color: #1f2d3a; }
+.share-pager button:disabled { opacity: 0.4; }
+.share-pager span { flex: 1; text-align: center; color: #4a5866; font-size: 14px; }
+/* the picker grid: wider columns so name, belt and "Member since 2024 (2 yrs, 3 mos)" fit without spilling over the edge */
+.share-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 8px; }
+.share-list .share-person { margin: 0; min-width: 0; }
+.share-person__card { flex: 1; min-width: 0; }
+.share-person__text { flex: 1; min-width: 0; }
+.share-person__belt { width: 100%; max-width: 110px; }
+@media (max-width: 600px) { .share-pager button { min-width: 84px; padding: 0 10px; } .share-pager span { font-size: 13px; } }
+
+/* v1.14.129: PersonLine (Check-ins, Messages, Action items): the roster's photo, belt and Member since in a list row. */
+.person-line { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.person-line__photo.photo-img, .person-line__photo.photo-initials { position: static; inset: auto; flex: none; width: 56px; height: 56px; border-radius: 12px; object-fit: cover; }
+.person-line--sm .person-line__photo.photo-img, .person-line--sm .person-line__photo.photo-initials { width: 40px; height: 40px; border-radius: 10px; }
+.person-line__photo.photo-initials { display: flex; align-items: center; justify-content: center; background: #dfe7ef; color: #34465a; font-weight: 800; font-size: 18px; }
+.person-line__text { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.person-line__name { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.person-line__belt { width: 100%; max-width: 110px; height: 12px; }
+.person-line__since { color: #5b6b7a; font-size: 13px; }
+
+/* v1.14.133 (Gabe 28 Nov): coach sign-in picker = photo tiles with the name underneath; big targets on the iPad. */
+.coach-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin: 14px 0; }
+.coach-tile { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 10px 12px; min-height: 196px; border: 1px solid #dbe3ec; border-radius: 18px; background: #f7fafd; cursor: pointer; color: #15202b; }
+.coach-tile:active { transform: scale(0.98); background: #eef4fa; }
+.coach-tile:focus-visible { outline: 3px solid #1f6fd1; outline-offset: 2px; }
+.coach-tile__photo { width: 124px; height: 124px; border-radius: 20px; object-fit: cover; background: #e3e9f0; flex: none; }
+.coach-tile__initials { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 52px; font-weight: 800; }
+.coach-tile__name { font-size: 20px; line-height: 1.2; }
+.coach-tile__title { font-size: 14px; color: #5b6b7a; }
+@media (max-width: 600px) {
+  .coach-tiles { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .coach-tile { min-height: 160px; padding: 12px 8px 10px; }
+  .coach-tile__photo { width: 92px; height: 92px; border-radius: 16px; }
+  .coach-tile__initials { font-size: 40px; }
+  .coach-tile__name { font-size: 18px; }
+}
+/* v1.14.135: Belt check cards use the "We miss you" card; the left edge says how close (green = Stripe check?, amber = getting close). */
+.ret-card--belt-ready { border-left-color: #1b7a45; }
+.ret-card--belt-soon { border-left-color: #e0b400; }
+.ret-card--belt-ready > .msg-btn, .ret-card--belt-soon > .msg-btn { width: auto; align-self: flex-start; justify-self: start; }
+/* v1.14.136 (CALAHR 1.14.128 item 6): room under the share picker's search box before the list. */
+.share-search { display: flex; flex-direction: column; gap: 6px; margin: 0 0 16px; font-weight: 600; color: #34465a; }
+.share-search input { border: 1px solid #cfd8e0; border-radius: 12px; padding: 0 14px; font-size: 16px; }
+/* v1.14.137: the belt image in Student details (StudentSection), above the rank words. */
+.sv__belt { width: 160px; max-width: 100%; height: 18px; margin: 0 0 6px; }
+/* v1.14.137 (CALAHR on TEST 1.14.135 item 6): breathing room around the share picker's search box. */
+.share-search { margin: 12px 0 20px; padding: 14px; background: #f4f7fa; border-radius: 14px; }
+.share-search input { margin-top: 4px; background: #fff; }

@@ -1,0 +1,64 @@
+.mima-admin-report-form {
+  margin: 12px 0;
+  align-items: flex-end;
+}
+
+.mima-admin-report-form label {
+  display: grid;
+  gap: 4px;
+  max-width: 100%;
+}
+
+.mima-admin-report-form input,
+.mima-admin-report-form select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.mima-admin-report-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.mima-admin-report-card {
+  padding: 14px;
+  overflow-wrap: anywhere;
+}
+
+.mima-admin-report-card h4 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.mima-admin-report-counts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mima-admin-report-counts > div {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #eef5fb;
+}
+
+.mima-admin-report-counts dt {
+  font-size: .875rem;
+  color: #40546a;
+}
+
+.mima-admin-report-counts dd {
+  margin: 2px 0 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.mima-admin-report-card summary {
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+}
+
+.mima-admin-report-more { margin-top: 14px; }

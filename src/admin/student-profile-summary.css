@@ -1,0 +1,6 @@
+.mima-admin-profile-summary dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(205px, 100%), 1fr)); gap: 10px; margin-bottom: 0; }
+.mima-admin-profile-summary dl > div { padding: 10px 12px; background: #eef5fb; border-radius: 8px; overflow-wrap: anywhere; }
+.mima-admin-profile-summary dt { color: #40546a; font-weight: 700; }
+.mima-admin-profile-summary dd { margin: 4px 0 0; }
+.mima-admin-profile-summary ul { padding: 0; margin: 0; list-style: none; }
+.mima-admin-profile-summary li + li { margin-top: 6px; }

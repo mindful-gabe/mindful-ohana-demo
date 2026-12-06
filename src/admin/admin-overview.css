@@ -1,0 +1,58 @@
+.mima-admin-destinations,
+.mima-admin-overview-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.mima-admin .mima-admin-destinations button {
+  display: grid;
+  gap: 5px;
+  min-height: 76px;
+  padding: 14px;
+  text-align: left;
+}
+
+.mima-admin-overview-metrics > div {
+  padding: 20px;
+  border: 1px solid #bacbd9;
+  border-radius: 12px;
+  background: white;
+}
+
+.mima-admin-overview-metrics dt {
+  color: #40546a;
+}
+
+.mima-admin-overview-metrics dd {
+  margin: 4px 0 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.mima-admin-overview-table {
+  overflow-x: auto;
+  margin: 16px 0;
+}
+
+.mima-admin-overview-table caption {
+  text-align: left;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.mima-admin-overview-table .mima-admin-table th,
+.mima-admin-overview-table .mima-admin-table td {
+  padding-right: 12px;
+}
+
+.mima-admin-billing-actions { justify-content: flex-end; }
+.mima-admin-overview-table tbody tr:nth-child(odd) { background: #f6fbff; }
+.mima-admin-overview-table tbody tr:nth-child(even) { background: white; }
+
+@media (max-width: 600px) {
+  .mima-admin-overview-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mima-admin-overview-metrics > div { padding: 16px; }
+}

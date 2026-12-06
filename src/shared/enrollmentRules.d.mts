@@ -1,0 +1,10 @@
+import type { EnrollmentFullness } from '../api/enrollmentWrites';
+export type EnrollmentFieldMap = Readonly<Record<'student' | 'classLink' | 'status' | 'firstDay' | 'lastDay' | 'pauseStart' | 'pauseEnd' | 'defaultDetail', string>>;
+export const ENROLL_FIELDS: EnrollmentFieldMap;
+export const ENROLL_STATUS: Readonly<Record<'enrolled' | 'waitlist' | 'trial' | 'cancelling' | 'switching' | 'reducing' | 'held' | 'released' | 'previous' | 'remove', string>>;
+export const ENROLL_ALLOWED_STATUSES: readonly string[];
+export const ENROLL_RESTORE_STATUSES: readonly string[];
+export function countsEnrollmentSpot(raw: unknown): boolean;
+export function enrollmentFullness(rows: { status: unknown; lastDay?: string | null }[], capacity: unknown, today: string): EnrollmentFullness;
+export function validEnrollmentDate(value: unknown): boolean;
+export function isEnrollmentWriteBody(body: unknown, options?: { create?: boolean; restore?: boolean }, fields?: EnrollmentFieldMap): boolean;

@@ -1,0 +1,78 @@
+/* ======================================================================================================================
+   v1.14.70 (Gabe, 27 Nov 2026): the star menu on every student photo + the Purchase options in it (StarMenu.tsx).
+   - Student details / Student view: the star at the photo's top left (same look as the roster card's star, a little bigger).
+     The photo boxes clip (overflow: hidden), so the star sits on a host around them and the menu is a centred sheet.
+   - Purchase options (only with purchasing on AND Coach Mode): a "Purchase" label and one button per store category.
+   Loaded last.
+   ====================================================================================================================== */
+.sv2__pichost { position: relative; min-width: 0; }
+.cv-top__picwrap { position: relative; }
+.dstar { position: absolute; top: 8px; left: 8px; } /* no z-index here: the menu sheet must stack in the window, not inside this box */
+.dstar__btn {
+  position: relative; z-index: 8; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-width: 44px; height: 44px; padding: 0 10px; box-sizing: border-box; border-radius: 22px;
+  border: 1.5px solid rgba(255, 255, 255, 0.95); background: rgba(22, 40, 62, 0.62); color: #fff;
+  font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  box-shadow: 0 2px 8px rgba(22, 40, 62, 0.25);
+}
+.dstar__btn.card__mark--motd { color: #FFD731; }
+.dstar__btn.card__rate--excellent { background: #1f9d55; }
+.dstar__btn.card__rate--poor { background: #ec7a12; }
+.dstar__btn.card__rate--unacceptable { background: #d6293e; }
+.dstar__btn .card__rate-label { white-space: nowrap; }
+
+/* the details menu: a centred sheet over the window (never clipped by the scrolling body) */
+.rate-pick__scrim--dim { z-index: 60; background: rgba(22, 40, 62, 0.32); }
+.rate-pick.rate-pick--sheet {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 61;
+  width: min(360px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow-y: auto; padding: 12px; gap: 6px;
+}
+.rate-pick__title { font-size: 17px; font-weight: 800; color: #16284a; padding: 2px 4px 6px; }
+.rate-pick--sheet .rate-pick__opt { height: 48px; }
+.rate-pick__close { margin-top: 4px; }
+
+/* Purchase options */
+.rate-pick__group--buy { display: flex; flex-direction: column; gap: 4px; border-top: 1px solid #e3e8ee; padding-top: 6px; margin-top: 2px; }
+.rate-pick__label { font-size: 12px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #5a6675; padding: 0 4px; }
+.rate-pick__buy { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.rate-pick__opt.rate-pick__opt--buy { justify-content: center; text-align: center; font-size: 14px; background: #eef4fb; border-color: #c9d8ea; }
+.rate-pick__opt.rate-pick__opt--buy.is-common { background: #e3f0ff; border-color: #8fb4e0; }
+.rate-pick__note { font-size: 11.5px; line-height: 1.3; color: #5a6675; padding: 2px 4px 0; max-width: 260px; }
+/* the card's own menu: scroll inside itself if the options would run past a short screen */
+.rate-pick.rate-pick--buy:not(.rate-pick--sheet) { min-width: 220px; max-height: min(460px, calc(100vh - 160px)); overflow-y: auto; }
+@media (max-width: 600px), (orientation: landscape) and (max-height: 500px) {
+  .rate-pick.rate-pick--buy:not(.rate-pick--sheet) { min-width: 190px; }
+  .rate-pick__opt.rate-pick__opt--buy { height: 40px; font-size: 13px; }
+  .dstar { top: 6px; left: 6px; }
+}
+
+/* v1.14.72 (CALAHR 1.14.71, blocker 1): Share My Contact Info where coaches look: Coach details' top actions, and Student details
+   by the parents (it was only at the very bottom, under the history / inside the Students' View tab). */
+.cv-share-btn {
+  display: inline-flex; align-items: center; height: 44px; padding: 0 14px; border-radius: 10px; font: inherit; font-size: 15px; font-weight: 700;
+  border: 2px solid #16284a; background: #16284a; color: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.cv-share-btn:disabled { opacity: 0.55; cursor: default; }
+.sv2__share { margin: 12px 0 4px; }
+
+/* v1.14.81 (CALAHR item 3): the slow-roster Try again, and the drawing-error Reload (never a blank page) */
+.roster-retry { margin-left: 12px; }
+.boot-fail { max-width: 560px; margin: 80px auto; padding: 24px 28px; border-radius: 14px; background: #fff6dd; border: 1px solid #ecd48f; color: #16283e; font-size: 18px; line-height: 1.45; }
+/* v1.14.82 (CALAHR item 4): the parents' skeleton while Student details load */
+.sv-parents__skeleton { display: flex; flex-direction: column; gap: 8px; padding: 6px 0; }
+
+/* v1.14.87 (CALAHR item 9: an unmarked student was black and white on the card but in colour in a details panel): the mark is
+   carried on the picture itself (PhotoImg mark=...), so EVERY view that shows a student's photo uses the same look, whatever box
+   it sits in. Present = colour, not marked = full grayscale, Absent = grayscale and darker (the badge stays in PhotoMarks). */
+.photo-img.photo-state--blank, .photo-initials.photo-state--blank { filter: grayscale(1) !important; opacity: 1 !important; }
+.photo-img.photo-state--absent, .photo-initials.photo-state--absent { filter: grayscale(1) brightness(0.5) !important; opacity: 1 !important; }
+.photo-img.photo-state--present, .photo-initials.photo-state--present { filter: none !important; opacity: 1 !important; }
+/* v1.14.89 (CALAHR item 11): the open-items total + parts, on the bell panel and the Admin sheet */
+.open-items__breakdown { margin: -4px 0 10px; color: #5a6675; font-size: 14px; }
+.open-items__total { display: block; width: 100%; order: 3; color: #5a6675; font-size: 14px; }
+/* v1.14.95: Redraft applied */
+.ai-detail__hint--ok { color: #1f7a45; font-weight: 600; }
+
+/* v1.14.113: Messages opened from the Admin sidebar's Inbox shows only the Admin Inbox */
+.action-items__filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 10px; padding: 8px 12px; border-radius: 10px; background: #eef5fb; color: #13283f; font-weight: 600; }
+.action-items__filter span { flex: 1 1 auto; }

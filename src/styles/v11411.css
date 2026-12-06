@@ -1,0 +1,20 @@
+/* v1.14.11 (Gabe, top priority: "the header is STILL blurry in the installed iPhone PWA on LIVE v1.14.10 ... even with
+   nothing scrolled under them"). The app draws no blur, filter or translucent layer over the header (checked: no
+   backdrop-filter/filter/transform/will-change anywhere in the header, no fixed or sticky element over it, vector logo, all font
+   weights loaded, no display-mode / standalone-only CSS). In the installed app iOS runs the page edge to edge under a glass
+   status bar and softens the top band of plain page CONTENT (its scroll-edge effect); our header was plain content that
+   started right at the inset, so its first row (logo pill, menu, bell, Synced) sat in that softened band. iOS treats a fixed
+   or sticky OPAQUE bar that touches the top edge as the page's own toolbar and gives it a clean edge instead.
+   So: the roster header is that bar (sticky at top 0, opaque page blue), the status-bar inset is INSIDE it (a top border in
+   the page colour), and its contents always sit below env(safe-area-inset-top). v1.14.10's pseudo-element band stays only
+   for screens without this header. */
+body:has(.app > .topbar) { padding-top: 0; }
+.app > .topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--bg, #E9F5FF);
+  border-top: env(safe-area-inset-top, 0px) solid var(--bg, #E9F5FF);
+}
+body:has(.app > .topbar)::before { display: none; }
+/* the toast sat at top: 16px, i.e. under the status bar on a notched iPhone */
+.toast { top: calc(env(safe-area-inset-top, 0px) + 16px); }
+.app-splash { position: fixed; inset: 0; background: var(--brand-blue, #128EFE); }

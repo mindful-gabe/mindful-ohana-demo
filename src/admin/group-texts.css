@@ -1,0 +1,350 @@
+.mima-admin-group-texts {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  display: grid;
+  gap: 16px;
+}
+
+.mima-admin-group-texts button,
+.mima-admin-group-texts input,
+.mima-admin-group-texts select,
+.mima-admin-group-texts textarea {
+  font: inherit;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.mima-admin-group-texts button,
+.mima-admin-group-texts input[type="date"],
+.mima-admin-group-texts input[type="search"] {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.mima-admin-group-texts :focus-visible {
+  outline: 3px solid #185ba0;
+  outline-offset: 2px;
+}
+
+.mima-admin-gt-banner {
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid #8eb3d6;
+  border-radius: 10px;
+  background: #edf6ff;
+  color: #163653;
+  font-weight: 600;
+}
+
+.mima-admin-gt-step {
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.mima-admin-gt-step-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mima-admin-gt-step-head h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.mima-admin-gt-groups {
+  display: grid;
+  gap: 12px;
+}
+
+.mima-admin-gt-group {
+  border: 1px solid #c8d8e5;
+  border-radius: 10px;
+  background: #f8fbfe;
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.mima-admin-gt-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mima-admin-gt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mima-admin-gt-chip-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid #8ea4b8;
+  background: white;
+  color: #16283e;
+  cursor: pointer;
+  white-space: normal;
+}
+
+.mima-admin-gt-chip-btn[aria-pressed="true"] {
+  background: #16283e;
+  border-color: #16283e;
+  color: white;
+  font-weight: 700;
+}
+
+.mima-admin-gt-day-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 12px;
+}
+
+.mima-admin-gt-day-col {
+  border: 1px solid #d5e2ec;
+  border-radius: 8px;
+  background: white;
+  padding: 10px 12px;
+  min-width: 0;
+}
+
+.mima-admin-gt-day-col h4 {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  color: #27435c;
+}
+
+.mima-admin-gt-check-list {
+  display: grid;
+  gap: 4px;
+}
+
+.mima-admin-gt-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.mima-admin-gt-check:hover {
+  background: #f0f6fb;
+}
+
+.mima-admin-gt-check input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  min-width: 0;
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+.mima-admin-gt-dated-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.mima-admin-gt-dated-row label {
+  display: grid;
+  gap: 4px;
+  font-weight: 600;
+}
+
+.mima-admin-gt-staff-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.mima-admin-gt-muted {
+  color: #4b6175;
+  margin: 0;
+}
+
+.mima-admin-gt-warn {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #d9a74a;
+  border-radius: 8px;
+  background: #fff8e6;
+  color: #5c3b00;
+  font-weight: 600;
+}
+
+.mima-admin-gt-ok {
+  color: #165e39;
+  font-weight: 600;
+}
+
+.mima-admin-gt-textarea {
+  width: 100%;
+  min-height: 112px;
+  padding: 10px 12px;
+  border: 1px solid #8ea4b8;
+  border-radius: 8px;
+  background: white;
+  color: #16283e;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.mima-admin-gt-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  font-size: 0.92rem;
+  color: #364e64;
+}
+
+.mima-admin-gt-check-pills {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mima-admin-gt-count-line {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #16283e;
+}
+
+.mima-admin-gt-samples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 12px;
+}
+
+.mima-admin-gt-sample {
+  border: 1px solid #c8d8e5;
+  border-radius: 10px;
+  background: #f5faff;
+  padding: 12px;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mima-admin-gt-sample-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: #364e64;
+}
+
+.mima-admin-gt-sample-body {
+  margin: 0;
+  white-space: pre-wrap;
+  color: #16283e;
+}
+
+.mima-admin-gt-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.mima-admin-gt-list > li {
+  padding: 10px 0;
+  border-top: 1px solid #dce6ee;
+  display: grid;
+  gap: 4px;
+}
+
+.mima-admin-gt-list > li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.mima-admin-gt-recipient-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+
+.mima-admin-gt-phone {
+  font-variant-numeric: tabular-nums;
+  color: #40566b;
+  font-size: 0.92rem;
+}
+
+.mima-admin-gt-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mima-admin-gt-save-area,
+.mima-admin-gt-workflow,
+.mima-admin-gt-approve-form,
+.mima-admin-gt-detail-box,
+.mima-admin-gt-approved-box,
+.mima-admin-gt-dryrun {
+  border-top: 1px solid #d5e2ec;
+  padding-top: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.mima-admin-gt-title-label,
+.mima-admin-gt-approve-fields label {
+  display: grid;
+  gap: 4px;
+  font-weight: 600;
+}
+
+.mima-admin-gt-title-label input,
+.mima-admin-gt-approve-fields input {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #8ea4b8;
+  border-radius: 8px;
+  background: white;
+  color: #16283e;
+}
+
+.mima-admin-gt-approve-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+}
+
+.mima-admin-gt-state-approved,
+.mima-admin-gt-state-dry-run-done {
+  background: #e6f6ec;
+  color: #165e39;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .mima-admin-gt-step {
+    padding: 12px;
+  }
+  .mima-admin-gt-group {
+    padding: 12px;
+  }
+}

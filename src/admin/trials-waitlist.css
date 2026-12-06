@@ -1,0 +1,31 @@
+.mima-admin-waitlist { min-width: 0; overflow-wrap: anywhere; }
+.mima-admin-waitlist .mima-admin-panel { padding: 16px; }
+.mima-admin-waitlist button, .mima-admin-waitlist select, .mima-admin-waitlist input {
+  min-height: 44px; min-width: 44px; max-width: 100%; font: inherit; box-sizing: border-box;
+}
+.mima-admin-waitlist-filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+.mima-admin-waitlist-filters label { display: flex; flex-direction: column; gap: 6px; min-width: 0; font-weight: 600; }
+.mima-admin-waitlist select { width: 100%; padding: 8px; border: 1px solid #697889; border-radius: 8px; background: white; color: #183449; }
+.mima-admin-waitlist-filters .mima-admin-waitlist-ready { flex-direction: row; align-items: center; min-height: 44px; }
+.mima-admin-waitlist-ready input { flex: 0 0 44px; margin: 0; }
+.mima-admin-waitlist-totals, .mima-admin-waitlist-capacity, .mima-admin-waitlist-details {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+}
+.mima-admin-waitlist dt { font-weight: 600; }
+.mima-admin-waitlist dd { margin: 4px 0 0; }
+.mima-admin-waitlist-classes { display: grid; gap: 16px; }
+.mima-admin-waitlist-classes > section { min-width: 0; }
+.mima-admin-waitlist-students { list-style: none; padding: 0; }
+.mima-admin-waitlist-students li { padding: 12px 0; border-top: 1px solid #697889; }
+.mima-admin-waitlist-students h4 { margin: 0; }
+.mima-admin-waitlist-person { margin-bottom: 6px; }
+.mima-admin-waitlist-person .mima-admin-link { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 0; }
+.mima-admin-waitlist-person .person-line__since { font-size: 0.875rem; line-height: 1.3; color: #526477; }
+.mima-admin-waitlist-offer { color: #14532d; font-weight: 700; }
+.mima-admin-waitlist :focus-visible { outline: 3px solid #185ba0; outline-offset: 3px; }
+@media (max-width: 900px) {
+  .mima-admin-waitlist-filters, .mima-admin-waitlist-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .mima-admin-waitlist-filters, .mima-admin-waitlist-details, .mima-admin-waitlist-totals { grid-template-columns: minmax(0, 1fr); }
+}

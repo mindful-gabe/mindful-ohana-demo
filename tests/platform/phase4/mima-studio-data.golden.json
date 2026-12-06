@@ -1,0 +1,484 @@
+{
+ "classLinks": [
+  {
+   "code": "ID_01",
+   "when": "Mondays at 3:10pm",
+   "link": "https://www.mindfulmartialarts.com/product/id-01-mondays-3-10pm-ages-4-7-1-month-of-classes/79?cp=true&sa=false&sbp=false&q=false&category_id=QS5RMYBBW3CR22ULGGKU2J7C"
+  },
+  {
+   "code": "ID_02",
+   "when": "Mondays at 4pm",
+   "link": "https://www.mindfulmartialarts.com/product/id-02-mondays-4pm-ages-7-12-1-month-of-classes/80?cp=true&sa=false&sbp=false&q=false&category_id=LVB54JCP53OTBRJIK5ME7CYB"
+  },
+  {
+   "code": "ID_03",
+   "when": "Mondays at 5:05pm",
+   "link": "https://www.mindfulmartialarts.com/product/Minis-Mon-5pm/89?cp=true&sa=false&sbp=false&q=false&category_id=QS5RMYBBW3CR22ULGGKU2J7C"
+  },
+  {
+   "code": "ID_04",
+   "when": "Tuesdays at 3:10pm",
+   "link": "https://www.mindfulmartialarts.com/product/Minis-Tues-3pm/78?cp=true&sa=false&sbp=false&q=false&category_id=QS5RMYBBW3CR22ULGGKU2J7C"
+  },
+  {
+   "code": "ID_05",
+   "when": "Tuesdays at 4pm",
+   "link": "https://www.mindfulmartialarts.com/product/id-05-tuesdays-4pm-ages-7-12-1-month-of-classes/82?cp=true&sa=false&sbp=false&q=false&category_id=LVB54JCP53OTBRJIK5ME7CYB"
+  },
+  {
+   "code": "ID_06",
+   "when": "Tuesdays at 5:05pm",
+   "link": "https://www.mindfulmartialarts.com/product/Minis-Tues-5pm/66?cp=true&sa=false&sbp=false&q=false&category_id=QS5RMYBBW3CR22ULGGKU2J7C"
+  },
+  {
+   "code": "ID_07",
+   "when": "Wednesdays at 3:10pm",
+   "link": "https://www.mindfulmartialarts.com/product/id-07-wednesdays-3-10pm-ages-4-7-1-month-of-classes/83?cp=true&sa=false&sbp=false&q=false&category_id=QS5RMYBBW3CR22ULGGKU2J7C"
+  },
+  {
+   "code": "ID_08",
+   "when": "Wednesdays at 4pm",
+   "link": "https://www.mindfulmartialarts.com/product/id-08-wednesdays-4pm-ages-7-12-1-month-of-classes/84?cp=true&sa=false&sbp=false&q=false&category_id=LVB54JCP53OTBRJIK5ME7CYB"
+  },
+  {
+   "code": "ID_09",
+   "when": "Wednesdays at 5pm",
+   "link": "https://www.mindfulmartialarts.com/product/id-09-wednesdays-5pm-ages-12-1-month-of-classes/86?cp=true&sa=false&sbp=false&q=false&category_id=LPZZOR5NSQQXLWMQH2X6PPLX"
+  },
+  {
+   "code": "ID_10",
+   "when": "Thursdays at 3:10pm",
+   "link": "https://www.mindfulmartialarts.com/product/id-10-thursdays-3-10pm-ages-4-7-1-month-of-classes/88?cp=true&sa=false&sbp=false&q=false&category_id=QS5RMYBBW3CR22ULGGKU2J7C"
+  },
+  {
+   "code": "ID_11",
+   "when": "Thursdays at 4pm",
+   "link": "https://www.mindfulmartialarts.com/product/id-11-thursdays-4pm-ages-7-12-1-month-of-classes/81?cp=true&sa=false&sbp=false&q=false&category_id=LVB54JCP53OTBRJIK5ME7CYB"
+  },
+  {
+   "code": "ID_12",
+   "when": "Thursdays at 5pm",
+   "link": "https://www.mindfulmartialarts.com/product/id-12-thursdays-5pm-ages-12-1-month-of-classes/85?cp=true&sa=false&sbp=false&q=false&category_id=LPZZOR5NSQQXLWMQH2X6PPLX"
+  }
+ ],
+ "giLink": "https://www.mindfulmartialarts.com/product/gi-child-new-/CJC6P5YFWJZ2PJLIR44EPWMV?cp=true&sa=false&sbp=false&q=false&category_id=3SVNRHYWGHF32EL2B66L7D3L",
+ "merged": [
+  {
+   "code": "ID_01",
+   "when": "Mondays at 3:10pm",
+   "link": "https://www.mindfulmartialarts.com/product/id-01-mondays-3-10pm-ages-4-7-1-month-of-classes/79?cp=true&sa=false&sbp=false&q=false&category_id=QS5RMYBBW3CR22ULGGKU2J7C"
+  },
+  {
+   "code": "ID_02",
+   "when": "Mon 4",
+   "link": "https://example.invalid/x"
+  },
+  {
+   "code": "ID_03",
+   "when": "Mondays at 5:05pm",
+   "link": "https://www.mindfulmartialarts.com/product/Minis-Mon-5pm/89?cp=true&sa=false&sbp=false&q=false&category_id=QS5RMYBBW3CR22ULGGKU2J7C"
+  },
+  {
+   "code": "ID_04",
+   "when": "Tuesdays at 3:10pm",
+   "link": "https://www.mindfulmartialarts.com/product/Minis-Tues-3pm/78?cp=true&sa=false&sbp=false&q=false&category_id=QS5RMYBBW3CR22ULGGKU2J7C"
+  },
+  {
+   "code": "ID_05",
+   "when": "Tuesdays at 4pm",
+   "link": "https://www.mindfulmartialarts.com/product/id-05-tuesdays-4pm-ages-7-12-1-month-of-classes/82?cp=true&sa=false&sbp=false&q=false&category_id=LVB54JCP53OTBRJIK5ME7CYB"
+  },
+  {
+   "code": "ID_06",
+   "when": "Tuesdays at 5:05pm",
+   "link": "https://www.mindfulmartialarts.com/product/Minis-Tues-5pm/66?cp=true&sa=false&sbp=false&q=false&category_id=QS5RMYBBW3CR22ULGGKU2J7C"
+  },
+  {
+   "code": "ID_07",
+   "when": "Wednesdays at 3:10pm",
+   "link": "https://www.mindfulmartialarts.com/product/id-07-wednesdays-3-10pm-ages-4-7-1-month-of-classes/83?cp=true&sa=false&sbp=false&q=false&category_id=QS5RMYBBW3CR22ULGGKU2J7C"
+  },
+  {
+   "code": "ID_08",
+   "when": "Wednesdays at 4pm",
+   "link": "https://www.mindfulmartialarts.com/product/id-08-wednesdays-4pm-ages-7-12-1-month-of-classes/84?cp=true&sa=false&sbp=false&q=false&category_id=LVB54JCP53OTBRJIK5ME7CYB"
+  },
+  {
+   "code": "ID_09",
+   "when": "Wednesdays at 5pm",
+   "link": "https://www.mindfulmartialarts.com/product/id-09-wednesdays-5pm-ages-12-1-month-of-classes/86?cp=true&sa=false&sbp=false&q=false&category_id=LPZZOR5NSQQXLWMQH2X6PPLX"
+  },
+  {
+   "code": "ID_10",
+   "when": "Thursdays at 3:10pm",
+   "link": "https://www.mindfulmartialarts.com/product/id-10-thursdays-3-10pm-ages-4-7-1-month-of-classes/88?cp=true&sa=false&sbp=false&q=false&category_id=QS5RMYBBW3CR22ULGGKU2J7C"
+  },
+  {
+   "code": "ID_11",
+   "when": "Thursdays at 4pm",
+   "link": "https://www.mindfulmartialarts.com/product/id-11-thursdays-4pm-ages-7-12-1-month-of-classes/81?cp=true&sa=false&sbp=false&q=false&category_id=LVB54JCP53OTBRJIK5ME7CYB"
+  },
+  {
+   "code": "ID_12",
+   "when": "Thursdays at 5pm",
+   "link": "https://www.mindfulmartialarts.com/product/id-12-thursdays-5pm-ages-12-1-month-of-classes/85?cp=true&sa=false&sbp=false&q=false&category_id=LPZZOR5NSQQXLWMQH2X6PPLX"
+  }
+ ],
+ "categories": [
+  {
+   "id": "rentals",
+   "label": "Rentals",
+   "common": true
+  },
+  {
+   "id": "tshirts",
+   "label": "T-shirts",
+   "common": true
+  },
+  {
+   "id": "classes",
+   "label": "Classes"
+  },
+  {
+   "id": "uniforms",
+   "label": "Uniforms"
+  },
+  {
+   "id": "belts",
+   "label": "Belts"
+  },
+  {
+   "id": "other",
+   "label": "Other"
+  }
+ ],
+ "items": [
+  {
+   "key": "rental-1day",
+   "category": "rentals",
+   "name": "One-day uniform rental",
+   "squareId": null,
+   "pending": false,
+   "priceCents": 1000
+  },
+  {
+   "key": "gi-rental-month",
+   "category": "rentals",
+   "name": "Gi rental · 1 month",
+   "squareId": "VDKPPQMTESM7ZVNRC2Z5YZU7"
+  },
+  {
+   "key": "tshirt-premium-black",
+   "category": "tshirts",
+   "name": "Premium T-shirt (black)",
+   "squareId": null,
+   "pending": true
+  },
+  {
+   "key": "tshirt-standard-blue",
+   "category": "tshirts",
+   "name": "Standard T-shirt (blue)",
+   "squareId": null,
+   "pending": true
+  },
+  {
+   "key": "ID_01",
+   "category": "classes",
+   "name": "Mondays 3:10pm · 1 month of classes",
+   "group": "Monday · ages 4-7",
+   "squareId": "GNE4KBYBM5ZVCJUGJYACDVFF"
+  },
+  {
+   "key": "ID_03",
+   "category": "classes",
+   "name": "Mondays 5:05pm · 1 month of classes",
+   "group": "Monday · ages 4-7",
+   "squareId": "X3RZ6P3ZXIOJHZG7B42JTMRB"
+  },
+  {
+   "key": "ID_02",
+   "category": "classes",
+   "name": "Mondays 4pm · 1 month of classes",
+   "group": "Monday · ages 7-12",
+   "squareId": "IKWOK5GPL2AUK4OVK53HDEPC"
+  },
+  {
+   "key": "ID_04",
+   "category": "classes",
+   "name": "Tuesdays 3:10pm · 1 month of classes",
+   "group": "Tuesday · ages 4-7",
+   "squareId": "NJYVTYI77IR4VEPRDFUY6E2S"
+  },
+  {
+   "key": "ID_06",
+   "category": "classes",
+   "name": "Tuesdays 5:05pm · 1 month of classes",
+   "group": "Tuesday · ages 4-7",
+   "squareId": "U5QVRJIUSZ5MLEIRYIXXJX4W"
+  },
+  {
+   "key": "ID_05",
+   "category": "classes",
+   "name": "Tuesdays 4pm · 1 month of classes",
+   "group": "Tuesday · ages 7-12",
+   "squareId": "KC4ZFRJRT4PXM5T5KXSVLEPD"
+  },
+  {
+   "key": "ID_07",
+   "category": "classes",
+   "name": "Wednesdays 3:10pm · 1 month of classes",
+   "group": "Wednesday · ages 4-7",
+   "squareId": "UR33TOFYM4YDJ7NNY5NSXE7H"
+  },
+  {
+   "key": "ID_08",
+   "category": "classes",
+   "name": "Wednesdays 4pm · 1 month of classes",
+   "group": "Wednesday · ages 7-12",
+   "squareId": "IHCJPMA4GO7OSYG6ZOBMIJ5Y"
+  },
+  {
+   "key": "ID_09",
+   "category": "classes",
+   "name": "Wednesdays 5pm · 1 month of classes",
+   "group": "Wednesday · ages 12+",
+   "squareId": "2JKN47YLF254FSNIRZW4UJKM"
+  },
+  {
+   "key": "ID_10",
+   "category": "classes",
+   "name": "Thursdays 3:10pm · 1 month of classes",
+   "group": "Thursday · ages 4-7",
+   "squareId": "DIXSG43TGRJRGJUIEJDLDJ2I"
+  },
+  {
+   "key": "ID_11",
+   "category": "classes",
+   "name": "Thursdays 4pm · 1 month of classes",
+   "group": "Thursday · ages 7-12",
+   "squareId": "5XRAG4MAZ46YSF6CWSY63YJ2"
+  },
+  {
+   "key": "ID_12",
+   "category": "classes",
+   "name": "Thursdays 5pm · 1 month of classes",
+   "group": "Thursday · ages 12+",
+   "squareId": "WTMYS4PGOYEJ3OYLOYU3HHKR"
+  },
+  {
+   "key": "gi-child",
+   "category": "uniforms",
+   "name": "Gi Child (New)",
+   "squareId": "CJC6P5YFWJZ2PJLIR44EPWMV"
+  },
+  {
+   "key": "gi-adult",
+   "category": "uniforms",
+   "name": "Gi Adult (New)",
+   "squareId": "5YJWRZNAGEPUK2ZSMWT7A5HV"
+  },
+  {
+   "key": "belt-kid",
+   "category": "belts",
+   "name": "Kid-sized belt",
+   "squareId": null,
+   "pending": true
+  },
+  {
+   "key": "belt-adult",
+   "category": "belts",
+   "name": "Adult-sized belt",
+   "squareId": null,
+   "pending": true
+  },
+  {
+   "key": "water-bottle",
+   "category": "other",
+   "name": "Bottle of water",
+   "squareId": null,
+   "priceCents": 100
+  }
+ ],
+ "urls": [
+  [
+   "rental-1day",
+   null
+  ],
+  [
+   "gi-rental-month",
+   null
+  ],
+  [
+   "tshirt-premium-black",
+   null
+  ],
+  [
+   "tshirt-standard-blue",
+   null
+  ],
+  [
+   "ID_01",
+   "https://www.mindfulmartialarts.com/product/id-01-mondays-3-10pm-ages-4-7-1-month-of-classes/79?cp=true&sa=false&sbp=false&q=false&category_id=QS5RMYBBW3CR22ULGGKU2J7C"
+  ],
+  [
+   "ID_03",
+   "https://www.mindfulmartialarts.com/product/Minis-Mon-5pm/89?cp=true&sa=false&sbp=false&q=false&category_id=QS5RMYBBW3CR22ULGGKU2J7C"
+  ],
+  [
+   "ID_02",
+   "https://www.mindfulmartialarts.com/product/id-02-mondays-4pm-ages-7-12-1-month-of-classes/80?cp=true&sa=false&sbp=false&q=false&category_id=LVB54JCP53OTBRJIK5ME7CYB"
+  ],
+  [
+   "ID_04",
+   "https://www.mindfulmartialarts.com/product/Minis-Tues-3pm/78?cp=true&sa=false&sbp=false&q=false&category_id=QS5RMYBBW3CR22ULGGKU2J7C"
+  ],
+  [
+   "ID_06",
+   "https://www.mindfulmartialarts.com/product/Minis-Tues-5pm/66?cp=true&sa=false&sbp=false&q=false&category_id=QS5RMYBBW3CR22ULGGKU2J7C"
+  ],
+  [
+   "ID_05",
+   "https://www.mindfulmartialarts.com/product/id-05-tuesdays-4pm-ages-7-12-1-month-of-classes/82?cp=true&sa=false&sbp=false&q=false&category_id=LVB54JCP53OTBRJIK5ME7CYB"
+  ],
+  [
+   "ID_07",
+   "https://www.mindfulmartialarts.com/product/id-07-wednesdays-3-10pm-ages-4-7-1-month-of-classes/83?cp=true&sa=false&sbp=false&q=false&category_id=QS5RMYBBW3CR22ULGGKU2J7C"
+  ],
+  [
+   "ID_08",
+   "https://www.mindfulmartialarts.com/product/id-08-wednesdays-4pm-ages-7-12-1-month-of-classes/84?cp=true&sa=false&sbp=false&q=false&category_id=LVB54JCP53OTBRJIK5ME7CYB"
+  ],
+  [
+   "ID_09",
+   "https://www.mindfulmartialarts.com/product/id-09-wednesdays-5pm-ages-12-1-month-of-classes/86?cp=true&sa=false&sbp=false&q=false&category_id=LPZZOR5NSQQXLWMQH2X6PPLX"
+  ],
+  [
+   "ID_10",
+   "https://www.mindfulmartialarts.com/product/id-10-thursdays-3-10pm-ages-4-7-1-month-of-classes/88?cp=true&sa=false&sbp=false&q=false&category_id=QS5RMYBBW3CR22ULGGKU2J7C"
+  ],
+  [
+   "ID_11",
+   "https://www.mindfulmartialarts.com/product/id-11-thursdays-4pm-ages-7-12-1-month-of-classes/81?cp=true&sa=false&sbp=false&q=false&category_id=LVB54JCP53OTBRJIK5ME7CYB"
+  ],
+  [
+   "ID_12",
+   "https://www.mindfulmartialarts.com/product/id-12-thursdays-5pm-ages-12-1-month-of-classes/85?cp=true&sa=false&sbp=false&q=false&category_id=LPZZOR5NSQQXLWMQH2X6PPLX"
+  ],
+  [
+   "gi-child",
+   "https://www.mindfulmartialarts.com/product/gi-child-new-/CJC6P5YFWJZ2PJLIR44EPWMV?cp=true&sa=false&sbp=false&q=false&category_id=3SVNRHYWGHF32EL2B66L7D3L"
+  ],
+  [
+   "gi-adult",
+   "https://www.mindfulmartialarts.com/product/gi-adult-new-/5YJWRZNAGEPUK2ZSMWT7A5HV?cp=true&sa=false&sbp=false&q=false&category_id=3SVNRHYWGHF32EL2B66L7D3L"
+  ],
+  [
+   "belt-kid",
+   null
+  ],
+  [
+   "belt-adult",
+   null
+  ],
+  [
+   "water-bottle",
+   null
+  ]
+ ],
+ "prices": [
+  [
+   "rental-1day",
+   "$10.00"
+  ],
+  [
+   "gi-rental-month",
+   "$45.00"
+  ],
+  [
+   "tshirt-premium-black",
+   "Price TBD by Gabe"
+  ],
+  [
+   "tshirt-standard-blue",
+   "Price TBD by Gabe"
+  ],
+  [
+   "ID_01",
+   "$45.00"
+  ],
+  [
+   "ID_03",
+   "$45.00"
+  ],
+  [
+   "ID_02",
+   "$45.00"
+  ],
+  [
+   "ID_04",
+   "$45.00"
+  ],
+  [
+   "ID_06",
+   "$45.00"
+  ],
+  [
+   "ID_05",
+   "$45.00"
+  ],
+  [
+   "ID_07",
+   "$45.00"
+  ],
+  [
+   "ID_08",
+   "$45.00"
+  ],
+  [
+   "ID_09",
+   "$45.00"
+  ],
+  [
+   "ID_10",
+   "$45.00"
+  ],
+  [
+   "ID_11",
+   "$45.00"
+  ],
+  [
+   "ID_12",
+   "$45.00"
+  ],
+  [
+   "gi-child",
+   "$45.00"
+  ],
+  [
+   "gi-adult",
+   "$45.00"
+  ],
+  [
+   "belt-kid",
+   "Price TBD by Gabe"
+  ],
+  [
+   "belt-adult",
+   "Price TBD by Gabe"
+  ],
+  [
+   "water-bottle",
+   "$1.00"
+  ]
+ ],
+ "lostFoundTextClient": "Aloha there, something was left at the studio today. Is it yours? See photos: https://attendance.example.invalid/lost. The item is available for pickup in the storage shed outside the studio entrance. Mahalo! - Mindful Martial Arts Team",
+ "lostFoundTextServer": "Aloha there, something was left at the studio today. Is it yours? See photos: https://attendance.example.invalid/lost. The item is available for pickup in the storage shed outside the studio entrance. Mahalo! - Mindful Martial Arts Team",
+ "lostPage": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"robots\" content=\"noindex\"><title>Lost &amp; Found · Mindful Martial Arts</title>\n<style>\nbody{margin:0;font:16px/1.4 -apple-system,system-ui,\"Segoe UI\",sans-serif;background:#f3f6fa;color:#14202e}\nheader{background:#0f2238;color:#fff;padding:18px 16px}header h1{margin:0;font-size:22px}header p{margin:4px 0 0;opacity:.85;font-size:14px}\nmain{max-width:960px;margin:0 auto;padding:14px;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}\n.it{background:#fff;border:1px solid #dfe6ee;border-radius:14px;padding:10px}\n.ph{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}.ph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#e6ebf1}\n.d{margin:8px 2px 0;font-weight:700}.n{margin:2px 2px 0;color:#3a4654}\ndetails{margin-top:8px}summary{cursor:pointer;display:inline-block;background:#128efe;color:#fff;font-weight:700;padding:9px 14px;border-radius:10px;list-style:none}\nsummary::-webkit-details-marker{display:none}form{display:grid;gap:8px;margin-top:10px}label{display:grid;gap:3px;font-size:14px;font-weight:600}\ninput{font:inherit;padding:9px;border:1.5px solid #c9d3de;border-radius:9px}button{font:inherit;font-weight:700;padding:10px;border:0;border-radius:10px;background:#0f2238;color:#fff}\n.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.empty,.notice{max-width:960px;margin:14px auto;padding:0 14px}\n.notice p{background:#e5f6ec;color:#1b5e38;border-radius:12px;padding:12px 14px;margin:0;font-weight:600}.notice.warn p{background:#fff3cf;color:#6b4a00}\n</style></head><body>\n<header><h1>Lost &amp; Found</h1><p>Mindful Martial Arts · Items left at the studio in the last 60 days. Tap \"This might be ours\" and we'll text you.</p></header>\n<main>\n<article class=\"it\">\n  <div class=\"ph\"><img src=\"/api/lost/photo/lf1/0\" alt=\"Item found Mon, Nov 16, photo 1\" loading=\"lazy\"><img src=\"/api/lost/photo/lf1/1\" alt=\"Item found Mon, Nov 16, photo 2\" loading=\"lazy\"></div>\n  <p class=\"d\">Found Mon, Nov 16</p>\n  <p class=\"n\">Blue water bottle</p>\n  <details><summary>This might be ours</summary>\n    <form method=\"post\" action=\"/api/lost/claim\">\n      <input type=\"hidden\" name=\"itemId\" value=\"lf1\">\n      <label>Your name<input name=\"name\" autocomplete=\"name\" required maxlength=\"60\"></label>\n      <label>Phone<input name=\"phone\" type=\"tel\" autocomplete=\"tel\" required maxlength=\"20\"></label>\n      <label class=\"hp\" aria-hidden=\"true\">Website<input name=\"website\" tabindex=\"-1\" autocomplete=\"off\"></label>\n      <button type=\"submit\">Send</button>\n    </form>\n  </details>\n</article>\n<article class=\"it\">\n  <div class=\"ph\"><img src=\"/api/lost/photo/lf2/0\" alt=\"Item found Sat, Nov 14, photo 1\" loading=\"lazy\"></div>\n  <p class=\"d\">Found Sat, Nov 14</p>\n  <details><summary>This might be ours</summary>\n    <form method=\"post\" action=\"/api/lost/claim\">\n      <input type=\"hidden\" name=\"itemId\" value=\"lf2\">\n      <label>Your name<input name=\"name\" autocomplete=\"name\" required maxlength=\"60\"></label>\n      <label>Phone<input name=\"phone\" type=\"tel\" autocomplete=\"tel\" required maxlength=\"20\"></label>\n      <label class=\"hp\" aria-hidden=\"true\">Website<input name=\"website\" tabindex=\"-1\" autocomplete=\"off\"></label>\n      <button type=\"submit\">Send</button>\n    </form>\n  </details>\n</article>\n</main>\n</body></html>",
+ "lostPageEmpty": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"robots\" content=\"noindex\"><title>Lost &amp; Found · Mindful Martial Arts</title>\n<style>\nbody{margin:0;font:16px/1.4 -apple-system,system-ui,\"Segoe UI\",sans-serif;background:#f3f6fa;color:#14202e}\nheader{background:#0f2238;color:#fff;padding:18px 16px}header h1{margin:0;font-size:22px}header p{margin:4px 0 0;opacity:.85;font-size:14px}\nmain{max-width:960px;margin:0 auto;padding:14px;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}\n.it{background:#fff;border:1px solid #dfe6ee;border-radius:14px;padding:10px}\n.ph{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}.ph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#e6ebf1}\n.d{margin:8px 2px 0;font-weight:700}.n{margin:2px 2px 0;color:#3a4654}\ndetails{margin-top:8px}summary{cursor:pointer;display:inline-block;background:#128efe;color:#fff;font-weight:700;padding:9px 14px;border-radius:10px;list-style:none}\nsummary::-webkit-details-marker{display:none}form{display:grid;gap:8px;margin-top:10px}label{display:grid;gap:3px;font-size:14px;font-weight:600}\ninput{font:inherit;padding:9px;border:1.5px solid #c9d3de;border-radius:9px}button{font:inherit;font-weight:700;padding:10px;border:0;border-radius:10px;background:#0f2238;color:#fff}\n.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.empty,.notice{max-width:960px;margin:14px auto;padding:0 14px}\n.notice p{background:#e5f6ec;color:#1b5e38;border-radius:12px;padding:12px 14px;margin:0;font-weight:600}.notice.warn p{background:#fff3cf;color:#6b4a00}\n</style></head><body>\n<header><h1>Lost &amp; Found</h1><p>Mindful Martial Arts · Items left at the studio in the last 60 days. Tap \"This might be ours\" and we'll text you.</p></header>\n<div class=\"notice\"><p>Mahalo! We got your message and will text you to arrange pick-up.</p></div><p class=\"empty\">Nothing waiting right now. Mahalo!</p>\n</body></html>",
+ "lostPageNamed": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"robots\" content=\"noindex\"><title>Lost &amp; Found · Mindful Martial Arts</title>\n<style>\nbody{margin:0;font:16px/1.4 -apple-system,system-ui,\"Segoe UI\",sans-serif;background:#f3f6fa;color:#14202e}\nheader{background:#0f2238;color:#fff;padding:18px 16px}header h1{margin:0;font-size:22px}header p{margin:4px 0 0;opacity:.85;font-size:14px}\nmain{max-width:960px;margin:0 auto;padding:14px;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}\n.it{background:#fff;border:1px solid #dfe6ee;border-radius:14px;padding:10px}\n.ph{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}.ph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#e6ebf1}\n.d{margin:8px 2px 0;font-weight:700}.n{margin:2px 2px 0;color:#3a4654}\ndetails{margin-top:8px}summary{cursor:pointer;display:inline-block;background:#128efe;color:#fff;font-weight:700;padding:9px 14px;border-radius:10px;list-style:none}\nsummary::-webkit-details-marker{display:none}form{display:grid;gap:8px;margin-top:10px}label{display:grid;gap:3px;font-size:14px;font-weight:600}\ninput{font:inherit;padding:9px;border:1.5px solid #c9d3de;border-radius:9px}button{font:inherit;font-weight:700;padding:10px;border:0;border-radius:10px;background:#0f2238;color:#fff}\n.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.empty,.notice{max-width:960px;margin:14px auto;padding:0 14px}\n.notice p{background:#e5f6ec;color:#1b5e38;border-radius:12px;padding:12px 14px;margin:0;font-weight:600}.notice.warn p{background:#fff3cf;color:#6b4a00}\n</style></head><body>\n<header><h1>Lost &amp; Found</h1><p>Mindful Martial Arts · Items left at the studio in the last 60 days. Tap \"This might be ours\" and we'll text you.</p></header>\n<main>\n<article class=\"it\">\n  <div class=\"ph\"><img src=\"/api/lost/photo/lf1/0\" alt=\"Item found Mon, Nov 16, photo 1\" loading=\"lazy\"><img src=\"/api/lost/photo/lf1/1\" alt=\"Item found Mon, Nov 16, photo 2\" loading=\"lazy\"></div>\n  <p class=\"d\">Found Mon, Nov 16</p>\n  <p class=\"n\">Blue water bottle</p>\n  <details><summary>This might be ours</summary>\n    <form method=\"post\" action=\"/api/lost/claim\">\n      <input type=\"hidden\" name=\"itemId\" value=\"lf1\">\n      <label>Your name<input name=\"name\" autocomplete=\"name\" required maxlength=\"60\"></label>\n      <label>Phone<input name=\"phone\" type=\"tel\" autocomplete=\"tel\" required maxlength=\"20\"></label>\n      <label class=\"hp\" aria-hidden=\"true\">Website<input name=\"website\" tabindex=\"-1\" autocomplete=\"off\"></label>\n      <button type=\"submit\">Send</button>\n    </form>\n  </details>\n</article>\n<article class=\"it\">\n  <div class=\"ph\"><img src=\"/api/lost/photo/lf2/0\" alt=\"Item found Sat, Nov 14, photo 1\" loading=\"lazy\"></div>\n  <p class=\"d\">Found Sat, Nov 14</p>\n  <details><summary>This might be ours</summary>\n    <form method=\"post\" action=\"/api/lost/claim\">\n      <input type=\"hidden\" name=\"itemId\" value=\"lf2\">\n      <label>Your name<input name=\"name\" autocomplete=\"name\" required maxlength=\"60\"></label>\n      <label>Phone<input name=\"phone\" type=\"tel\" autocomplete=\"tel\" required maxlength=\"20\"></label>\n      <label class=\"hp\" aria-hidden=\"true\">Website<input name=\"website\" tabindex=\"-1\" autocomplete=\"off\"></label>\n      <button type=\"submit\">Send</button>\n    </form>\n  </details>\n</article>\n</main>\n</body></html>",
+ "notices": [
+  "<div class=\"notice\"><p>Mahalo! We got your message and will text you to arrange pick-up.</p></div>",
+  "<div class=\"notice warn\"><p>Too many tries just now. Please wait a minute, or text the studio.</p></div>",
+  "<div class=\"notice warn\"><p>Please add your name and a 10-digit phone number, then Send again.</p></div>"
+ ]
+}

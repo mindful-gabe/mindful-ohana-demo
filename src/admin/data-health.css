@@ -1,0 +1,15 @@
+.mima-admin-health-checks {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+.mima-admin-health-check summary { font-weight: 700; }
+.mima-admin-health-check summary .mima-admin-chip { margin-left: 8px; }
+.mima-admin-health-results { padding: 4px 14px 14px; }
+.mima-admin-health-results ul { padding: 0; margin: 8px 0; list-style: none; }
+.mima-admin-health-results li { border-top: 1px solid #dce6ee; padding: 6px 0; }
+.mima-admin-health-results .mima-admin-link { max-width: 100%; overflow-wrap: anywhere; }
+
+.mima-admin-health-check summary::after { color: #10283d; border-width: 0 3px 3px 0; }
+.mima-admin-health-check summary .mima-admin-chip[data-tone="warning"] { background: #ffe8cf; color: #823a08; }
+.mima-admin-health-check summary .mima-admin-chip[data-tone="urgent"] { background: #fce0e3; color: #8c2332; }

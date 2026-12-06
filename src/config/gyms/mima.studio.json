@@ -1,0 +1,344 @@
+{
+  "_about": "Studio-specific values that are not already in mima.json. Presentation only: NO Airtable base/table/field IDs here (they are server-only, see server/studio.mjs; the production bundle check forbids them in the app).",
+  "studioId": "mima",
+  "location": "Kihei, Maui, Hawaii",
+  "locale": "en-US",
+  "voice": {
+    "greeting": "Aloha",
+    "thanks": "Mahalo",
+    "casualGreeting": "Hi",
+    "teamName": "Mindful Martial Arts team",
+    "shortSignOff": "- Mindful Martial Arts",
+    "teamSignature": "- Mindful Martial Arts Team",
+    "reviewedSignatureTemplate": "Aloha, {reviewer} (drafted with some AI help)",
+    "handEditedSignatureTemplate": "Aloha, {reviewer}",
+    "absenceTemplate": "{greeting} {guardian}, we missed {student} in {class} {dayword}! Hope all is well. I hope to see {obj} back on the mat soon.",
+    "absenceSignatureTemplate": "Aloha, {reviewer} (drafted with some AI help)",
+    "headCoachPersonalSignOff": "-Coach Gabe",
+    "headCoachName": "Coach Gabe",
+    "headCoachPersonalNote": "Gabe's own post-trial notes keep his personal sign-off instead of the team one.",
+    "style": [
+      "warm, short and personal",
+      "full first and last names",
+      "pronouns only from the gender field (unknown, not specified or K: first name or they/their)",
+      "mindful, kind, family-first"
+    ],
+    "aiDescription": "a kids martial arts school on Maui",
+    "lostFound": {
+      "text": "Aloha {guardian}, something was left at the studio {dayword}. Is it yours? See photos: {url}. The item is available for pickup in the storage shed outside the studio entrance. Mahalo! - Mindful Martial Arts Team",
+      "pickupNote": "The item is available for pickup in the storage shed outside the studio entrance.",
+      "pageEmpty": "Nothing waiting right now. Mahalo!",
+      "claimThanks": "Mahalo! We got your message and will text you to arrange pick-up."
+    }
+  },
+  "staffTitles": {
+    "headCoach": "Head Coach",
+    "coach": "Coach",
+    "assistant": "Assistant Coach"
+  },
+  "classNaming": {
+    "_about": "How raw Airtable class codes become what coaches see (src/domain/className.ts, server/mapping.mjs).",
+    "rawExample": "ID_01 - Mon 3:10pm - Mini Ninjas - Max 14",
+    "displayExample": "Mon 3:10pm Mini Ninjas",
+    "codeLooksLike": [
+      "^\\s*#\\d",
+      "^\\s*ID_\\w+\\s*-"
+    ],
+    "dropParts": [
+      "CLASS ENDS SOON",
+      "Max NN"
+    ],
+    "fallbackLabel": "Class",
+    "programs": [
+      "Mini Ninjas",
+      "Samurai Squad"
+    ]
+  },
+  "branding": {
+    "appName": "Mindful MA",
+    "appShortName": "Mindful MA",
+    "wordmark": "Mindful Martial Arts",
+    "tagline": "Focus, Discipline, Confidence",
+    "colors": {
+      "brand": "#128EFE",
+      "background": "#E9F5FF",
+      "surface": "#fffdf8",
+      "ink": "#16283e",
+      "logoFill": "#FFD731",
+      "themeColor": "#E9F5FF"
+    },
+    "font": "Outfit Variable",
+    "logo": {
+      "kind": "svg-path",
+      "source": "src/ui/logoPath.ts",
+      "file": "Mindful_Logo_Icon.svg"
+    },
+    "icons": {
+      "appleTouch": "icons/apple-touch-icon.png",
+      "favicon": "icons/favicon-64.png",
+      "icon192": "icons/icon-192.png",
+      "icon512": "icons/icon-512.png"
+    },
+    "pwa": {
+      "description": "Mindful Martial Arts iPad attendance",
+      "htmlDescription": "Mindful Martial Arts iPad attendance (Phase 1, TEST mode)",
+      "backgroundColor": "#E9F5FF",
+      "cacheIdPrefix": "mima-attendance"
+    }
+  },
+  "operations": {
+    "officeDay": "Tuesday",
+    "officeAdmin": "Renee",
+    "makeupBookingUrl": "https://www.mindfulmartialarts.org/book-a-makeup-class",
+    "makeupCode": "MAKE-UP"
+  },
+  "reliability": {
+    "beacon": true,
+    "prefetchTomorrow": true
+  },
+  "store": {
+    "_about": "Platform phase 4: trial-text purchase links and the Purchase window catalog (Square Online). Prices are never here: they come from Square on the server.",
+    "classLinks": [
+      {
+        "code": "ID_01",
+        "when": "Mondays at 3:10pm",
+        "link": "https://www.mindfulmartialarts.com/product/id-01-mondays-3-10pm-ages-4-7-1-month-of-classes/79?cp=true&sa=false&sbp=false&q=false&category_id=QS5RMYBBW3CR22ULGGKU2J7C"
+      },
+      {
+        "code": "ID_02",
+        "when": "Mondays at 4pm",
+        "link": "https://www.mindfulmartialarts.com/product/id-02-mondays-4pm-ages-7-12-1-month-of-classes/80?cp=true&sa=false&sbp=false&q=false&category_id=LVB54JCP53OTBRJIK5ME7CYB"
+      },
+      {
+        "code": "ID_03",
+        "when": "Mondays at 5:05pm",
+        "link": "https://www.mindfulmartialarts.com/product/Minis-Mon-5pm/89?cp=true&sa=false&sbp=false&q=false&category_id=QS5RMYBBW3CR22ULGGKU2J7C"
+      },
+      {
+        "code": "ID_04",
+        "when": "Tuesdays at 3:10pm",
+        "link": "https://www.mindfulmartialarts.com/product/Minis-Tues-3pm/78?cp=true&sa=false&sbp=false&q=false&category_id=QS5RMYBBW3CR22ULGGKU2J7C"
+      },
+      {
+        "code": "ID_05",
+        "when": "Tuesdays at 4pm",
+        "link": "https://www.mindfulmartialarts.com/product/id-05-tuesdays-4pm-ages-7-12-1-month-of-classes/82?cp=true&sa=false&sbp=false&q=false&category_id=LVB54JCP53OTBRJIK5ME7CYB"
+      },
+      {
+        "code": "ID_06",
+        "when": "Tuesdays at 5:05pm",
+        "link": "https://www.mindfulmartialarts.com/product/Minis-Tues-5pm/66?cp=true&sa=false&sbp=false&q=false&category_id=QS5RMYBBW3CR22ULGGKU2J7C"
+      },
+      {
+        "code": "ID_07",
+        "when": "Wednesdays at 3:10pm",
+        "link": "https://www.mindfulmartialarts.com/product/id-07-wednesdays-3-10pm-ages-4-7-1-month-of-classes/83?cp=true&sa=false&sbp=false&q=false&category_id=QS5RMYBBW3CR22ULGGKU2J7C"
+      },
+      {
+        "code": "ID_08",
+        "when": "Wednesdays at 4pm",
+        "link": "https://www.mindfulmartialarts.com/product/id-08-wednesdays-4pm-ages-7-12-1-month-of-classes/84?cp=true&sa=false&sbp=false&q=false&category_id=LVB54JCP53OTBRJIK5ME7CYB"
+      },
+      {
+        "code": "ID_09",
+        "when": "Wednesdays at 5pm",
+        "link": "https://www.mindfulmartialarts.com/product/id-09-wednesdays-5pm-ages-12-1-month-of-classes/86?cp=true&sa=false&sbp=false&q=false&category_id=LPZZOR5NSQQXLWMQH2X6PPLX"
+      },
+      {
+        "code": "ID_10",
+        "when": "Thursdays at 3:10pm",
+        "link": "https://www.mindfulmartialarts.com/product/id-10-thursdays-3-10pm-ages-4-7-1-month-of-classes/88?cp=true&sa=false&sbp=false&q=false&category_id=QS5RMYBBW3CR22ULGGKU2J7C"
+      },
+      {
+        "code": "ID_11",
+        "when": "Thursdays at 4pm",
+        "link": "https://www.mindfulmartialarts.com/product/id-11-thursdays-4pm-ages-7-12-1-month-of-classes/81?cp=true&sa=false&sbp=false&q=false&category_id=LVB54JCP53OTBRJIK5ME7CYB"
+      },
+      {
+        "code": "ID_12",
+        "when": "Thursdays at 5pm",
+        "link": "https://www.mindfulmartialarts.com/product/id-12-thursdays-5pm-ages-12-1-month-of-classes/85?cp=true&sa=false&sbp=false&q=false&category_id=LPZZOR5NSQQXLWMQH2X6PPLX"
+      }
+    ],
+    "giLink": "https://www.mindfulmartialarts.com/product/gi-child-new-/CJC6P5YFWJZ2PJLIR44EPWMV?cp=true&sa=false&sbp=false&q=false&category_id=3SVNRHYWGHF32EL2B66L7D3L",
+    "giAdultLink": "https://www.mindfulmartialarts.com/product/gi-adult-new-/5YJWRZNAGEPUK2ZSMWT7A5HV?cp=true&sa=false&sbp=false&q=false&category_id=3SVNRHYWGHF32EL2B66L7D3L",
+    "categories": [
+      {
+        "id": "rentals",
+        "label": "Rentals",
+        "common": true
+      },
+      {
+        "id": "tshirts",
+        "label": "T-shirts",
+        "common": true
+      },
+      {
+        "id": "classes",
+        "label": "Classes"
+      },
+      {
+        "id": "uniforms",
+        "label": "Uniforms"
+      },
+      {
+        "id": "belts",
+        "label": "Belts"
+      },
+      {
+        "id": "other",
+        "label": "Other"
+      }
+    ],
+    "items": [
+      {
+        "key": "rental-1day",
+        "category": "rentals",
+        "name": "One-day uniform rental",
+        "squareId": null,
+        "pending": false,
+        "priceCents": 1000
+      },
+      {
+        "key": "gi-rental-month",
+        "category": "rentals",
+        "name": "Gi rental · 1 month",
+        "squareId": "VDKPPQMTESM7ZVNRC2Z5YZU7"
+      },
+      {
+        "key": "tshirt-premium-black",
+        "category": "tshirts",
+        "name": "Premium T-shirt (black)",
+        "squareId": null,
+        "pending": true
+      },
+      {
+        "key": "tshirt-standard-blue",
+        "category": "tshirts",
+        "name": "Standard T-shirt (blue)",
+        "squareId": null,
+        "pending": true
+      },
+      {
+        "key": "ID_01",
+        "category": "classes",
+        "name": "Mondays 3:10pm · 1 month of classes",
+        "group": "Monday · ages 4-7",
+        "squareId": "GNE4KBYBM5ZVCJUGJYACDVFF"
+      },
+      {
+        "key": "ID_03",
+        "category": "classes",
+        "name": "Mondays 5:05pm · 1 month of classes",
+        "group": "Monday · ages 4-7",
+        "squareId": "X3RZ6P3ZXIOJHZG7B42JTMRB"
+      },
+      {
+        "key": "ID_02",
+        "category": "classes",
+        "name": "Mondays 4pm · 1 month of classes",
+        "group": "Monday · ages 7-12",
+        "squareId": "IKWOK5GPL2AUK4OVK53HDEPC"
+      },
+      {
+        "key": "ID_04",
+        "category": "classes",
+        "name": "Tuesdays 3:10pm · 1 month of classes",
+        "group": "Tuesday · ages 4-7",
+        "squareId": "NJYVTYI77IR4VEPRDFUY6E2S"
+      },
+      {
+        "key": "ID_06",
+        "category": "classes",
+        "name": "Tuesdays 5:05pm · 1 month of classes",
+        "group": "Tuesday · ages 4-7",
+        "squareId": "U5QVRJIUSZ5MLEIRYIXXJX4W"
+      },
+      {
+        "key": "ID_05",
+        "category": "classes",
+        "name": "Tuesdays 4pm · 1 month of classes",
+        "group": "Tuesday · ages 7-12",
+        "squareId": "KC4ZFRJRT4PXM5T5KXSVLEPD"
+      },
+      {
+        "key": "ID_07",
+        "category": "classes",
+        "name": "Wednesdays 3:10pm · 1 month of classes",
+        "group": "Wednesday · ages 4-7",
+        "squareId": "UR33TOFYM4YDJ7NNY5NSXE7H"
+      },
+      {
+        "key": "ID_08",
+        "category": "classes",
+        "name": "Wednesdays 4pm · 1 month of classes",
+        "group": "Wednesday · ages 7-12",
+        "squareId": "IHCJPMA4GO7OSYG6ZOBMIJ5Y"
+      },
+      {
+        "key": "ID_09",
+        "category": "classes",
+        "name": "Wednesdays 5pm · 1 month of classes",
+        "group": "Wednesday · ages 12+",
+        "squareId": "2JKN47YLF254FSNIRZW4UJKM"
+      },
+      {
+        "key": "ID_10",
+        "category": "classes",
+        "name": "Thursdays 3:10pm · 1 month of classes",
+        "group": "Thursday · ages 4-7",
+        "squareId": "DIXSG43TGRJRGJUIEJDLDJ2I"
+      },
+      {
+        "key": "ID_11",
+        "category": "classes",
+        "name": "Thursdays 4pm · 1 month of classes",
+        "group": "Thursday · ages 7-12",
+        "squareId": "5XRAG4MAZ46YSF6CWSY63YJ2"
+      },
+      {
+        "key": "ID_12",
+        "category": "classes",
+        "name": "Thursdays 5pm · 1 month of classes",
+        "group": "Thursday · ages 12+",
+        "squareId": "WTMYS4PGOYEJ3OYLOYU3HHKR"
+      },
+      {
+        "key": "gi-child",
+        "category": "uniforms",
+        "name": "Gi Child (New)",
+        "squareId": "CJC6P5YFWJZ2PJLIR44EPWMV"
+      },
+      {
+        "key": "gi-adult",
+        "category": "uniforms",
+        "name": "Gi Adult (New)",
+        "squareId": "5YJWRZNAGEPUK2ZSMWT7A5HV"
+      },
+      {
+        "key": "belt-kid",
+        "category": "belts",
+        "name": "Kid-sized belt",
+        "squareId": null,
+        "pending": true
+      },
+      {
+        "key": "belt-adult",
+        "category": "belts",
+        "name": "Adult-sized belt",
+        "squareId": null,
+        "pending": true
+      },
+      {
+        "key": "water-bottle",
+        "category": "other",
+        "name": "Bottle of water",
+        "squareId": null,
+        "priceCents": 100
+      }
+    ],
+    "priceTbdText": "Price TBD by Gabe",
+    "noPriceText": "Price: see Square",
+    "comingSoonText": "Coming soon (pending Gabe)"
+  }
+}

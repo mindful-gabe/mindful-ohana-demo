@@ -1,0 +1,19 @@
+/* Keep touch sizing and wrapping scoped to the directory. */
+.mima-admin-contacts { min-width: 0; overflow-wrap: anywhere; }
+.mima-admin-contacts button, .mima-admin-contacts select { min-width: 44px; min-height: 44px; max-width: 100%; }
+.mima-admin-contacts input[type="checkbox"] { width: 44px; height: 44px; flex: 0 0 44px; margin: 0; }
+.mima-admin-contacts-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 12px; margin: 16px 0; }
+.mima-admin-contacts-filters label { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.mima-admin-contacts-filters select { width: 100%; font: inherit; padding: 8px; }
+.mima-admin-contacts-filters .mima-admin-contacts-check { flex-direction: row; align-items: center; gap: 8px; min-height: 44px; }
+.mima-admin-contacts-list { list-style: none; padding: 0; display: grid; gap: 14px; }
+.mima-admin-contacts h4 { margin: 0; font-size: 1.1rem; }
+.mima-admin-contacts-issues { color: #7a2e06; background: #fff2d9; padding: 10px; border-radius: 8px; }
+.mima-admin-contact { padding-top: 8px; border-top: 1px solid #cbd5e1; }
+.mima-admin-contact > div { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 12px; margin: 6px 0; }
+.mima-admin-contact dt { font-weight: 600; }
+.mima-admin-contact dd { margin: 0; white-space: pre-wrap; }
+.mima-admin-contacts :focus-visible { outline: 3px solid #215ea8; outline-offset: 2px; }
+
+.mima-admin-contacts *, .mima-admin-contacts *::before, .mima-admin-contacts *::after { box-sizing: border-box; }
+.mima-admin-contacts-list > li { padding: 16px; min-width: 0; }

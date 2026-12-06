@@ -1,0 +1,70 @@
+# v1.14.152 Netlify build and function routing for the attendance and family apps.
+[build]
+  command = "npm run build:netlify"
+  publish = "dist-netlify"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Gabe 23 Nov 2026: a build file that is not in this deploy (an old build asking right after a deploy) is a real 404, not
+# index.html, so the app can tell and reload once onto the new build (src/lib/staleChunk.ts). Existing files are served
+# as usual (a redirect without force never shadows a real file).
+[[redirects]]
+  from = "/assets/*"
+  to = "/missing-build-file"
+  status = 404
+
+# Mindful Ohana (family app): separate Vite entry family.html. /family-api/* is served by netlify/functions/family.mjs.
+[[redirects]]
+  from = "/family"
+  to = "/family.html"
+  status = 200
+
+[[redirects]]
+  from = "/family/*"
+  to = "/family.html"
+  status = 200
+
+[[redirects]]
+  from = "/family-staff"
+  to = "/family.html"
+  status = 200
+
+[[redirects]]
+  from = "/family-staff/*"
+  to = "/family.html"
+  status = 200
+
+[[redirects]]
+  from = "/kids"
+  to = "/family.html"
+  status = 200
+
+[[redirects]]
+  from = "/kids/*"
+  to = "/family.html"
+  status = 200
+
+[[redirects]]
+  from = "/community"
+  to = "/family.html"
+  status = 200
+
+[[redirects]]
+  from = "/v/*"
+  to = "/family.html"
+  status = 200
+
+# SPA fallback. The /api/* function (config.path) runs before redirects and static files.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/family*"
+  [headers.values]
+    Cache-Control = "no-cache"
+    X-Robots-Tag = "noindex"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https://*.airtableusercontent.com https://dl.airtable.com; font-src 'self'; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"

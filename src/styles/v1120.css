@@ -1,0 +1,184 @@
+/* v1.12.0 (Gabe t266u, 18 Nov 2026). Loaded last (after phone.css). */
+
+/* ---- 1/2. Coach tools under one three-line menu; the same tidy stack in Student and Coach mode ---- */
+.count-stack--tidy { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; flex: none; }
+.count-stack--tidy .count-stack__row { display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 6px; max-width: none; }
+.count-stack--tidy .present-box { justify-content: center; min-width: 136px; }
+.count-stack--tidy .btn-add-student { margin-top: 0; min-width: 190px; }
+.topbar--student-badge .count-stack--tidy { justify-self: end; }
+
+.coach-menu { position: relative; display: inline-flex; }
+.coach-menu__btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 28px; padding: 0; border-radius: 8px; border: 1.5px solid var(--navy, #16284a);
+  background: var(--navy, #16284a); color: #fff; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; -webkit-user-select: none; user-select: none;
+}
+.coach-menu__btn::before { content: ''; position: absolute; top: -8px; right: -8px; bottom: -8px; left: -8px; }
+.coach-menu--open .coach-menu__btn { background: #fff; color: var(--navy, #16284a); }
+.coach-menu__dot { position: absolute; top: -4px; right: -4px; width: 11px; height: 11px; border-radius: 50%; background: var(--brand-gold, #FFD731); border: 2px solid #fff; }
+.coach-menu__scrim { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 80; background: rgba(22, 40, 62, 0.12); }
+.coach-menu__list {
+  position: absolute; top: calc(100% + 8px); right: -110px; z-index: 81; width: 250px;
+  display: flex; flex-direction: column; gap: 6px; padding: 10px;
+  background: #fff; border-radius: 14px; border: 1px solid rgba(22, 40, 62, 0.12); box-shadow: 0 10px 30px rgba(22, 40, 62, 0.25);
+}
+.coach-menu__list .office-btn {
+  display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; justify-content: flex-start; gap: 10px;
+  width: 100%; height: auto; min-height: 48px; padding: 6px 12px; font-size: 16px; white-space: nowrap; text-decoration: none;
+}
+.coach-menu__list .office-btn__label { display: inline !important; }
+.coach-menu__list .office-btn__count { margin-left: auto; }
+.coach-menu__list .soon-tile { flex-wrap: nowrap; }
+.coach-menu__list .soon-tile .soon-tile__soon { display: inline; margin: 0 0 0 auto; flex-basis: auto; font-size: 10px; }
+
+/* iPhone: the menu button takes its own slot next to the bell */
+@media (max-width: 600px) {
+  .topbar, .topbar--student, .topbar--locked, .topbar--coach, .topbar--coach-on { grid-template-columns: minmax(0, 1fr) auto auto auto; grid-template-areas: "brand menu bell sync" "date present present present" "coach add add add"; }
+  .topbar .coach-menu { grid-area: menu; }
+  .coach-menu__btn { width: 44px; height: 44px; }
+  .coach-menu__list { position: fixed; top: 64px; right: 8px; left: auto; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .topbar, .topbar--student, .topbar--locked, .topbar--coach, .topbar--coach-on { grid-template-columns: auto auto minmax(0, 1fr) auto auto auto auto auto; grid-template-areas: "brand date coach menu present bell sync add"; }
+  .topbar .coach-menu { grid-area: menu; }
+  .coach-menu__btn { width: 44px; height: 44px; }
+  .coach-menu__list { position: fixed; top: 56px; right: 8px; }
+}
+
+/* ---- 5. One larger eye on each card (the gear is gone) ---- */
+.card__icons .card__eye {
+  display: inline-flex; align-items: center; justify-content: center; position: relative;
+  width: 40px; height: 32px; border-radius: 10px; border: 1.5px solid rgba(18, 142, 254, 0.45);
+  background: rgba(18, 142, 254, 0.08); color: var(--brand-blue, #128efe); padding: 0; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.card__icons .card__eye::before { content: ''; position: absolute; top: -6px; right: -6px; bottom: -6px; left: -6px; }
+.card--coach-eye .card__icons .card__eye { color: var(--navy, #16284a); border-color: rgba(22, 40, 62, 0.4); background: rgba(22, 40, 62, 0.06); }
+
+/* ---- 6/7. Students' View: camera on the photo, parents, Go to Coach's View ---- */
+.sv2__photo { position: relative; }
+.sv2__cam {
+  position: absolute; right: 10px; bottom: 10px; z-index: 3; width: 52px; height: 52px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center; border: 2px solid #fff;
+  background: rgba(22, 40, 62, 0.82); color: #fff; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); cursor: pointer; padding: 0;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.sv2__cam:disabled { opacity: 0.6; }
+/* t268u: the Student Details mode pill (same look as the cards screen, a little smaller in the header). */
+.cv__modepill { margin-left: 12px; align-self: center; height: 42px; }
+.cv__modepill .coach-mode-btn__dot { margin-right: 8px; }
+.sv-parents { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.sv-parent { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 10px; border-radius: 10px; background: rgba(18, 142, 254, 0.06); border: 1px solid rgba(18, 142, 254, 0.18); }
+.sv-parent__name { font-weight: 700; font-size: 16px; }
+.sv-parent__rel { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: var(--muted, #5b6776); }
+.sv-parent__phone { margin-left: auto; font-variant-numeric: tabular-nums; font-size: 15px; color: var(--muted, #5b6776); }
+.sv-parent__btns { display: inline-flex; gap: 6px; }
+.sv-parent__btn {
+  display: inline-flex; align-items: center; gap: 5px; height: 40px; padding: 0 12px; border-radius: 9px; font: inherit; font-size: 14px; font-weight: 700;
+  border: 1.5px solid rgba(22, 40, 62, 0.25); background: #fff; color: var(--navy, #16284a); text-decoration: none; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.sv-parent__btn--reveal { border-style: dashed; }
+.sv-parents__empty { font-size: 14px; color: var(--muted, #5b6776); }
+
+/* ---- 8. "Need to send a message to parent" prompt card in Messages ---- */
+.msg-card__prompt { font-weight: 700; font-size: 16px; margin: 6px 0 4px; color: var(--navy, #16284a); }
+
+/* ---- 9. PIN pads are real buttons: no text selection, no callout, no blue flash, no double-tap zoom (old Safari 12 too) ---- */
+.pinpad, .pin-keys, .pin-key, .pin-dots, .pinpad h2, .pinpad p {
+  -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none;
+  -webkit-touch-callout: none;
+}
+.pin-key {
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0); touch-action: manipulation; cursor: pointer;
+  -webkit-appearance: none; appearance: none;
+}
+.pin-key__digit { pointer-events: none; display: block; }
+.pin-key:active { transform: scale(0.96); }
+.cv__heading--extra { display: flex; flex-direction: row; align-items: center; gap: 14px; min-width: 0; }
+.cv__heading--extra .cv__heading-text { min-width: 0; }
+.cv__heading--extra .cv__modepill { flex: none; }
+
+/* Old iPad (Safari 12) has no flexbox `gap`: margins give the menu, the parents list and the stack their spacing there too. */
+.coach-menu__list, .sv-parents { gap: 0; }
+.coach-menu__list > * + *, .sv-parents > * + * { margin-top: 6px; }
+.coach-menu__list .office-btn > svg { margin-right: 10px; flex: none; }
+.coach-menu__list .office-btn { gap: 0; }
+.count-stack--tidy { gap: 0; }
+.count-stack--tidy > * + * { margin-top: 4px; }
+.count-stack--tidy .count-stack__row > * + * { margin-left: 6px; }
+.count-stack--tidy .count-stack__row { gap: 0; }
+.sv-parent > * + * { margin-left: 10px; }
+.sv-parent { gap: 0; }
+.sv-parent__btns > * + * { margin-left: 6px; }
+.sv-parent__btns { gap: 0; }
+@media (max-width: 600px), (orientation: landscape) and (max-height: 500px) {
+  /* phones flatten the stack into the header grid: no stack margins there */
+  .count-stack--tidy > * + *, .count-stack--tidy .count-stack__row > * + * { margin: 0; }
+}
+
+/* ---- Move of the Day (Gabe t268u) ---- */
+.motd-badge {
+  position: absolute; left: 6px; bottom: 6px; z-index: 3; display: inline-flex; align-items: center;
+  padding: 2px 8px 2px 6px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .2px; white-space: nowrap;
+  background: #FFD731; color: #16284a; border: 1.5px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); pointer-events: none;
+}
+.motd-badge svg { margin-right: 4px; }
+.card--motd { box-shadow: 0 0 0 2px #FFD731, 0 2px 8px rgba(22, 40, 62, 0.12); }
+.card__icons .card__star {
+  display: inline-flex; align-items: center; justify-content: center; position: relative; margin-right: 6px;
+  width: 36px; height: 32px; border-radius: 10px; border: 1.5px solid rgba(22, 40, 62, 0.25); background: #fff; color: #9aa4b1; padding: 0; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.card__icons .card__star::before { content: ''; position: absolute; top: -6px; right: -3px; bottom: -6px; left: -6px; }
+.card__icons .card__star--on { background: #FFD731; border-color: #e0b800; color: #16284a; }
+.cv-motd { display: inline-flex; align-items: center; height: 44px; padding: 0 14px; border-radius: 10px; font: inherit; font-size: 15px; font-weight: 700; border: 2px solid #e0b800; background: #fff; color: #16284a; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.cv-motd svg { margin-right: 6px; }
+.cv-motd--on { background: #FFD731; }
+
+/* t269u (Gabe): ONE photo button, same bottom-right spot on the Student Details photo in Student and Coach mode,
+   with a small menu: Crop this photo / Take a new photo. */
+.photo-cam-wrap { position: absolute; right: 8px; bottom: 8px; z-index: 6; }
+.photo-cam {
+  width: 44px; height: 44px; border-radius: 50%; padding: 0; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; border: 2px solid #fff;
+  background: rgba(22, 40, 62, 0.82); color: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.photo-cam:disabled { opacity: 0.6; }
+.photo-menu {
+  position: fixed; z-index: 1000; min-width: 200px; padding: 6px; border-radius: 12px;
+  background: #fff; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); border: 1px solid rgba(22, 40, 62, 0.12);
+  display: flex; flex-direction: column;
+}
+.photo-menu__item {
+  text-align: left; padding: 12px 14px; min-height: 44px; border: 0; border-radius: 8px; background: none;
+  font-size: 16px; font-weight: 600; color: var(--navy, #16284a); cursor: pointer; white-space: nowrap;
+}
+.photo-menu__item + .photo-menu__item { margin-top: 2px; }
+.photo-menu__item:active { background: rgba(18, 142, 254, 0.1); }
+.photo-menu__item:disabled { color: #9aa4ae; cursor: default; }
+
+/* t282u: "Find the booked student" (ranked suggestions for a placeholder booking card). */
+.pr__list { display: flex; flex-direction: column; gap: 8px; max-height: 56vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.pr__item { display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #dbe2ea; background: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pr__item:active { background: rgba(18, 142, 254, 0.08); border-color: rgba(18, 142, 254, 0.5); }
+.pr__rank { flex: 0 0 auto; width: 22px; height: 22px; margin-top: 9px; border-radius: 50%; background: var(--navy, #16284a); color: #fff; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+.pr__cand { display: flex; gap: 10px; align-items: flex-start; min-width: 0; flex: 1; }
+.pr__meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pr__line1 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pr__line2 { font-size: 13px; color: var(--muted, #5b6776); }
+.pr__why { font-size: 13px; color: #24415f; font-weight: 600; }
+.pr__strength { font-size: 11px; font-weight: 800; letter-spacing: .3px; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; }
+.pr__strength--strong { background: #e3f6ea; color: #17733b; }
+.pr__strength--likely { background: #e6f1ff; color: #1659a8; }
+.pr__strength--possible { background: #f1f2f4; color: #5b6776; }
+.pr__dup { background: #fff2d6 !important; color: #8a5a00 !important; }
+.pr__new { margin-top: 4px; padding-top: 10px; border-top: 1px dashed #d3dbe4; }
+.pr__newbtn { display: inline-flex; align-items: center; gap: 6px; }
+.pr__confirm { display: flex; flex-direction: column; gap: 12px; padding: 4px 2px; }
+.pr__warn { padding: 12px 14px; border-radius: 12px; background: #fff6e0; border: 1.5px solid #f0c25a; color: #5c3d00; font-size: 15px; line-height: 1.35; }
+.pr__off { color: #8a5a00; }
+.pr__contact { color: var(--muted, #5b6776); font-size: 13px; }
+.pr .sp__btn:disabled { opacity: 0.45; cursor: default; }

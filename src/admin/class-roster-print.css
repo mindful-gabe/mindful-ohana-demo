@@ -1,0 +1,50 @@
+.mima-admin-roster-print-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 120;
+  overflow: auto;
+  padding: 16px;
+  background: #16283e99;
+}
+.mima-admin-roster-print {
+  width: 100%;
+  max-width: 720px;
+  margin: 20px auto;
+  padding: 16px;
+  border: 1px solid #a7b8c9;
+  border-radius: 12px;
+  background: #fff;
+  color: #16283e;
+  overflow: auto;
+}
+.mima-admin-roster-print-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.mima-admin-roster-print-actions button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 7px 12px;
+  border: 1px solid #a7b8c9;
+  border-radius: 8px;
+  background: white;
+  color: inherit;
+  font: inherit;
+}
+.mima-admin-roster-print h2 { margin: 14px 0 0; }
+.mima-admin-roster-print p { margin: 8px 0; }
+.mima-admin-roster-print-date span { display: inline-block; width: 8rem; margin-left: 8px; border-bottom: 1px solid; }
+.mima-admin-roster-print table { width: 100%; border-collapse: collapse; text-align: left; overflow-wrap: anywhere; }
+.mima-admin-roster-print th, .mima-admin-roster-print td { padding: 8px 4px; border-bottom: 1px solid #b0bdc8; }
+.mima-admin-roster-print th:last-child { width: 26%; }
+.mima-admin-roster-print-box { display: inline-block; width: 14px; height: 14px; border: 1px solid; }
+
+@media print {
+  html.mima-admin-printing-roster,
+  html.mima-admin-printing-roster body { height: auto !important; overflow: visible !important; background: #fff !important; }
+  html.mima-admin-printing-roster body > :not(.mima-admin-roster-print-overlay) { display: none !important; }
+  .mima-admin-roster-print-overlay { position: static; padding: 0; overflow: visible; background: #fff; }
+  .mima-admin-roster-print { width: auto; max-width: none; margin: 0; padding: 0; border: 0; overflow: visible; }
+  .mima-admin-roster-print-actions { display: none; }
+  .mima-admin-roster-print tr { break-inside: avoid; }
+}

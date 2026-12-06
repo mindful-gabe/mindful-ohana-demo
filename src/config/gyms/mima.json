@@ -1,0 +1,381 @@
+{
+  "gymId": "mima",
+  "name": "Mindful Martial Arts",
+  "shortName": "MiMA",
+  "timezone": "Pacific/Honolulu",
+  "signOff": "- Mindful Martial Arts team",
+  "quo": {
+    "studioLine": "+18085550185"
+  },
+  "pinPolicy": {
+    "length": 4,
+    "unlockMinutes": 10,
+    "coachPinFor": [
+      "rosterChanges",
+      "pastDateEdits",
+      "contactShareApproval"
+    ],
+    "adminPinFor": [
+      "pinSettings",
+      "enrollmentSuggestions"
+    ],
+    "adminPinAlsoUnlocksCoach": true,
+    "requireUniquePins": false
+  },
+  "timeTracking": {
+    "_about": "Staff time tracking stores mock data locally in IndexedDB.",
+    "enabled": true,
+    "timeClockStaff": [
+      {
+        "key": "gabe",
+        "name": "Gabe",
+        "label": "Coach Gabe",
+        "role": "Head Coach",
+        "startedOn": "2018-08-01"
+      },
+      {
+        "key": "milo",
+        "name": "Milo Hartwell",
+        "label": "Coach Milo",
+        "role": "Coach",
+        "startedOn": "2026-02-02"
+      },
+      {
+        "key": "thea",
+        "name": "Thea Brook",
+        "label": "Thea",
+        "role": "Assistant"
+      }
+    ],
+    "_staffNote": "Only these people clock in. They are matched to Students records by name in Phase 1 (mock); Phase 2 adds each person's Students record id here.",
+    "loginWindowMinutesBeforeClass": 120,
+    "autoClockOutAfterLastClassMinutes": 120,
+    "autoClockOutAtLastClassEndPlusMinutes": 15,
+    "defaultClassMinutes": 60,
+    "minClassOverlapMinutes": 10,
+    "heartbeatSeconds": 60,
+    "checkEverySeconds": 60,
+    "lastSeenSyncMinutes": 15,
+    "payPeriod": {
+      "kind": "calendar-month",
+      "format": "YYYY-MM"
+    },
+    "csvBooleans": [
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  "dates": {
+    "past": "viewFreely_editWithCoachPin",
+    "future": "viewOnlyPlannedRoster"
+  },
+  "roster": {
+    "columns": 7,
+    "roleOrder": [
+      "head_coach",
+      "coach",
+      "assistant",
+      "junior_assistant",
+      "student"
+    ],
+    "enrollmentStatusRoles": [
+      {
+        "status": "Assistant",
+        "optionId": "selDemoxCKnNWYoyo",
+        "role": "assistant"
+      },
+      {
+        "status": "Junior Assistant",
+        "optionId": "selDemoJwkquZpJCp",
+        "role": "junior_assistant"
+      },
+      {
+        "status": "Parent Enrollment",
+        "optionId": "selDemoGnmPGoVytv",
+        "role": "student"
+      }
+    ],
+    "_enrollmentStatusNote": "Enrollments.status options that set the roster role. The proxy can match the Airtable select option by ID or by name. The matching attendance_detail option IDs are still unknown (TBD)."
+  },
+  "beltSystem": {
+    "name": "MiMA kids + adult BJJ ranks, IBJJF Annex I proportions",
+    "geometry": {
+      "heightOfWidth": 0.219,
+      "tipOfWidth": 0.112,
+      "rankBarOfWidth": 0.593,
+      "bodyOfWidth": 0.294,
+      "stripeOfRankBar": 0.098,
+      "centerStripeOfHeight": 0.28,
+      "slots": 4,
+      "spacing": "even",
+      "placement": "tipFirstReplace"
+    },
+    "bodyColors": {
+      "white": "#E8DCC4",
+      "gray": "#7A8088",
+      "yellow": "#D9B233",
+      "orange": "#E07B2A",
+      "green": "#2E8A4E",
+      "blue": "#2A5C8F",
+      "purple": "#6A3D9A",
+      "brown": "#6E4428",
+      "black": "#161616"
+    },
+    "centerColors": {
+      "white": "#F3EBDA",
+      "black": "#161616"
+    },
+    "stripeColors": {
+      "yellow": "#E0B83A",
+      "white": "#FFFFFF",
+      "red": "#C41616",
+      "gray": "#9AA1A8",
+      "blue": "#3D7BD9",
+      "orange": "#EE8A33",
+      "green": "#3EA35E"
+    },
+    "rankBarColors": {
+      "black": "#161616",
+      "red": "#C41616"
+    },
+    "edges": {
+      "lightBodies": [
+        "white",
+        "yellow"
+      ],
+      "lightBodyEdge": "#918772",
+      "edgedStripes": [
+        "gray"
+      ],
+      "stripeEdge": "#B3B8BE"
+    },
+    "unnamedStripeColor": "white",
+    "belts": [
+      {
+        "key": "white",
+        "label": "White",
+        "group": "kids",
+        "body": "white",
+        "stripeCycle": [
+          "yellow",
+          "white",
+          "red",
+          "gray"
+        ],
+        "next": "gray-white",
+        "source": "Airtable Ranks table"
+      },
+      {
+        "key": "gray-white",
+        "label": "Gray-White",
+        "group": "kids",
+        "body": "gray",
+        "center": "white",
+        "stripeCycle": [
+          "white",
+          "red",
+          "gray"
+        ],
+        "next": "gray",
+        "source": "Airtable Ranks table"
+      },
+      {
+        "key": "gray",
+        "label": "Gray",
+        "group": "kids",
+        "body": "gray",
+        "stripeCycle": [
+          "white",
+          "red",
+          "gray"
+        ],
+        "next": "gray-black",
+        "source": "Airtable Ranks table"
+      },
+      {
+        "key": "gray-black",
+        "label": "Gray-Black",
+        "group": "kids",
+        "body": "gray",
+        "center": "black",
+        "stripeCycle": [
+          "white",
+          "red",
+          "yellow"
+        ],
+        "next": "yellow-white",
+        "source": "Airtable Ranks table"
+      },
+      {
+        "key": "yellow-white",
+        "label": "Yellow-White",
+        "group": "kids",
+        "body": "yellow",
+        "center": "white",
+        "stripeCycle": [
+          "white",
+          "red",
+          "yellow"
+        ],
+        "next": "yellow",
+        "source": "Airtable Ranks table (read-only export, 13 Nov 2026)"
+      },
+      {
+        "key": "yellow",
+        "label": "Yellow",
+        "group": "kids",
+        "body": "yellow",
+        "stripeCycle": [
+          "white",
+          "red",
+          "yellow"
+        ],
+        "next": "yellow-black",
+        "source": "Airtable Ranks table (read-only export, 13 Nov 2026)"
+      },
+      {
+        "key": "yellow-black",
+        "label": "Yellow-Black",
+        "group": "kids",
+        "body": "yellow",
+        "center": "black",
+        "stripeCycle": [
+          "white",
+          "red",
+          "orange"
+        ],
+        "next": "orange-white",
+        "source": "Confirmed studio rank rules (4 white, 4 red, 4 orange)."
+      },
+      {
+        "key": "orange-white",
+        "label": "Orange-White",
+        "group": "kids",
+        "body": "orange",
+        "center": "white",
+        "stripeCycle": [
+          "white",
+          "red",
+          "orange"
+        ],
+        "next": "orange",
+        "source": "Studio rank rules"
+      },
+      {
+        "key": "orange",
+        "label": "Orange",
+        "group": "kids",
+        "body": "orange",
+        "stripeCycle": [
+          "white",
+          "red",
+          "orange"
+        ],
+        "next": "orange-black",
+        "source": "Studio rank rules"
+      },
+      {
+        "key": "orange-black",
+        "label": "Orange-Black",
+        "group": "kids",
+        "body": "orange",
+        "center": "black",
+        "stripeCycle": [
+          "white",
+          "red",
+          "green"
+        ],
+        "next": "green-white",
+        "source": "Studio rank rules. The last color is the next belt's."
+      },
+      {
+        "key": "green-white",
+        "label": "Green-White",
+        "group": "kids",
+        "body": "green",
+        "center": "white",
+        "stripeCycle": [
+          "white",
+          "red",
+          "green"
+        ],
+        "next": "green",
+        "source": "Studio rank rules"
+      },
+      {
+        "key": "green",
+        "label": "Green",
+        "group": "kids",
+        "body": "green",
+        "stripeCycle": [
+          "white",
+          "red",
+          "green"
+        ],
+        "next": "green-black",
+        "source": "Studio rank rules"
+      },
+      {
+        "key": "green-black",
+        "label": "Green-Black",
+        "group": "kids",
+        "body": "green",
+        "center": "black",
+        "stripeCycle": [
+          "white",
+          "red",
+          "blue"
+        ],
+        "next": "blue",
+        "source": "Confirmed studio rank rules (4 white, 4 red, 4 blue). The next belt is adult Blue."
+      },
+      {
+        "key": "blue",
+        "label": "Blue",
+        "group": "adult",
+        "body": "blue",
+        "stripeCycle": [
+          "white"
+        ],
+        "next": "purple"
+      },
+      {
+        "key": "purple",
+        "label": "Purple",
+        "group": "adult",
+        "body": "purple",
+        "stripeCycle": [
+          "white"
+        ],
+        "next": "brown"
+      },
+      {
+        "key": "brown",
+        "label": "Brown",
+        "group": "adult",
+        "body": "brown",
+        "stripeCycle": [
+          "white"
+        ],
+        "next": "black"
+      },
+      {
+        "key": "black",
+        "label": "Black",
+        "group": "adult",
+        "body": "black",
+        "stripeCycle": [
+          "white"
+        ],
+        "rankBar": "red",
+        "next": null
+      }
+    ],
+    "notes": [
+      "Kids cycles: every kids color group follows the grey-belt pattern, 4 stripes of each color. White: yellow, white, red, gray (MiMA-specific). Gray-White, Gray: white, red, gray. Gray-Black: white, red, yellow. Yellow-White, Yellow: white, red, yellow. Yellow-Black: white, red, orange. Orange-White, Orange: white, red, orange. Orange-Black: white, red, green. Green-White, Green: white, red, green. Green-Black: white, red, blue. Yellow-Black and Green-Black confirmed by Gabe, 13 Nov 2026.",
+      "The read-only Ranks table still shows Yellow-Black ending in 4 Blue; Gabe's rule (orange) wins here. A Ranks name with a color outside the belt's cycle still draws: it takes the cycle's last position.",
+      "A rank name with no stripe color (adult style, e.g. 'Blue Belt, 2 Stripes') draws plain white stripes with no earlier cycle behind them.",
+      "Stripe width is the true IBJJF 9.8% of the rank bar (approved 13 Nov 2026)."
+    ]
+  }
+}

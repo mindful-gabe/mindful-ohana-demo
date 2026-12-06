@@ -1,0 +1,203 @@
+/* Scoped styles for Admin Families directory (iPad-sized touch targets, roster-style student cards). */
+.mima-admin-families { min-width: 0; overflow-wrap: anywhere; }
+.mima-admin-families *, .mima-admin-families *::before, .mima-admin-families *::after { box-sizing: border-box; }
+.mima-admin-families button,
+.mima-admin-families select,
+.mima-admin-families input[type="search"] { min-width: 44px; min-height: 44px; max-width: 100%; }
+.mima-admin-families input[type="checkbox"] { width: 44px; height: 44px; flex: 0 0 44px; margin: 0; }
+.mima-admin-families :focus-visible { outline: 3px solid #215ea8; outline-offset: 2px; }
+
+.mima-admin-families-subtitle { margin: 4px 0 0; color: #475569; font-size: 0.95rem; }
+
+.mima-admin-families-shortcuts { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+.mima-admin-families-shortcut { font-size: 0.92rem; }
+
+.mima-admin-families-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+  gap: 10px;
+  margin: 0 0 16px;
+}
+.mima-admin-families-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+}
+.mima-admin-families-kpi--warn { border-color: #f59e0b; background: #fffbeb; }
+.mima-admin-families-kpi-value { font-size: 1.5rem; font-weight: 800; color: #183b57; line-height: 1.15; }
+.mima-admin-families-kpi--warn .mima-admin-families-kpi-value { color: #92400e; }
+.mima-admin-families-kpi-label { font-size: 0.92rem; font-weight: 700; color: #0f172a; }
+.mima-admin-families-kpi-sub { font-size: 0.82rem; color: #64748b; }
+
+.mima-admin-families-views { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.mima-admin .mima-admin-families-views [aria-pressed="true"] {
+  background: #183b57;
+  border-color: #183b57;
+  color: #fff;
+}
+
+.mima-admin-families-controls { display: flex; flex-direction: column; gap: 12px; margin: 0 0 14px; }
+.mima-admin-families-search-wrap { display: flex; flex-direction: column; gap: 6px; }
+.mima-admin-families-search-label { font-weight: 600; font-size: 0.92rem; color: #1e293b; }
+.mima-admin-families-search-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.mima-admin-families-search-row input[type="search"] {
+  flex: 1 1 260px;
+  font: inherit;
+  padding: 8px 12px;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.mima-admin-families-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 12px;
+  align-items: end;
+}
+.mima-admin-families-filters label { display: flex; flex-direction: column; gap: 6px; min-width: 0; font-weight: 600; font-size: 0.9rem; }
+.mima-admin-families-filters select { width: 100%; font: inherit; padding: 8px; border-radius: 8px; border: 1px solid #94a3b8; background: #fff; }
+.mima-admin-families-filters .mima-admin-families-check {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 600;
+}
+.mima-admin-families-reset { align-self: end; }
+
+.mima-admin-families-status { margin: 8px 0 14px; font-weight: 600; color: #334155; }
+
+.mima-admin-families-list { display: grid; gap: 16px; }
+.mima-admin-family-card { padding: 16px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+
+.mima-admin-family-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.mima-admin-family-head h3 { margin: 0; font-size: 1.25rem; color: #183b57; }
+.mima-admin-family-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.mima-admin-family-chip--multi { background: #e0f2fe; color: #075985; font-weight: 700; }
+.mima-admin-family-chip--rate { background: #dcfce7; color: #166534; font-weight: 700; }
+
+.mima-admin-families-issues {
+  margin: 0;
+  color: #7a2e06;
+  background: #fff2d9;
+  border: 1px solid #fcd34d;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.mima-admin-family-students {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(245px, 100%), 1fr));
+  gap: 12px;
+}
+
+.mima-admin-family-student {
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #f8fafc;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.mima-admin-family-portrait {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #e9f5ff;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.mima-admin-family-portrait img {
+  position: static;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.mima-admin-family-initials {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #183b57;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.mima-admin-family-student .mima-admin-family-belt {
+  width: 100%;
+  height: 12px;
+  display: block;
+  border-radius: 0;
+}
+
+.mima-admin-family-student-body {
+  padding: 10px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.mima-admin-family-student-name {
+  text-align: left;
+  font-size: 1.08rem;
+  font-weight: 800;
+  padding: 4px 0;
+  display: inline-flex;
+  align-items: center;
+}
+.mima-admin-family-student-meta { margin: 0; font-size: 0.9rem; color: #334155; font-weight: 600; }
+.mima-admin-family-student-tenure { margin: 0; font-size: 0.88rem; color: #0f766e; font-weight: 600; }
+
+.mima-admin-family-classes {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 6px 0 0;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.88rem;
+  color: #1e293b;
+}
+.mima-admin-family-classes li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.mima-admin-family-status-chip { font-size: 0.78rem; background: #fef3c7; color: #92400e; }
+
+.mima-admin-family-details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 14px;
+  padding-top: 10px;
+  border-top: 1px solid #e2e8f0;
+}
+.mima-admin-family-sub h4 { margin: 0 0 8px; font-size: 0.98rem; color: #183b57; text-transform: uppercase; letter-spacing: 0.03em; }
+
+.mima-admin-family-guardians { display: flex; flex-direction: column; gap: 10px; }
+.mima-admin-family-guardian { margin: 0; padding: 10px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; }
+.mima-admin-family-guardian > div { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 8px; margin: 4px 0; }
+.mima-admin-family-guardian dt { font-weight: 600; color: #475569; font-size: 0.9rem; }
+.mima-admin-family-guardian dd { margin: 0; color: #0f172a; white-space: pre-wrap; }
+.mima-admin-families-missing { color: #9a3412; font-style: italic; }
+
+.mima-admin-family-memberships { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.mima-admin-family-membership { padding: 10px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; }
+.mima-admin-family-membership--inactive { opacity: 0.75; }
+.mima-admin-family-membership-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: #0f172a; }
+.mima-admin-family-membership-meta { margin: 4px 0 0; font-size: 0.88rem; color: #475569; }
+.mima-admin-family-membership-covers { margin: 4px 0 0; font-size: 0.88rem; color: #183b57; font-weight: 600; }
+
+.mima-admin-families-muted { margin: 0; color: #64748b; font-size: 0.92rem; }
+.mima-admin-families-more { margin: 16px 0; display: flex; justify-content: center; }
+.mima-admin-families-staff { margin-top: 24px; padding-top: 16px; border-top: 1px solid #cbd5e1; }

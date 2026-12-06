@@ -1,0 +1,10 @@
+/* v1.14.9 (Gabe, 20 Nov 2026): on an ABSENT card the photo was already darkened (v1.14 C6), but the light name strip under it
+   (the card's own background, #E9F5FF) stayed bright. Darken the strip by 50% too, so absent students clearly recede.
+   iPad and phone (the strip is the card background at every size). Present and unmarked cards are unchanged.
+   v1.14.17 (design review, item 5): the name and the text under it stay FULL contrast (WCAG AA): the strip is a little darker
+   still (#5C6166, more than 50% darker than #E9F5FF) and the name is white (6.2:1), the tenure line light grey (5:1); the
+   role badge keeps its own colours (no dimming filter). */
+.card.card--absent { background: #5c6166; }
+.card.card--absent .card__name { color: #ffffff; }
+.card.card--absent .card__tenure { color: #e3e7eb; }
+.card.card--absent .card__sub { color: #e3e7eb; }

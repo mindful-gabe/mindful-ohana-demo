@@ -1,0 +1,19 @@
+node_modules
+dist
+dev-dist
+.env
+.env.local
+.env.*.local
+certs/
+*.pem
+.DS_Store
+.env.proxy
+dist-test
+dist-netlify
+.netlify
+
+# Local Playwright screenshots, measurements and HTML report
+/test-results/
+
+# Local Airtable backups
+/backups/

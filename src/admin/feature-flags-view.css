@@ -1,0 +1,20 @@
+.mima-admin-flags-view { min-width: 0; }
+.mima-admin-flags-view .mima-admin-panel { padding: 16px; }
+.mima-admin-flags-view-filters { display: flex; flex-wrap: wrap; gap: 16px; }
+.mima-admin-flags-view-filters label { display: flex; flex: 1 1 260px; flex-direction: column; gap: 6px; min-width: 0; }
+.mima-admin-flags-view input, .mima-admin-flags-view select, .mima-admin-flags-view button {
+  box-sizing: border-box; min-height: 44px; min-width: 44px; max-width: 100%; font: inherit;
+}
+.mima-admin-flags-view input, .mima-admin-flags-view select { width: 100%; padding: 10px; }
+.mima-admin-flags-view-list { list-style: none; padding: 0; display: grid; gap: 12px; }
+.mima-admin-flags-view-list > li { min-width: 0; }
+.mima-admin-flags-view h4 { margin: 0 0 6px; font-size: 1.1rem; }
+.mima-admin-flags-view code { white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+.mima-admin-flags-view-sites { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 0; }
+.mima-admin-flags-view-sites dt { font-weight: 600; }
+.mima-admin-flags-view-sites dd { margin: 8px 0 0; }
+.mima-admin-flags-view-sites small { display: block; margin-top: 8px; overflow-wrap: anywhere; }
+.mima-admin-flags-view-unregistered { padding-left: 20px; }
+@media (max-width: 460px) {
+  .mima-admin-flags-view-sites { grid-template-columns: minmax(0, 1fr); }
+}

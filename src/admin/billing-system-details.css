@@ -1,0 +1,6 @@
+.mima-admin-billing-system-detail { margin-bottom: 14px; padding: 14px; }
+.mima-admin-billing-system-detail ul { padding: 0; margin: 0; list-style: none; }
+.mima-admin-billing-system-detail li { padding: 10px 0; border-top: 1px solid #dce6ee; overflow-wrap: anywhere; }
+.mima-admin-billing-system-detail dl { display: grid; grid-template-columns: minmax(112px, 26%) minmax(0, 1fr); gap: 6px 10px; margin: 8px 0 0; }
+.mima-admin-billing-system-detail dt { color: #40546a; }
+.mima-admin-billing-system-detail dd { margin: 0; }

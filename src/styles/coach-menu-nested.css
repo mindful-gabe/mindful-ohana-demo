@@ -1,0 +1,28 @@
+/* A3 (Gabe's 7-option rule): nested Coach tools menu ("More ▸" and "‹ Coach tools"). */
+.coach-menu__list--nested .office-btn,
+.coach-menu__more,
+.coach-menu__back {
+  min-height: 48px;
+}
+.coach-menu__more .coach-menu__chev {
+  margin-left: auto;
+  padding-left: 8px;
+  font-size: 16px;
+  line-height: 1;
+  opacity: 0.7;
+}
+.coach-menu__more .office-btn__count + .coach-menu__chev {
+  margin-left: 6px;
+  padding-left: 0;
+}
+.coach-menu__back {
+  font-weight: 700;
+  background: rgba(22, 40, 62, 0.06);
+  border-color: rgba(22, 40, 62, 0.16);
+}
+.coach-menu__back-chev {
+  margin-right: 8px;
+  font-size: 20px;
+  line-height: 1;
+  font-weight: 700;
+}

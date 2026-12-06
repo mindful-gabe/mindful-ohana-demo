@@ -1,0 +1,85 @@
+/* v1.10.0: coach Promotions screen (reuses the Office sheet frame). */
+.promo__group { margin: 0 0 18px; }
+.promo__group h3 { margin: 6px 0 8px; color: var(--navy); font-size: 17px; }
+.promo__group h3 small { color: var(--muted); font-weight: 600; font-size: 12px; margin-left: 6px; }
+.promo__card { display: flex; gap: 14px; align-items: center; justify-content: space-between; background: #fff; border: 1px solid #dfe6ee; border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; }
+.promo__card--due { border-left: 5px solid #d9a400; }
+.promo__who { min-width: 0; flex: 1; }
+.promo__name { font-weight: 800; font-size: 17px; color: var(--navy); }
+.promo__rank { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; font-size: 14px; color: #3a4654; margin-top: 2px; }
+.promo__rank b { color: #8a6100; }
+.promo__arrow { color: var(--muted); }
+.promo__facts { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.promo__acts { display: flex; flex-direction: column; gap: 8px; align-items: stretch; min-width: 240px; max-width: 300px; }
+.promo__award { border: 0; border-radius: 12px; background: #1f8a4c; color: #fff; font: inherit; font-weight: 800; font-size: 17px; min-height: 52px; padding: 10px 16px; cursor: pointer; }
+.promo__award:active { transform: scale(0.98); }
+.promo__note { font-size: 13px; color: #6a5200; background: #fff6d8; border-radius: 10px; padding: 8px 10px; }
+.promo__note--ok, .promo__state--ok { color: #145c33; background: #e3f5ea; }
+.promo__state { font-size: 13px; font-weight: 700; border-radius: 10px; padding: 8px 10px; background: #eef3f8; color: #3a4654; }
+.promo__state--pending { background: #fff6d8; color: #6a5200; }
+.promo__state--alert { background: #fde8e8; color: #9b1c1c; }
+.promo__sotm { display: inline-flex; gap: 8px; align-items: center; justify-content: center; border: 1px solid #d6dde6; background: #fff; color: #5a6676; border-radius: 12px; min-height: 42px; padding: 6px 12px; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; }
+.promo__sotm--on { background: #fff3c4; border-color: #e0b100; color: #7a5600; }
+.promo__sotm:disabled { opacity: 0.8; cursor: default; }
+.promo__past { margin-top: 18px; background: #fff; border: 1px solid #dfe6ee; border-radius: 14px; padding: 10px 14px; }
+.promo__past h3 { margin: 0 0 6px; font-size: 15px; color: var(--navy); }
+.promo__past ul { margin: 0; padding-left: 18px; font-size: 14px; color: #3a4654; }
+.promo__modal { position: fixed; inset: 0; background: rgba(10, 20, 35, 0.45); display: flex; align-items: center; justify-content: center; z-index: 60; }
+.promo__confirm { background: #fff; border-radius: 18px; padding: 22px 24px; max-width: 460px; width: calc(100% - 40px); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25); }
+.promo__confirm h2 { margin: 0 0 8px; color: var(--navy); font-size: 22px; }
+.promo__confirm p { margin: 0 0 16px; color: #3a4654; font-size: 14px; line-height: 1.4; }
+.promo__confirm-btns { display: flex; gap: 10px; justify-content: flex-end; }
+.promo__undo { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--navy); color: #fff; border-radius: 14px; padding: 10px 12px 10px 18px; display: flex; gap: 14px; align-items: center; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); z-index: 55; font-size: 15px; }
+@media (max-width: 700px) {
+  .promo__card { flex-direction: column; align-items: stretch; }
+  .promo__acts { max-width: none; min-width: 0; }
+}
+
+/* v1.10.1 */
+.promo__box { display:inline-block; width:22px; height:22px; border:2px solid currentColor; border-radius:5px; vertical-align:-5px; margin-right:6px; }
+.promo__state--done { color:#1b6b3a; font-weight:600; }
+.promo__card--done { opacity:.8; }
+.promo__event { font-size:13px; color:#355; margin:2px 0; }
+.promo__sotm--nom { outline:2px dashed #b8860b; outline-offset:2px; }
+.promo__undo-later { display: grid; gap: 6px; font-size: 13px; }
+.promo__undo-later i { color: #5a6676; }
+.promo__award--checked { background: #e3f5ea; color: #145c33; }
+.promo__award--checked:disabled { cursor: default; }
+.promo__undo-state--done { color:#1b6b3a; font-weight:600; }
+.promo__undo-state--blocked { color:#8a2a00; font-weight:600; }
+.promo__undo-fail { color:#8a2a00; }
+.promo__undo-confirm { display:block; margin:6px 0 0; padding:8px 10px; background:#fff7e6; border:1px solid #e0b25a; border-radius:10px; font-size:14px; }
+.promo__undo-confirm-btns { display:flex; gap:10px; margin-top:8px; }
+
+.promo__history-date, .promo__history-date label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.promo__history-date { margin-bottom: 12px; }
+.promo__history-date input, .promo__history-date button { min-height: 44px; }
+.promo__history-date input { padding: 6px 8px; border: 1px solid #d6dde6; border-radius: 8px; font: inherit; color: inherit; }
+
+/* Job M: rehearsal must remain obvious while scrolling on an iPad. */
+.promo__practice-banner {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 14px;
+  background: #ffe0ad;
+  color: #542b00;
+  border: 2px solid #b95c00;
+  font-weight: 700;
+}
+.promo--experience .promo details > summary { min-height: 44px; cursor: pointer; padding: 10px 0; }
+.promo--experience .promo input[type="search"], .promo--experience .office__actions label { min-height: 44px; padding: 10px; }
+.promo--experience .promo__award:disabled { opacity: .6; cursor: default; }
+
+/* v1.14.119 (MIMA_PROMO_ELIGIBILITY): eligibility chip + All / Eligible / Not yet filter. Information only. */
+.promo__elig { display: inline-block; font-size: 13px; font-weight: 600; border-radius: 999px; padding: 3px 10px; margin: 4px 0 2px; }
+.promo__elig--ok { background: #e3f4e8; color: #1d6b37; }
+.promo__elig--low { background: #fdf0dc; color: #8a5300; }
+.promo__elig--unknown { background: #eef1f4; color: #4a5866; }
+.promo__eligbar { margin: 8px 0 12px; }
+.promo__eligfilter { display: flex; flex-wrap: wrap; gap: 8px; }
+.promo__eligbtn { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #cfd8e0; background: #fff; font-size: 15px; font-weight: 600; color: #34465a; }
+.promo__eligbtn--on { background: #1f4e79; border-color: #1f4e79; color: #fff; }
+.promo__eligbtn--on .office__tabcount { background: rgba(255, 255, 255, 0.25); color: #fff; }
+.promo__eligrule { display: block; margin-top: 6px; color: #5b6b7a; font-size: 13px; }
+.promo__eligbtn .office__tabcount { background: #e6ebf0; color: #34465a; }

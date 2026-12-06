@@ -1,0 +1,352 @@
+.mima-admin-overlay {
+  position: fixed;
+  z-index: 110;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg, #e9f5ff);
+  color: var(--ink, #16283e);
+  font-size: 1rem;
+}
+
+.mima-admin {
+  --admin-chip-padding: 4px 10px;
+  --admin-chip-radius: 999px;
+  min-height: 100%;
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+
+.mima-admin-wrap {
+  width: min(1100px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.mima-admin-header {
+  background: var(--navy, #16283e);
+  color: white;
+  padding-top: env(safe-area-inset-top);
+}
+
+.mima-admin-top,
+.mima-admin-nav,
+.mima-admin-section-heading,
+.mima-admin-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.mima-admin-top,
+.mima-admin-section-heading {
+  justify-content: space-between;
+}
+
+.mima-admin-top { min-height: 76px; }
+.mima-admin-top h1 { margin: 0; font-size: 1.85rem; }
+.mima-admin-nav { gap: 8px; }
+.mima-admin-main { padding: 22px 0; }
+.mima-admin-main h2 { font-size: 1.45rem; margin: 8px 0; }
+.mima-admin-main h3 { margin: 0; }
+.mima-admin-main p { margin: 8px 0; }
+
+.mima-admin button,
+.mima-admin input,
+.mima-admin select,
+.mima-admin-signin > .mima-admin-actions button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 7px 12px;
+  border: 1px solid #a7b8c9;
+  border-radius: 8px;
+  background: white;
+  color: var(--ink, #16283e);
+  font: inherit;
+}
+
+.mima-admin button:focus-visible,
+.mima-admin summary:focus-visible,
+.mima-admin input:focus-visible,
+.mima-admin select:focus-visible {
+  outline: 3px solid var(--brand-blue, #128efe);
+  outline-offset: 2px;
+}
+
+.mima-admin button:disabled { opacity: .65; }
+.mima-admin .mima-admin-close { background: transparent; color: white; }
+/* v1.14.27 (Gabe item 3): "Back to Attendance" at the start of the Admin header, on every Admin screen */
+/* (its own class: .mima-admin-back is the student profile's 44px back arrow) */
+.mima-admin .mima-admin-attendance-back { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: #fff; background: transparent; border-color: rgba(255, 255, 255, .7); white-space: nowrap; }
+.mima-admin .mima-admin-attendance-back:hover { background: rgba(255, 255, 255, .14); }
+.mima-admin-coach-badge { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 14px 4px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .55); color: #fff; font-weight: 700; white-space: nowrap; }
+.mima-admin-coach-badge::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #5fd38a; box-shadow: 0 0 0 3px rgba(95, 211, 138, .25); }
+.mima-admin-attendance-back__arrow { font-size: 1.5em; line-height: 1; margin-top: -2px; }
+.mima-admin-nav button { border: 0; background: transparent; color: white; border-radius: 8px 8px 0 0; }
+.mima-admin-nav button[aria-current] {
+  background: var(--bg, #e9f5ff);
+  color: var(--ink, #16283e);
+  font-weight: 700;
+  box-shadow: inset 0 -4px #17659d;
+}
+
+.mima-admin-panel {
+  border: 1px solid #bacbd9;
+  border-radius: 12px;
+  background: white;
+}
+
+.mima-admin-class-list { display: grid; gap: 10px; margin: 14px 0; }
+.mima-admin .mima-admin-class-head {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 72px;
+  border: 0;
+  padding: 12px 34px 12px 16px;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.mima-admin-class-head[aria-expanded=true] { background: #f4f9fd; border-radius: 12px 12px 0 0; }
+.mima-admin-class-head strong { font-size: 1.125rem; }
+.mima-admin small { display: block; font-size: .875rem; color: #526477; }
+.mima-admin-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 190px); align-items: start; text-align: center; gap: 8px; }
+.mima-admin-metrics > span { font-size: .875rem; }
+.mima-admin-metrics > span:not(.mima-admin-square) > b { display: block; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.mima-admin-full { color: #8e320d; }
+.mima-admin-square { font-size: .875rem; }
+.mima-admin-warning { color: #612900; font-weight: 700; }
+.mima-admin-match { color: #1b6b40; }
+.mima-admin-class-body { padding: 0 16px 12px; }
+.mima-admin .mima-admin-class-enrollments { min-block-size: 44px; min-inline-size: 44px; margin: 8px 0; }
+.mima-admin-table { width: 100%; border-collapse: collapse; text-align: left; }
+.mima-admin-table th, .mima-admin-table td { border-top: 1px solid #dce6ee; padding: 9px 4px; }
+.mima-admin-table td { vertical-align: middle; }
+.mima-admin .mima-admin-link { background: transparent; border: 0; color: #154b7e; text-decoration: underline; text-align: left; padding: 4px 0; }
+.mima-admin-billing-student, .mima-admin-detail { padding: 16px; }
+.mima-admin-detail { margin: 16px 0; }
+.mima-admin-memberships { padding: 0; margin: 0; list-style: none; }
+.mima-admin-plan-name { font-size: 1.125rem; font-weight: 800; }
+.mima-admin-memberships > li { padding: 12px 0; border-top: 1px solid #dce6ee; }
+/* Reserve the entire summary row as the accordion's tap target. */
+.mima-admin summary {
+  box-sizing: border-box;
+  position: relative;
+  min-height: 44px;
+  padding: 12px 36px 12px 12px;
+  border: 1px solid #c8d8e5;
+  border-radius: 8px;
+  background: #f4f9fd;
+  cursor: pointer;
+  display: block;
+  list-style: none;
+}
+.mima-admin summary::-webkit-details-marker { display: none; }
+.mima-admin summary::after,
+.mima-admin-class-head::after {
+  position: absolute;
+  inset-inline-end: 15px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-inline-end: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  content: '';
+  transform: translateY(-65%) rotate(45deg);
+}
+.mima-admin-class-head::after { top: 24px; }
+.mima-admin details[open] > summary::after,
+.mima-admin-class-head[aria-expanded="true"]::after { transform: translateY(-25%) rotate(225deg); }
+
+.mima-admin .mima-admin-empty {
+  margin: 12px 0;
+  padding: 16px;
+  border: 1px solid #c8d8e5;
+  border-radius: 10px;
+  background: #f4f9fd;
+  color: #40566b;
+}
+
+.mima-admin-chip {
+  display: inline-block;
+  padding: var(--admin-chip-padding, 4px 10px);
+  border-radius: var(--admin-chip-radius, 999px);
+  background: #eaf1f7;
+  color: #334c65;
+  font-size: .875rem;
+  line-height: 1.25;
+}
+
+.mima-admin-profile-heading, .mima-admin-profile-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mima-admin-profile-heading { margin: 0 0 12px; }
+.mima-admin-profile-title { flex-wrap: wrap; gap: 4px 10px; min-width: 0; }
+.mima-admin-profile-title h2 { margin: 0; overflow-wrap: anywhere; }
+.mima-admin .mima-admin-back {
+  flex: 0 0 44px;
+  width: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: transparent;
+  border-color: transparent;
+  color: #34536f;
+}
+.mima-admin .mima-admin-back:hover { background: #d8eafa; }
+
+.mima-admin-filters {
+  display: grid;
+  grid-template-columns: minmax(145px, 1fr) minmax(0, 3fr);
+  gap: 12px 16px;
+  align-items: start;
+  margin: 12px 0;
+}
+.mima-admin-filter-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  min-width: 0;
+}
+.mima-admin-filter-bar label, .mima-admin-filter-fields label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.mima-admin-empty-value { color: #5d6f81; }
+.mima-admin-student-filter { display: grid; gap: 4px; min-width: 0; }
+.mima-admin-student-filter-input { position: relative; display: block; min-width: 0; }
+.mima-admin .mima-admin-student-filter input { width: 100%; padding-inline-start: 38px; }
+.mima-admin-student-filter-input::before,
+.mima-admin-student-filter-input::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+.mima-admin-student-filter-input::before {
+  inset-inline-start: 13px;
+  top: 14px;
+  width: 13px;
+  height: 13px;
+  border: 2px solid #405b71;
+  border-radius: 50%;
+}
+.mima-admin-student-filter-input::after {
+  inset-inline-start: 23px;
+  top: 26px;
+  width: 7px;
+  height: 2px;
+  border-radius: 1px;
+  background: #405b71;
+  transform: rotate(45deg);
+}
+
+.mima-admin-filter-bar label { flex: 1 1 0; }
+.mima-admin-filters input[type="search"], .mima-admin-filters select { width: 100%; min-width: 0; }
+.mima-admin-filter-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 126px), 1fr));
+  gap: 10px 12px;
+}
+.mima-admin-filter-checks {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 18px;
+  margin-top: 10px;
+  padding-top: 4px;
+  border-top: 1px solid #c8d8e5;
+}
+.mima-admin-filter-panel details > .mima-admin-filter-checks { border-top: 0; margin-top: 0; }
+.mima-admin-filter-checks label {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 8px;
+  cursor: pointer;
+}
+.mima-admin-filter-checks input[type="checkbox"] { margin: 0; width: 18px; height: 18px; min-height: 0; }
+.mima-admin .mima-admin-filter-toggle { display: none; flex-shrink: 0; }
+.mima-admin .mima-admin-filter-toggle[aria-expanded="true"] { background: #dcebf7; }
+
+
+.mima-admin-calendar {
+  max-width: 440px;
+  overflow-x: auto;
+  margin: 12px 0;
+}
+
+.mima-admin-month { border: 1px solid #dce6ee; border-radius: 8px; padding: 9px; }
+.mima-admin-month h3 { margin-bottom: 8px; font-size: 1rem; }
+.mima-admin-days { display: grid; grid-template-columns: repeat(7, minmax(44px, 1fr)); gap: 2px; text-align: center; }
+.mima-admin-weekday { font-size: .875rem; color: #445669; }
+.mima-admin-day { display: grid; place-items: center; min-height: 44px; padding: 4px 0; border-radius: 4px; font-size: .875rem; color: #546779; background: #edf3f8; }
+.mima-admin button.mima-admin-day { min-height: 44px; padding: 0; border: 0; color: white; font-size: .875rem; font-weight: 700; }
+.mima-admin button.mima-admin-day[aria-pressed=true] { box-shadow: inset 0 0 0 2px #16283e, inset 0 0 0 4px white; }
+.mima-admin-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 0; list-style: none; }
+.mima-admin-legend li { display: flex; align-items: center; gap: 6px; font-size: .875rem; }
+.mima-admin-legend li span { width: 12px; height: 12px; border-radius: 3px; }
+.mima-admin-signin { width: min(420px, calc(100% - 32px)); margin: max(24px, env(safe-area-inset-top)) auto; }
+.mima-admin-signin.mima-admin-panel { padding: 20px; }
+.mima-admin-signin h1 { margin: 0; }
+.mima-admin-signin > .mima-admin-actions button { min-height: 44px; }
+
+@media (max-width: 900px) {
+  .mima-admin-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mima-admin-square { grid-column: 2 / -1; grid-row: 2; justify-self: end; }
+}
+@media (max-width: 720px) {
+  .mima-admin .mima-admin-class-head { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .mima-admin-nav {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    padding: 4px 2px 0;
+    scrollbar-width: thin;
+    scrollbar-color: #9eb7ce transparent;
+  }
+  .mima-admin-nav button { flex: 0 0 auto; white-space: nowrap; }
+  .mima-admin-nav button:focus-visible { outline-offset: -3px; }
+  .mima-admin-filters { grid-template-columns: minmax(0, 1fr); }
+  .mima-admin .mima-admin-filter-toggle { display: block; }
+  .mima-admin-filter-panel[data-open="false"] { display: none; }
+  .mima-admin-filter-panel {
+    padding: 12px;
+    border: 1px solid #c8d8e5;
+    border-radius: 10px;
+    background: #f4f9fd;
+  }
+}
+
+@media (max-width: 430px) {
+  .mima-admin-month { padding: 0; border: 0; }
+  .mima-admin-days { gap: 0; }
+}
+
+/* v1.14.36 (Gabe item 8): unlocking "Office & settings" inside Admin */
+.mima-admin-office-unlock { max-width: 520px; margin: 0 auto; text-align: center; }
+.mima-admin-office-unlock p { color: #44566b; }
+/* Admin's own button style must not hide which Office tab is selected */
+.mima-admin .office__tab { border: 0; background: transparent; }
+.mima-admin .office__tab.office__tab--on { background: var(--navy, #16283e); color: #fff; }
+
+/* v1.14.38 (review): while Admin is open (z-index 110), what Office opens from inside it comes to the front: toasts, the Messages
+   sheet, the print sheet and every modal / PIN prompt (some set their z-index inline, hence !important). */
+body.mima-admin-open .toast { z-index: 140 !important; }
+body.mima-admin-open .modal-wrap { z-index: 130 !important; }
+body.mima-admin-open .scrim { z-index: 125 !important; }
+body.mima-admin-open .msg-sheet { z-index: 126 !important; }
+.mima-admin-office-warn { margin: 0 0 10px; padding: 8px 12px; border-radius: 10px; background: #fff4d6; color: #5c4400; font-weight: 600; }
+.mima-admin-office-locked { color: #8a1c1c; font-weight: 600; }

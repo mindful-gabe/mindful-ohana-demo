@@ -1,0 +1,43 @@
+{
+  "name": "mima-ipad-attendance",
+  "private": true,
+  "version": "1.14.152",
+  "description": "Mindful Martial Arts attendance, Admin, contractor tools, and Mindful Ohana family demo",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build && node scripts/append-sw-version.mjs && node scripts/check-no-secrets.mjs",
+    "preview": "vite preview --host",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:interaction": "playwright test --config=playwright.interaction.config.mjs",
+    "check:secrets": "node scripts/check-no-secrets.mjs",
+    "proxy:test": "node --env-file=.env.proxy server/proxy.mjs",
+    "build:test-proxy": "tsc --noEmit && VITE_API_MODE=test-proxy vite build --outDir dist-test --emptyOutDir && node scripts/append-sw-version.mjs dist-test && node scripts/check-no-secrets.mjs",
+    "build:netlify": "tsc --noEmit && VITE_API_MODE=production vite build --outDir dist-netlify --emptyOutDir && node scripts/append-sw-version.mjs dist-netlify && node scripts/write-netlify-headers.mjs dist-netlify && node scripts/check-no-secrets.mjs && node scripts/check-prod-bundle.mjs dist-netlify && node scripts/check-safari-target.mjs dist-netlify",
+    "harness": "node tests/interaction/harness.mjs",
+    "dev:family": "node scripts/family-dev.mjs"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "@fontsource-variable/outfit": "5.3.0",
+    "@netlify/blobs": "11.1.9",
+    "@preact/signals": "2.11.4",
+    "html2canvas-pro": "2.6.3",
+    "idb-keyval": "6.3.0",
+    "preact": "10.29.8"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@preact/preset-vite": "2.10.2",
+    "@types/node": "22.20.5",
+    "fake-indexeddb": "6.2.8",
+    "happy-dom": "20.14.6",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vite-plugin-pwa": "1.3.0",
+    "vitest": "3.2.7"
+  }
+}

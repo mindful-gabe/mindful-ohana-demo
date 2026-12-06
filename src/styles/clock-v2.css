@@ -1,0 +1,9 @@
+.clock-notice .ptext, .notifications { width: calc(100vw - 24px); max-width: 560px; max-height: calc(100vh - 48px); overflow-y: auto; }
+.clock-notice .ptext { position: relative; padding: 28px; }
+.clock-notice .icon-btn { float: right; }
+.clock-notice__time { color: var(--brand-blue, #128efe); background: transparent; border: 0; text-decoration: underline; font: inherit; font-weight: 700; min-height: 44px; cursor: pointer; }
+.clock-picker { padding: 12px 0; }
+.clock-picker label, .clock-export-map label { display: block; margin-bottom: 12px; }
+.clock-picker select, .clock-export-map input { min-height: 44px; font: inherit; max-width: 100%; }
+.notifications .inbox-item { width: 100%; min-height: 44px; text-align: left; }
+.clock-export-map { padding: 12px; }

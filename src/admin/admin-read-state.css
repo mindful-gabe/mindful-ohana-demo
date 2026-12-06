@@ -1,0 +1,5 @@
+.mima-admin-loading { display: grid; gap: 10px; margin: 12px 0; }
+.mima-admin-skeleton { padding: 16px; }
+.mima-admin-skeleton span { display: block; width: 38%; height: 14px; border-radius: 5px; background: #d9e5ee; }
+.mima-admin-skeleton span + span { width: 68%; margin-top: 10px; }
+.mima-admin-read-error { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; margin: 10px 0; }

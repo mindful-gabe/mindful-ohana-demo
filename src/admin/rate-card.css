@@ -1,0 +1,4 @@
+.mima-admin-rate-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px; margin-top: 12px; }
+.mima-admin-rate-plan, .mima-admin-sibling-rate { padding: 14px 16px; }
+.mima-admin-rate-plan dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; margin: 12px 0; }
+.mima-admin-rate-plan dd { margin: 0; font-weight: 700; }

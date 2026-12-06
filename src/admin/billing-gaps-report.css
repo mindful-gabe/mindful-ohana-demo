@@ -1,0 +1,6 @@
+.mima-admin-billing-gap-report { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(335px, 100%), 1fr)); gap: 12px; margin-top: 12px; }
+.mima-admin-billing-gap-report section { padding: 14px; overflow-wrap: anywhere; }
+.mima-admin-billing-gap-report ul { padding: 0; margin: 8px 0; list-style: none; }
+.mima-admin-billing-gap-report li { padding: 8px 0; border-top: 1px solid #dce6ee; }
+.mima-admin-billing-gap-scope { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.mima-admin .mima-admin-billing-gap-scope input { min-width: 0; min-height: 0; width: 18px; height: 18px; margin: 0; padding: 0; }

@@ -1,0 +1,15 @@
+.mima-admin-session-list { padding: 0 0 0 16px; }
+.mima-admin-session-list li { margin-bottom: 8px; }
+.mima-admin-session-list time { margin-right: 8px; font-variant-numeric: tabular-nums; }
+.mima-admin-inferred { border-bottom: 1px dotted currentColor; }
+
+.mima-admin-student-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin: 12px 0; }
+.mima-admin .mima-admin-student-tabs [aria-selected="true"] { background: #183b57; color: white; border-color: #183b57; }
+.mima-admin-history-totals { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.mima-admin-history-totals > div { padding: 8px 12px; min-width: 74px; border-radius: 8px; background: #edf5fc; }
+.mima-admin-history-totals dt { font-size: .875rem; }
+.mima-admin-history-totals dd { margin: 0; font-size: 1.25rem; font-weight: 700; }
+.mima-admin-main [role="tabpanel"] { min-width: 0; }
+.mima-admin-main [role="tabpanel"] .mima-admin-table th { overflow-wrap: anywhere; }
+
+.mima-admin-class-history th[scope="col"] { white-space: nowrap; }

@@ -1,0 +1,178 @@
+/* v1.8.6 iPhone layout (Gabe, 17 Nov 2026 9:30 PM HST: "click through reviewer review it ... perform the fixes").
+   Loaded last. Every rule sits inside a phone-only media query, so iPad layouts (landscape, portrait, half split view)
+   are unchanged:
+     phone portrait  = (max-width: 600px)                           iPads are 744 px wide or more in portrait
+     phone landscape = (orientation: landscape) and (max-height: 500px)   iPads are 744 px tall or more in landscape
+   A narrow iPad Slide Over / one-third split window (< 600 px wide) also gets the portrait phone layout, which fits it
+   better than the squeezed tablet layout did. */
+
+/* ---------------- phone portrait ---------------- */
+@media (max-width: 600px) {
+  :root { --pad-x: 12px; }
+
+  /* Header: flatten the stacks and place every piece on a 3-row grid.
+       row 1: logo ............ bell  sync
+       row 2: date ............ N of M present
+       row 3: mode badge ...... Add student          */
+  .topbar,
+  .topbar--student, .topbar--locked, .topbar--coach, .topbar--coach-on {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: "brand bell sync" "date present present" "coach add add";
+    grid-template-rows: auto; column-gap: 8px; row-gap: 8px; padding: 10px var(--pad-x) 8px; align-items: center;
+  }
+  .topbar .topbar__right, .topbar .count-stack, .topbar .count-stack__row { display: contents; }
+  .topbar > .brand { grid-area: brand; justify-self: start; min-width: 0; max-width: 100%; }
+  .topbar > .dateheader-wrap { grid-area: date; justify-self: start; justify-content: flex-start; min-width: 0; }
+  .topbar .topbar__end { display: contents; } /* v1.13.0: the iPad end block flattens on phones */
+  .topbar .coach-mode-slot { grid-area: coach; justify-content: flex-start; min-width: 0; }
+  .topbar .msg-bell { grid-area: bell; width: 44px; height: 44px; }
+  .topbar .sync-chip { grid-area: sync; justify-self: end; }
+  .topbar .present-box { grid-area: present; justify-self: end; min-width: 0; height: 44px; line-height: 44px; padding: 0 12px; }
+  .topbar .present-box b { font-size: 22px; }
+  .topbar .btn-add-student { grid-area: add; justify-self: stretch; min-width: 0 !important; height: 48px; font-size: 15px; padding: 0 12px; margin: 0; }
+
+  /* Logo lockup: smaller wordmark so it never runs under the bell */
+  .brand--mima { padding: 6px 10px; gap: 8px; max-width: 100%; }
+  .brand--mima .logo { width: 30px; height: 30px; }
+  .brand--mima .logo > .logo__mark { width: 22px; height: 28px; }
+  .brand--mima .brand-wordmark__name { font-size: 15px; letter-spacing: 0.02em; overflow: hidden; text-overflow: ellipsis; }
+  .brand--mima .brand-wordmark__tagline { font-size: 9.5px; overflow: hidden; text-overflow: ellipsis; }
+  .brand-wordmark { min-width: 0; }
+
+  /* Date: left-aligned, a touch smaller */
+  .dateheader { align-items: flex-start; padding: 2px 6px 3px; min-height: 44px; justify-content: center; }
+  .dateheader__date, .topbar--coach-on .dateheader__date { font-size: 19px; letter-spacing: -0.5px; }
+
+  /* Coach / Student mode badge: compact, still a 48px tap target */
+  .topbar--coach-on .coach-mode-btn { padding: 6px 14px 6px 12px; gap: 10px; min-height: 48px; max-width: 100%; border-radius: 14px; }
+  .topbar--coach-on .coach-mode-btn__dot { width: 11px; height: 11px; }
+  .topbar--coach-on .coach-mode-btn__text b { font-size: 18px !important; letter-spacing: -0.3px; }
+  .topbar--coach-on .coach-mode-btn__text small { font-size: 11px; }
+
+  /* Date picker: a full-width card under the header, never off the left edge */
+  .datepicker { position: fixed; top: 64px; left: 8px; right: 8px; width: auto; transform: none; max-height: calc(100dvh - 80px); overflow-y: auto; }
+
+  /* Class tabs get the full row (they scroll sideways); in Student mode Add student sits in the header grid only
+     when Coach mode is on, so here it drops under the tabs at full width. */
+  .tabsrow { flex-wrap: wrap; gap: 8px; }
+  .tabs { flex: 1 1 100%; max-width: 100%; }
+  .tab { height: 40px; }
+  .tabsrow__right { flex: 1 1 100%; justify-content: stretch; }
+  .tabsrow__right:empty { display: none; }
+  .tabsrow__right .btn-add-student { flex: 1; min-width: 0; height: 48px; }
+
+  /* Roster: 2 columns of roomy cards (names readable, rates + count + i + gear fit on one row) */
+  .grid, .roster--locked .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px; }
+  .card__name { font-size: 15px; }
+  .card__row { gap: 4px; flex-wrap: nowrap; }
+  .card__icons { gap: 10px; }
+  .card__icons .gear { width: 36px; height: 36px; }
+  .card__icons .gear::before { inset: -4px; } /* 44px tap area */
+
+  /* Footer: version + Mark attendance completed; the legend is hidden (already so under 720px) */
+  .footer { gap: 10px; }
+  .footer .complete-bar { flex: 1 1 auto; min-width: 0; justify-content: flex-end; }
+  .footer .complete-bar .btn-complete--big { padding: 0 14px; font-size: 16px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .footer__start { flex: 0 1 auto; }
+
+  /* Sheets and dialogs: full width, scroll inside */
+  .modal-wrap { padding: 8px; }
+  .sheet { max-width: calc(100vw - 16px); }
+  .pinpad { width: min(340px, calc(100vw - 24px)); margin-top: 60px; }
+  .sp { width: calc(100vw - 16px); max-height: calc(100dvh - 24px); padding: 16px 14px; }
+  .av { width: calc(100vw - 16px); max-height: calc(100dvh - 24px); overflow-y: auto; padding: 14px; }
+  .complete-confirm { max-height: calc(100dvh - 24px); overflow-y: auto; }
+  .complete-confirm h2 { font-size: 21px; }
+  .notice-panel { left: 8px; right: 8px; width: auto; }
+
+  /* Coach view / Students' View: edge to edge, one column */
+  .cv-wrap { padding: 6px; }
+  .cv { border-radius: 16px; }
+  .cv__head { grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; padding: 10px 12px 8px; }
+  .cv__logo { display: none; }
+  .cv__heading h1 { font-size: 20px; }
+  .cv__sub { font-size: 12.5px; }
+  .cv__class { font-size: 15px; }
+  .cv__date { font-size: 12px; }
+  .cv__body { padding: 0 10px 14px; }
+  .cv-top { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px; }
+  .cv-top > *, .cv-body > *, .cv-card { min-width: 0; max-width: 100%; }
+  .cv-top .ess-btn, .cv-top button { max-width: 100%; }
+  .cv-chips { flex-wrap: wrap; }
+  .cv-top__guardians { flex-direction: column; }
+  .cv-guardian__btns { grid-template-columns: 1fr 1fr; }
+  .cv-top__pic { max-width: 220px; }
+  .cv-top__name { font-size: 26px; }
+  .cv-top__actions .ess-btn { min-width: 0; width: 100%; height: 44px; }
+  .cv-top__guardians > * { flex: 1 1 100%; }
+  .cv-split { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .cv-nav { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line-soft); padding: 8px; }
+  .cv-nav__item { white-space: nowrap; font-size: 15px; padding: 10px 12px; }
+  .cv-nav__spacer { display: none; }
+  .cv-pane { padding: 12px; }
+  .cv-pane__title { font-size: 21px; }
+  .cv-facts { grid-template-columns: 1fr; }
+  .cv--students .cv-card { padding: 12px; }
+  .sv2, .cv-pane .sv2 { grid-template-columns: 1fr; gap: 14px; }
+  .sv2__pic, .sv2__photo { max-width: 260px; }
+  .sv2__name { font-size: 30px; }
+  .sv2__tiles { grid-template-columns: 1fr 1fr; }
+  .sv2__actions .sv-action { height: 48px; font-size: 16px; flex: 1 1 100%; }
+  .sv { grid-template-columns: 1fr; gap: 16px; padding: 12px; }
+  .sv__photo { min-height: 0; aspect-ratio: 1 / 1; }
+  .sv__name { font-size: 34px; }
+}
+
+/* ---------------- phone landscape ---------------- */
+@media (orientation: landscape) and (max-height: 500px) {
+  /* One header row: logo · date · mode badge · present · bell · sync · Add student */
+  .topbar,
+  .topbar--student, .topbar--locked, .topbar--coach, .topbar--coach-on {
+    grid-template-columns: auto auto minmax(0, 1fr) auto auto auto auto;
+    grid-template-areas: "brand date coach present bell sync add";
+    grid-template-rows: auto; column-gap: 8px; row-gap: 0; padding: 6px max(var(--pad-x), env(safe-area-inset-right)) 6px max(var(--pad-x), env(safe-area-inset-left)); align-items: center;
+  }
+  .topbar .topbar__right, .topbar .count-stack, .topbar .count-stack__row { display: contents; }
+  .topbar > .brand { grid-area: brand; }
+  .topbar > .dateheader-wrap { grid-area: date; }
+  .topbar .topbar__end { display: contents; }
+  .topbar .coach-mode-slot { grid-area: coach; min-width: 0; }
+  .topbar .msg-bell { grid-area: bell; width: 44px; height: 44px; }
+  .topbar .sync-chip { grid-area: sync; }
+  .topbar .present-box { grid-area: present; min-width: 0; height: 44px; line-height: 44px; padding: 0 10px; }
+  .topbar .present-box b { font-size: 20px; }
+  .topbar .btn-add-student { grid-area: add; min-width: 0 !important; height: 44px; font-size: 14px; padding: 0 12px; margin: 0; }
+  .brand--mima { padding: 4px 6px; }
+  .brand--mima .brand-wordmark { display: none; }
+  .dateheader__date, .topbar--coach-on .dateheader__date { font-size: 17px; }
+  .dateheader { padding: 2px 6px; }
+  .topbar--coach-on .coach-mode-btn { padding: 4px 12px 4px 10px; gap: 8px; min-height: 44px; max-width: 100%; }
+  .topbar--coach-on .coach-mode-btn__text b { font-size: 16px !important; }
+  .topbar--coach-on .coach-mode-btn__text small { font-size: 10.5px; }
+  .tabsrow { padding-left: max(var(--pad-x), env(safe-area-inset-left)); padding-right: max(var(--pad-x), env(safe-area-inset-right)); }
+  .tabsrow__right:empty { display: none; }
+  .tab { height: 36px; }
+  .roster { padding-left: max(var(--pad-x), env(safe-area-inset-left)); padding-right: max(var(--pad-x), env(safe-area-inset-right)); }
+  .grid, .roster--locked .grid { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+  .footer { padding-left: max(var(--pad-x), env(safe-area-inset-left)); padding-right: max(var(--pad-x), env(safe-area-inset-right)); }
+
+  /* Dialogs: fit the short screen and scroll inside */
+  .modal-wrap { align-items: flex-start; padding: 6px; }
+  .pinpad { margin-top: 6px; max-height: calc(100dvh - 12px); overflow-y: auto; padding: 12px 18px; }
+  .pin-key { height: 44px; }
+  .lockscreen { overflow-y: auto; justify-content: flex-end; padding: 0 max(48px, env(safe-area-inset-right)) 0 0; }
+  .lockscreen .pinpad { padding: 8px 12px; }
+  .lockscreen .pinpad h2 { margin: 0 0 8px; font-size: 22px; }
+  .lockscreen .pin-dots { margin: 4px 0 10px; }
+  .lockscreen__logo { left: max(20px, env(safe-area-inset-left)); top: 16px; width: 44px; height: 56px; }
+  .lockscreen .brand-wordmark--lock { left: calc(max(20px, env(safe-area-inset-left)) + 56px); top: 22px; }
+  .lockscreen .brand-wordmark__name { font-size: 17px; }
+  .lockscreen .brand-wordmark__tagline { font-size: 11px; margin-top: 4px; }
+  .datepicker { position: fixed; top: 6px; left: 50%; transform: translateX(-50%); max-height: calc(100dvh - 12px); overflow-y: auto; width: 320px; }
+  .sp, .av, .complete-confirm { max-height: calc(100dvh - 12px); overflow-y: auto; }
+  .cv-wrap { padding: 6px; }
+  .cv-top { grid-template-columns: 130px minmax(0, 1fr); }
+  .sv2, .cv-pane .sv2 { grid-template-columns: 200px minmax(0, 1fr); }
+  .sv2__photo { max-width: 200px; }
+  .sv2__name { font-size: 30px; }
+}

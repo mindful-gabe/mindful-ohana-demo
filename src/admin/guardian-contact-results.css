@@ -1,0 +1,12 @@
+.mima-admin-contact h3 { margin: 0; }
+.mima-admin-contact h4 { margin: 14px 0 6px; color: #40546a; }
+.mima-admin-contact .mima-admin-contact-students {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+}
+.mima-admin-contact-students li { white-space: normal; }
+
+.mima-admin .mima-admin-directory-search { align-items: flex-end; }

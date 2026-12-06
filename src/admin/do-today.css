@@ -1,0 +1,609 @@
+/* Prospects do today & Members do today (behind MIMA_DO_TODAY).
+ * iPad landscape (2-pane scrollable list + history), iPad portrait (scrollable list + slide-over history),
+ * >= 44px touch targets everywhere, faded stale tasks. */
+
+.mima-dotoday {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.mima-dotoday .mima-admin-panel {
+  padding: 16px;
+}
+
+.mima-dotoday-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.mima-dotoday-head h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.mima-dotoday-subtitle {
+  margin: 4px 0 0;
+  color: #465b70;
+  font-size: 0.94rem;
+}
+
+.mima-dotoday-head-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mima-dotoday-banner {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #c5daf0;
+  background: #f1f7fd;
+  color: #21405d;
+  font-size: 0.92rem;
+}
+
+.mima-dotoday-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 10px 14px;
+  border: 1px solid #c5d6e5;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.mima-dotoday-tabs,
+.mima-dotoday-sort {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mima-dotoday-sort-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #41586e;
+  margin-right: 4px;
+}
+
+.mima-admin .mima-dotoday-tab,
+.mima-admin .mima-dotoday-sort-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid #bfd2e3;
+  background: #f5f9fd;
+  color: #16283e;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mima-admin .mima-dotoday-tab[aria-selected='true'],
+.mima-admin .mima-dotoday-sort-btn[aria-pressed='true'] {
+  background: #17659d;
+  border-color: #17659d;
+  color: #fff;
+  font-weight: 700;
+}
+
+.mima-dotoday-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(22, 40, 62, 0.1);
+  font-size: 0.78rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.mima-dotoday-tab[aria-selected='true'] .mima-dotoday-tab-count {
+  background: rgba(255, 255, 255, 0.24);
+  color: #fff;
+}
+
+.mima-dotoday-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  min-height: 0;
+}
+
+.mima-dotoday-layout--split {
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.95fr);
+}
+
+/* Gabe 23 Nov 6:50 AM ("it doesn't scroll"): the one-column list is NOT its own scroller. An overflow:auto box with
+ * overscroll-behavior: contain that has nothing to scroll swallows the swipe/wheel, so the Admin main pane never
+ * scrolled. The list only scrolls by itself in the two-pane (history open) layout, where it has a max height. */
+.mima-dotoday-list-pane {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.mima-dotoday-layout--split .mima-dotoday-list-pane {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mima-dotoday-layout--split .mima-dotoday-list-pane,
+.mima-dotoday-layout--split .mima-dotoday-history-pane {
+  max-height: calc(100vh - 210px);
+  max-height: calc(100dvh - 210px);
+}
+
+.mima-dotoday-card {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid #bacbd9;
+  border-left: 4px solid #17659d;
+  border-radius: 12px;
+  background: #fff;
+  transition: opacity 140ms ease, border-color 140ms ease;
+}
+
+.mima-dotoday-card--selected {
+  border-color: #17659d;
+  box-shadow: 0 0 0 2px rgba(23, 101, 157, 0.18);
+}
+
+.mima-dotoday-card--overdue {
+  border-left-color: #c83e2b;
+}
+
+.mima-dotoday-card--today {
+  border-left-color: #c27b0a;
+}
+
+.mima-dotoday-card--faded {
+  opacity: 0.78;
+  background: #f8fafc;
+  border-color: #cfd9e2;
+  border-left-color: #8b9bab;
+}
+
+.mima-dotoday-card--stale {
+  opacity: 0.68;
+  background: #f5f7fa;
+  border-style: dashed;
+  border-left-style: solid;
+  border-left-color: #8b9bab;
+}
+
+.mima-dotoday-card--faded:hover,
+.mima-dotoday-card--faded:focus-within,
+.mima-dotoday-card--stale:hover,
+.mima-dotoday-card--stale:focus-within {
+  opacity: 0.96;
+}
+
+.mima-dotoday-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.mima-dotoday-identity {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  min-width: 0;
+}
+
+.mima-dotoday-name {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #16283e;
+}
+
+.mima-admin .mima-dotoday-name-btn {
+  min-height: 44px;
+  padding: 4px 2px;
+  border: 0;
+  background: transparent;
+  color: #154b7e;
+  font-size: 1.12rem;
+  font-weight: 800;
+  text-decoration: underline;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mima-dotoday-due-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mima-dotoday-score {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #e6f2fc;
+  color: #124b7c;
+  font-size: 0.8rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.mima-dotoday-due-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: #eaf1f7;
+  color: #29455e;
+}
+
+.mima-dotoday-due-chip--overdue {
+  background: #fdeae7;
+  color: #8f2314;
+}
+
+.mima-dotoday-due-chip--today {
+  background: #fff3d6;
+  color: #704900;
+}
+
+.mima-dotoday-stale-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #fff4df;
+  border: 1px solid #e6c684;
+  color: #6b4700;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.mima-dotoday-stale-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mima-dotoday-why {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #f4f9fd;
+  border: 1px solid #d5e4f1;
+  font-size: 0.88rem;
+}
+
+.mima-dotoday-why-label {
+  font-weight: 700;
+  color: #2c4a66;
+}
+
+.mima-dotoday-reason-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #c7d9ea;
+  color: #16283e;
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+
+.mima-dotoday-reason-chip--event {
+  background: #e9f5ff;
+  border-color: #9ec9ef;
+  color: #0e4a7c;
+}
+
+.mima-dotoday-reason-chip--recency {
+  background: #eefaf2;
+  border-color: #9bd6b1;
+  color: #165934;
+}
+
+.mima-dotoday-reason-chip--meta {
+  background: #f3f6f9;
+  border-color: #ccd7e2;
+  color: #465b70;
+}
+
+.mima-dotoday-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 0.86rem;
+  color: #4b6075;
+}
+
+.mima-dotoday-need {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #f8fbfe;
+  border: 1px solid #dde8f2;
+  color: #16283e;
+  font-size: 0.94rem;
+}
+
+.mima-dotoday-need--blank {
+  background: #fff7e6;
+  border-color: #e9cd8f;
+  color: #6b4700;
+  font-weight: 600;
+}
+
+.mima-dotoday-reply-block {
+  display: grid;
+  gap: 6px;
+}
+
+.mima-dotoday-block-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #465e75;
+}
+
+.mima-dotoday-reply-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 74px;
+  padding: 9px 11px;
+  border: 1px solid #b5c8da;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.93rem;
+  line-height: 1.4;
+  color: #16283e;
+  background: #fff;
+  resize: vertical;
+}
+
+.mima-dotoday-nextstep {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f7fafd;
+  border: 1px solid #d7e4f0;
+}
+
+.mima-dotoday-nextstep-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mima-dotoday-nextstep-text {
+  font-size: 0.92rem;
+  color: #16283e;
+}
+
+.mima-dotoday-date-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.mima-admin .mima-dotoday-date-chip {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #b8cde0;
+  background: #fff;
+  color: #16283e;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mima-admin .mima-dotoday-date-chip[aria-pressed='true'] {
+  background: #17659d;
+  border-color: #17659d;
+  color: #fff;
+}
+
+.mima-dotoday-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mima-admin .mima-dotoday-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #a7b8c9;
+  background: #fff;
+  color: #16283e;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.mima-admin .mima-dotoday-btn--primary {
+  background: #17659d;
+  border-color: #17659d;
+  color: #fff;
+}
+
+.mima-admin .mima-dotoday-btn--subtle {
+  background: #f2f7fc;
+  border-color: #c5d6e5;
+  color: #1a3a57;
+}
+
+/* Conversation History right-hand pane */
+.mima-dotoday-history-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #b5c9dc;
+  border-radius: 12px;
+  background: #fff;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box;
+}
+
+.mima-dotoday-history-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #dce6ee;
+}
+
+.mima-dotoday-history-head h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.mima-dotoday-history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.mima-dotoday-history-item {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #dce6ee;
+  background: #f9fcff;
+}
+
+.mima-dotoday-history-icon {
+  font-size: 1.1rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.mima-dotoday-history-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: #4f657b;
+}
+
+.mima-dotoday-history-summary {
+  margin: 4px 0 0;
+  font-size: 0.92rem;
+  color: #16283e;
+  overflow-wrap: anywhere;
+}
+
+.mima-dotoday-history-backdrop {
+  display: none;
+}
+
+.mima-dotoday-dismissed-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #edf4fa;
+  color: #2b455d;
+  font-size: 0.88rem;
+}
+
+/* iPad portrait (768-820px) and narrow widths: history opens as a full-height scrollable drawer */
+@media (max-width: 959px) {
+  .mima-dotoday-layout--split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mima-dotoday-layout--split .mima-dotoday-list-pane {
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  .mima-dotoday-history-backdrop {
+    display: block;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 121;
+    background: rgba(14, 29, 46, 0.45);
+  }
+
+  .mima-dotoday-history-pane {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 122;
+    width: min(440px, 92vw);
+    max-height: none;
+    border-radius: 0;
+    border-right: 0;
+    box-shadow: -4px 0 24px rgba(14, 29, 46, 0.24);
+    padding-top: max(16px, env(safe-area-inset-top));
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+  }
+}

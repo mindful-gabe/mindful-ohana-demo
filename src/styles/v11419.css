@@ -1,0 +1,236 @@
+/* ======================================================================================================================
+   Phone and iPad layout overrides. Loaded last and covered by tests/v11419design.test.ts.
+   ====================================================================================================================== */
+
+/* 1. Date picker: the past-day lock is 14px with a gray fill (was an 8px outline). Day cells at least 44px wide. */
+.datepicker__note-lock rect { fill: currentColor; fill-opacity: 0.3; }
+.datepicker__note-lock { vertical-align: -2px; color: #7a7467; }
+.datepicker__note { font-size: 14px; line-height: 1.55; padding-inline-start: 19px; color: var(--ink-2); }
+.datepicker__note li + li { margin-top: 7px; }
+.datepicker__note strong { display: block; }
+.datepicker { width: 360px; }
+.datepicker__grid { gap: 4px; }
+.day { min-width: 44px; }
+@media (max-width: 600px) {
+  .datepicker { width: auto; left: 8px; right: 8px; transform: none; padding-left: 10px; padding-right: 10px; }
+}
+
+/* 2. Date header: the chevron is an SVG, centred on the "2026 · Today" line. The whole header is a 44px+ target. */
+.dateheader__sub { display: inline-flex; align-items: center; gap: 4px; }
+.dateheader .chev { flex: none; margin-left: 0; font-size: inherit; }
+.dateheader { min-height: 44px; }
+@media (max-width: 600px) {
+  /* the phone header keeps its 40px row: the date header's box grows to 44px with a negative margin (no layout change) */
+  .topbar .dateheader { height: 44px; margin-top: -2px; margin-bottom: -2px; }
+  .topbar .dateheader__sub { font-size: 0; gap: 0; }
+  .topbar .dateheader__sub .chev { width: 12px; height: 12px; }
+}
+
+/* 3. Footer legend: filled dots (squares read as checkboxes). The row is 44px tall like the footer controls next to it. */
+.footer .legend { min-height: 44px; font-size: 13px; }
+.legend i { width: 15px; height: 15px; flex: 0 0 15px; border-radius: 50%; border: 0; background: #c9c3b6; }
+.legend i.on { background: var(--green); }
+.legend i.absent { background: #5c6166; }
+
+/* 5. Office tabs: ONE row that scrolls sideways on every width (never wraps), each tab 44px tall. */
+.office__tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.office__tabs::-webkit-scrollbar { display: none; }
+.office__tabs > * { flex: 0 0 auto; white-space: nowrap; }
+.office__tab { min-height: 44px; }
+@media (max-width: 600px) {
+  .office__bar { flex-wrap: wrap; }
+  .office__tabs { order: 3; flex: 1 0 100%; width: 100%; margin: 0; }
+  .office__tab { flex: 0 0 auto; }
+}
+.office .btn { min-height: 44px; }
+
+/* 6. Tap targets at least 44px (Apple HIG). Bars get real 44px controls; small icons get an invisible 44px hit area. */
+.tab { min-height: 44px; height: 44px; }
+.tabs { padding-top: 2px; padding-bottom: 2px; }
+.btn-primary.btn-add-student, .tabsrow .btn-primary, .topbar .btn-primary { min-height: 44px; }
+.coach-mode-btn { min-height: 44px; }
+.footer .btn-complete, .footer .lf-btn { min-height: 44px; min-width: 44px; }
+.chip, .cv-chips .chip, .chips--big .chip { min-height: 44px; }
+.ess-btn, .cv-guardian__btn { min-height: 44px; }
+.info-btn { position: relative; }
+.info-btn::before { content: ''; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
+.msg-bell { position: relative; }
+.msg-bell::before { content: ''; position: absolute; inset: auto; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
+@media (max-width: 600px) {
+  /* phone top bar (one 40px row): the mode pill, menu and bell keep their look; their boxes are 44px tall with a negative
+     margin, so the 48px bar does not grow */
+  .topbar .coach-mode-btn, .topbar--coach-on .coach-mode-btn { height: 44px; min-height: 44px; margin-top: -2px; margin-bottom: -2px; }
+  .topbar .msg-bell, .topbar .coach-menu__btn { width: 44px; height: 44px; margin-top: -2px; margin-bottom: -2px; }
+  .topbar .msg-bell::before { content: none; } /* the button itself is 44x44 now */
+  /* the class row holds 44px pills: 48px tall (was 36px) so nothing is cut under the top bar */
+  .tabsrow { height: 48px; padding-top: 2px; padding-bottom: 2px; box-sizing: border-box; }
+  .tabsrow .tabs { padding: 0; align-self: stretch; align-items: center; }
+  /* the Add button's box took all the free space (flex 1 1 100%), so class names were cut ("Thu 4pm Samurai"): it now
+     takes only its own width and the class pills get the rest */
+  .tabsrow .tabsrow__right { flex: 0 0 auto; }
+  .tab { height: 44px; min-height: 44px; }
+}
+/* iPad: the bell sits above the present count (plain text, not a control), so its 44px hit area may lie over it. */
+.topbar .count-stack--tidy .msg-bell { z-index: 2; }
+/* every plain .btn (Try again, Close, ...) at least 44px tall */
+.btn { height: auto; min-height: 44px; }
+
+/* v1.14.19 (Gabe 21 Nov item 3e): "Coach Mode - Gabe". iPad: one line in the pill. The one-row phone bar has no room for one
+   long line, so the phone pill shows "Coach Mode" small with the coach's name under it (same words, two lines). */
+.coach-mode-btn__phone { display: none; }
+@media (max-width: 600px) {
+  .topbar .coach-mode-btn:not(.coach-mode-btn--student)::after { content: none; }
+  .topbar .coach-mode-btn:not(.coach-mode-btn--student) .coach-mode-btn__text { display: none !important; }
+  .topbar .coach-mode-btn:not(.coach-mode-btn--student) .coach-mode-btn__phone {
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-width: 0; line-height: 1.05;
+  }
+  .coach-mode-btn__phone small { font-size: 10px; font-weight: 700; opacity: 0.85; white-space: nowrap; }
+  /* room for the date: no dot in the phone pill (the dark pill itself says Coach Mode), tighter padding and gaps */
+  .topbar .coach-mode-btn:not(.coach-mode-btn--student) .coach-mode-btn__dot { display: none; }
+  .topbar .coach-mode-btn:not(.coach-mode-btn--student), .topbar--coach-on .coach-mode-btn:not(.coach-mode-btn--student) { padding: 0 8px; }
+  .topbar, .topbar--coach-on { column-gap: 4px; }
+  .coach-mode-btn__phone b { font-size: 14px; font-weight: 800; max-width: 64px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+/* v1.14.19 (Gabe 21 Nov item 4): the attendance-change confirmation */
+.mark-change-wrap { z-index: 90; display: grid; place-items: center; padding: 16px; }
+.mark-change { width: min(460px, 100%); background: #fff; border-radius: 18px; padding: 22px 20px 18px; box-shadow: 0 18px 50px rgba(22, 40, 62, 0.35); }
+.mark-change__who { margin: 0 0 6px; font-size: 15px; color: #3a4654; }
+.mark-change__q { margin: 0 0 16px; font-size: 21px; line-height: 1.25; color: var(--navy); }
+.mark-change__buttons { display: grid; gap: 10px; }
+.mark-change__buttons button { min-height: 52px; border-radius: 12px; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer; }
+.mark-change__yes { border: 0; color: #fff; background: var(--navy); }
+.mark-change__yes--present { background: #1f9d55; }
+.mark-change__yes--absent { background: #5c6166; }
+.mark-change__yes--blank { background: #fff; color: var(--navy); border: 2px solid var(--navy); }
+.mark-change__cancel { border: 1px solid #d5dbe2; background: #f4f6f8; color: #3a4654; }
+
+/* v1.14.19 (Gabe 21 Nov item 1): calmer intro: one laser, two passes (outline, then fill), and a drop that lands exactly on the
+   header logo. The intro is an overlay over the already-rendered app; IntroSequence.tsx moves the mark with inline styles. */
+.intro, .intro--play, .intro--done { background: transparent; animation: none; }
+.intro__stage { position: fixed; inset: 0; background: #000; }
+.intro .intro__logo, .intro--play .intro__logo, .intro--done .intro__logo { position: fixed; transform: none; animation: none; }
+.intro__logo svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.intro__fill { fill: var(--brand-gold); }
+.intro__outline { fill: none; stroke: var(--brand-gold); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 3px rgba(255, 215, 49, 0.7)); }
+.intro__laser { width: 12px; height: 12px; box-shadow: 0 0 12px 6px rgba(255, 215, 49, 0.75), 0 0 2px 2px #fff; transition: opacity 0.15s; }
+.intro__hint { z-index: 1; }
+
+/* v1.14.20 (found while checking Gabe's swipe with real touches): a status toast sits over the date header, so a swipe or tap
+   there hit the toast and the date did not change. Status toasts are text only: touches now pass through to the header. */
+.toast[role="status"] { pointer-events: none; }
+
+/* ======================================================================================================================
+   v1.14.21 design review of the v1.14.19 screens (items 4-9)
+   ====================================================================================================================== */
+/* 7. (iPad keeps the full "Left-behind items") */
+.lf-btn__short { display: none; }
+/* 5. the camera on the photo, bottom-left, mirroring the eye (bottom-right), on every device */
+.grid .card .card__photowrap .card__camera--photo { position: absolute; left: 6px; bottom: 6px; top: auto; right: auto; z-index: 4; }
+.grid .card .card__photowrap .card__camera--photo .photo-cam { width: 36px; height: 30px; border-radius: 9px; }
+@media (max-width: 600px), (orientation: landscape) and (max-height: 500px) {
+  .grid .card .card__photowrap .card__camera--photo { left: 4px; bottom: 4px; }
+  .grid .card .card__photowrap .card__camera--photo .photo-cam { width: 30px; height: 26px; }
+}
+@media (max-width: 600px) {
+  /* 4. the class pills hug their content (no empty light box to the right); Add stays at the far right */
+  .tabsrow .tabs { flex: 0 1 auto; }
+  .tabsrow .tabsrow__right { margin-left: auto; }
+  /* 6. the last card clears the bottom bar with room to spare */
+  .app > .roster, .roster--docked, .roster--mode-coach, .roster--mode-student { padding-bottom: calc(var(--footer-live-h, calc(56px + env(safe-area-inset-bottom))) + 40px); }
+  /* 7. the Left-behind button says what it is, like the iPad's */
+  .lf-btn__short { display: inline; font-size: 14px; font-weight: 700; }
+  .footer .lf-btn { gap: 6px; padding: 0 10px; white-space: nowrap; }
+  /* 8. names get two lines instead of "Sample Kid Alpha, ..." */
+  .grid .card .card__name { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: clip; }
+}
+/* v1.14.21: the iPad footer's "Coach unlock" (past dates are locked now, so it is used more) is a full 44px target */
+.locked-dock--footer .btn-unlock, .locked-dock--footer .btn-unlock.btn-brand { min-height: 44px; height: auto; }
+/* v1.14.21: on a locked past date the phone footer is TEST + Locked + Coach unlock in one row (Left-behind items belong to
+   today's end-of-day review, not to a past date) */
+@media (max-width: 600px) {
+  .footer:has(.locked-dock--footer) .lf-btn { display: none; }
+}
+/* v1.14.21: the iPad footer holds 44px buttons (Mark attendance completed, Left-behind items, Coach unlock) without clipping
+   them at the screen's edge: 52px (v1.13.0 had made it 32px; the 44px tap-target rule from design round 2 is newer) */
+@media (min-width: 601px) and (min-height: 501px) {
+  :root { --footer-h: 52px; }
+}
+/* v1.14.22: the "Are you sure?" sheet dims the roster behind it, like the other dialogs (it looked like it floated) */
+.mark-change-wrap { position: fixed; inset: 0; background: rgba(10, 20, 35, 0.45); }
+/* v1.14.24 (found by real taps): every small icon button (e.g. Add student's close "x", squeezed to 14px wide on a phone) is a
+   44x44 target and never shrinks */
+.icon-btn { min-width: 44px; min-height: 44px; flex: none; }
+/* v1.14.24: Add student's "Active students" / "All students" filter chips are 44px targets (were 36px) */
+.sp__chip { min-height: 44px; }
+/* v1.14.24 (screen audit of the end-of-day review and Left-behind sheets): the class-evaluation rating chips, the spoken-edit
+   box and the Left-behind note box are 44px targets (were 30 / 40 / 38px); the chip rows get room so they don't overlap */
+.eval-student .chip { min-height: 44px; }
+.eval-student .chips, .eval-student .eval-chips { row-gap: 6px; }
+.eval-edit, .lf-note input, .lf-claimed-input { min-height: 44px; box-sizing: border-box; }
+/* v1.14.24 (touch suite: iPad bell measured 36 x 31): its 44x44 hit area starts 4px above the bell instead of being centred, so the
+   screen's top edge doesn't cut it; to its right and below are plain text (Synced chip, present count), not controls */
+@media (min-width: 601px) {
+  .topbar .msg-bell { z-index: 2; }
+  .topbar .msg-bell::before { inset: auto; left: -10px; top: -9px; width: 46px; height: 50px; transform: none; }
+}
+/* v1.14.24 (touch suite: phone class pill hit 42.5px): the pills' scroll box had a 1px border that clipped the 44px pill's
+   top and bottom pixel; on phones the box hugs the pills and needs no border */
+@media (max-width: 600px) {
+  .tabsrow .tabs { border: 0; }
+}
+/* v1.14.24 (touch suite): the iPad bell sat 5px from the screen's top edge, so its 44px target was cut by the edge; the bell's
+   row moves down 4px (the bell's centre is then 22px from the edge) */
+@media (min-width: 601px) {
+  .topbar .count-stack__row:has(.msg-bell) { margin-top: 4px; }
+}
+
+/* v1.14.25 (Gabe 22 Nov: the footer "Tap to update" pill hid the end of the version, "v1.14.1" cut off): the badge, the FULL
+   version text and then the pill, side by side; nothing in that group shrinks or overlaps. Safari 12 safe (no flex gap). */
+.footer__env { flex: none; }
+.footer__env .footer__version { flex: none; white-space: nowrap; overflow: visible; }
+.footer__env .update-prompt--footer { flex: none; margin-left: 10px; position: static; transform: none; }
+.footer__env .update-prompt--footer:not(:disabled):active { transform: scale(0.98); }
+.update-prompt__short { display: none; }
+@media (max-width: 600px) {
+  /* phone: the version text is hidden (v1.12.8), and with the pill the row was ~10px too wide, so the pill covered "Left-behind" */
+  .footer .update-prompt__long { display: none; }
+  .footer .update-prompt__short { display: inline; }
+  .footer:has(.update-prompt) .lf-btn .lf-btn__short { display: none; }
+  .footer:has(.update-prompt) .lf-btn { min-width: 44px; padding-left: 10px; padding-right: 10px; }
+}
+
+/* Gemini design fixes #50-#57 merged */
+
+/* v1.14.25 (Gabe 22 Nov): the ABC letters keypad (7 columns, 44px+ keys) for letter-or-digit coach PINs */
+.pin-keys--abc { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.pin-keys--abc .pin-key { min-height: 48px; padding: 0; }
+.pin-keys--abc .pin-key__digit { font-size: 18px; }
+.pin-keys--abc .pin-key--abc { grid-column: span 2; }
+.pin-abc-toggle { min-height: 44px; margin-top: 8px; font-weight: 800; letter-spacing: 0.04em; }
+/* v1.14.25: the coach login sits on the blue lock screen: readable hint text, centred "Change my PIN" */
+.lockscreen .coach-login-wrap .pinpad p { color: #eaf4ff; opacity: 1; }
+.coach-login__actions { display: flex; justify-content: center; margin: 14px auto 0; }
+.coach-login__actions--studio {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+  width: calc(100% - 44px); max-width: 296px;
+}
+.coach-login__actions .msg-btn { min-height: 44px; margin: 0; }
+.coach-login__actions--studio .msg-btn { justify-content: center; padding-inline: 6px; text-align: center; white-space: normal; }
+.lockscreen--offline-coach .coach-login-wrap .pinpad p,
+.lockscreen--offline-coach .pinpad .pin-error,
+.lockscreen--offline-coach .lockscreen__offline-notice {
+  font-size: 16px; line-height: 1.4; color: #fff;
+}
+.lockscreen--offline-coach .lockscreen__coach-error p { font-size: 16px; line-height: 1.4; }
+.lockscreen--offline-coach .coach-login-wrap .pinpad p,
+.lockscreen--offline-coach .pinpad .pin-error:not(:empty),
+.lockscreen--offline-coach .lockscreen__offline-notice {
+  padding: 6px 10px; border-radius: 8px; background: var(--navy); text-align: center;
+}
+.lockscreen--offline-coach .lockscreen__offline-notice { max-width: 340px; margin-inline: auto; }
+.lockscreen--offline-coach .pinpad .pin-key--quiet {
+  background: var(--navy); border-color: rgba(255, 255, 255, 0.55); color: #fff; font-weight: 600;
+}
+.lockscreen--offline-coach .pinpad .pin-key--quiet:active { background: rgba(8, 40, 80, 0.65); }
+.lockscreen .coach-login h2 { color: #13263b; }

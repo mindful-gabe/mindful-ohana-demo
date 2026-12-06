@@ -1,0 +1,27 @@
+.mima-admin-search { position: relative; flex: 1 1 240px; max-width: 440px; min-width: 0; }
+.mima-admin-search-controls { display: flex; gap: 6px; }
+.mima-admin-search input { width: 100%; min-width: 0; }
+.mima-admin-search .mima-admin-search-jump { flex-shrink: 0; }
+.mima-admin-search .mima-admin-search-jump[aria-pressed="true"] { background: #dcebf7; }
+.mima-admin-search-results {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 4;
+  max-height: min(48vh, 420px);
+  overflow: auto;
+  color: #182e40;
+  box-shadow: 0 8px 18px #182e402e;
+  padding: 6px;
+}
+.mima-admin-search-results ul { margin: 0; padding: 0; list-style: none; }
+.mima-admin-search-results li + li, .mima-admin-search-results ul + ul { border-top: 1px solid #d9e5ee; }
+.mima-admin-search-results li button { width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: center; gap: 10px; border: 0; }
+.mima-admin-search-results p { padding-inline: 8px; }
+
+@media (max-width: 600px) {
+  .mima-admin-search { flex-basis: 100%; max-width: none; order: 1; padding-bottom: 8px; }
+}
+
+.mima-admin-search-results strong { overflow-wrap: anywhere; }

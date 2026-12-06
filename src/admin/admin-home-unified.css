@@ -1,0 +1,236 @@
+.mima-admin-unified {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+.mima-admin-unified-subhead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.mima-admin-unified-subhead h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #16283e;
+}
+
+.mima-admin-unified-subhead small {
+  color: #40566b;
+  font-size: 0.88rem;
+}
+
+/* Needs attention today (up to 6 cards) */
+.mima-admin-attention-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mima-admin .mima-admin-attention-card {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  width: 100%;
+  min-width: 0;
+  min-height: 76px;
+  padding: 12px 14px;
+  border: 1px solid #a9bfd2;
+  border-radius: 12px;
+  background: white;
+  color: #16283e;
+  text-align: left;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.mima-admin .mima-admin-attention-card:hover {
+  background: #f5faff;
+  border-color: #17659d;
+}
+
+.mima-admin .mima-admin-attention-card--alert {
+  border-color: #d97706;
+  background: #fffdf7;
+}
+
+.mima-admin-attention-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mima-admin-attention-label {
+  font-weight: 800;
+  font-size: 0.98rem;
+  overflow-wrap: anywhere;
+}
+
+.mima-admin-attention-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.88rem;
+  background: #e6eff7;
+  color: #16283e;
+}
+
+.mima-admin-attention-count--alert {
+  background: #b45309;
+  color: white;
+}
+
+.mima-admin-attention-sub {
+  font-size: 0.84rem;
+  color: #40566b;
+  overflow-wrap: anywhere;
+}
+
+/* Today at a glance */
+.mima-admin-glance-panel {
+  border: 1px solid #bacbd9;
+  border-radius: 14px;
+  background: white;
+  padding: 14px 16px;
+}
+
+.mima-admin-glance-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 10px;
+}
+
+.mima-admin .mima-admin-glance-class {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  width: 100%;
+  min-width: 0;
+  min-height: 74px;
+  padding: 10px 12px;
+  border: 1px solid #c5d6e4;
+  border-radius: 10px;
+  background: #f8fbfe;
+  color: #16283e;
+  text-align: left;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.mima-admin .mima-admin-glance-class:hover {
+  background: #edf6fd;
+  border-color: #17659d;
+}
+
+.mima-admin-glance-class strong {
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+
+.mima-admin-glance-counts {
+  font-size: 0.86rem;
+  color: #2b4257;
+}
+
+.mima-admin-glance-present {
+  font-size: 0.82rem;
+  color: #40566b;
+}
+
+/* Pay & hours tile emphasis + gate bar */
+.mima-admin .mima-admin-home-tile--pin {
+  border-color: #8aa3ba;
+  background: #f8fbfe;
+}
+
+.mima-admin-pin-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: #e1edf7;
+  color: #154b7e;
+}
+
+.mima-admin-pay-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border: 1px solid #bacbd9;
+  border-radius: 10px;
+  background: #f4f9fd;
+}
+
+.mima-admin-pay-note {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #16283e;
+}
+
+/* Direct Office screen wrapper */
+.mima-admin-office-direct {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.mima-admin-office-direct-head {
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.mima-admin-office-direct-title {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-width: 0;
+}
+
+.mima-admin-office-direct-title h2 {
+  margin: 0;
+}
+
+.mima-admin-office-direct-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mima-admin-office-direct-actions button {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+@media (max-width: 900px) {
+  .mima-admin-attention-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .mima-admin-attention-grid {
+    grid-template-columns: 1fr;
+  }
+}

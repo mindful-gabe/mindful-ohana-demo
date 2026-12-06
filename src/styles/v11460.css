@@ -1,0 +1,26 @@
+/* v1.14.60 (Gabe 23 Nov 2026, CALAHR): student details window + close button. Loaded last. */
+/* A bit more of the dimmed roster shows around the window (was 18-36px, 20/28px in iPad landscape). */
+.cv-wrap { padding: clamp(40px, 5.5vw, 56px) clamp(40px, 6vw, 64px); }
+@media (orientation: landscape) and (min-width: 1001px) { .cv-wrap { padding: 44px 64px; } }
+@media (max-width: 720px) { .cv-wrap { padding: 6px; } }
+/* Header: logo | heading | class + date | Close (top right). */
+.cv__head { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+@media (max-width: 720px) { .cv__head { grid-template-columns: minmax(0, 1fr) auto auto; } }
+.cv__close {
+  min-width: 48px; height: 48px; padding: 0 14px; border: 0; border-radius: 12px; background: #c62828; color: #fff;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-weight: 800; font-size: 15px; cursor: pointer;
+}
+.cv__close:active { background: #9f1d1d; }
+.cv__close:focus-visible { outline: 3px solid #ffd731; outline-offset: 2px; }
+.cv__close svg { stroke: #fff; }
+@media (max-width: 720px) { .cv__close-text { display: none; } .cv__close { width: 48px; padding: 0; } }
+/* Purchase sits above the attendance history. */
+.sv2__purchase { display: flex; margin: 6px 0 10px; }
+.sv-action--purchase { min-height: 48px; padding: 0 28px; font-weight: 800; }
+/* Mark attendance completed: subdued in Student Mode (a coach can still use it). */
+.btn-complete--quiet, .btn-complete--quiet.btn-brand { background: #c9ced6 !important; color: #5b6472 !important; box-shadow: none !important; border-color: transparent !important; }
+/* v1.14.61: Clock-in quick buttons (a 3-hour range): 44px targets, wrap on phones; the 5-minute list stays below. */
+.clock-quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 10px; }
+.clock-quick .chip { min-height: 44px; min-width: 64px; padding: 0 14px; font-weight: 700; }
+.clock-picker select { min-height: 44px; font-size: 16px; }
+.clock-quick .chip.chip--on { background: #16283e; color: #fff; border-color: #16283e; }

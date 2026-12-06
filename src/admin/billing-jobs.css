@@ -1,0 +1,264 @@
+.mima-bj-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #d5e2ee;
+  padding-bottom: 10px;
+}
+
+.mima-bj-tab {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid #b7cde0;
+  border-radius: 10px;
+  background: #f5f9fd;
+  color: #12344d;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mima-bj-tab[aria-selected='true'] {
+  background: #145374;
+  border-color: #145374;
+  color: #ffffff;
+}
+
+.mima-bj-banner {
+  background: #eef6ff;
+  border: 1px solid #b3d4f0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  color: #12344d;
+  font-size: 0.94rem;
+}
+
+.mima-bj-warning {
+  background: #fff6e5;
+  border: 1px solid #e0a838;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 10px 0;
+  color: #6b4200;
+  font-weight: 600;
+}
+
+.mima-bj-error {
+  background: #fdeeee;
+  border: 1px solid #e09696;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 10px 0;
+  color: #7d1a1a;
+}
+
+.mima-bj-success {
+  background: #ebf9f0;
+  border: 1px solid #8fd1a8;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 10px 0;
+  color: #14532d;
+}
+
+.mima-bj-form {
+  display: grid;
+  gap: 14px;
+}
+
+.mima-bj-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.mima-bj-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mima-bj-field input[type='text'],
+.mima-bj-field input[type='search'],
+.mima-bj-field input[type='number'],
+.mima-bj-field input[type='date'],
+.mima-bj-field input[type='password'],
+.mima-bj-field select,
+.mima-bj-field textarea {
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid #b7cde0;
+  border-radius: 8px;
+  font: inherit;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.mima-bj-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.mima-bj-counter {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #355269;
+}
+
+.mima-bj-counter--over {
+  color: #b42318;
+}
+
+.mima-bj-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.mima-bj-type-group,
+.mima-bj-filters,
+.mima-bj-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mima-bj-pill {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #b7cde0;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #12344d;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.mima-bj-pill[aria-pressed='true'] {
+  background: #145374;
+  border-color: #145374;
+  color: #ffffff;
+}
+
+.mima-bj-review {
+  background: #f6fafd;
+  border: 1px solid #b7cde0;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.mima-bj-review strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.02rem;
+}
+
+.mima-bj-approve-box {
+  background: #f9fbfe;
+  border: 1px solid #8eb5d6;
+  border-radius: 10px;
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.mima-bj-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid #b7cde0;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #12344d;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mima-bj-btn--primary {
+  background: #145374;
+  border-color: #145374;
+  color: #ffffff;
+}
+
+.mima-bj-btn--danger {
+  border-color: #d97a7a;
+  color: #8b1e1e;
+}
+
+.mima-bj-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.mima-bj-job-list {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.mima-bj-job-card {
+  display: grid;
+  gap: 8px;
+}
+
+.mima-bj-job-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.mima-bj-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mima-bj-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  background: #e6eff7;
+  color: #12344d;
+}
+
+.mima-bj-status--done {
+  background: #ddf6e5;
+  color: #14532d;
+}
+
+.mima-bj-status--needs_person,
+.mima-bj-status--failed {
+  background: #fde8e8;
+  color: #8b1e1e;
+}
+
+.mima-bj-status--queued,
+.mima-bj-status--in_progress {
+  background: #e4f1fe;
+  color: #0b4a78;
+}
+
+.mima-bj-log {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-size: 0.88rem;
+  color: #355269;
+}
+
+.mima-bj-matches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}

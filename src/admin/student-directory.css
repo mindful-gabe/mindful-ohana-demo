@@ -1,0 +1,49 @@
+.mima-admin-student-directory {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.mima-admin-student-card {
+  padding: 14px;
+  overflow-wrap: anywhere;
+}
+
+.mima-admin-student-card dl {
+  display: grid;
+  grid-template-columns: minmax(108px, 35%) minmax(0, 1fr);
+  align-items: start;
+  gap: 8px 12px;
+  margin-bottom: 0;
+}
+
+.mima-admin-student-card dt { font-weight: 600; }
+.mima-admin-student-card dd, .mima-admin-student-card ul { margin: 0; }
+.mima-admin-student-card ul { padding-inline-start: 1.2em; }
+
+.mima-admin-student-card .mima-admin-student-classes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  list-style: none;
+  padding: 0;
+}
+
+.mima-admin-student-card details { margin-top: 14px; }
+.mima-admin-student-card .mima-admin-student-dates { margin-top: 12px; list-style: none; padding: 0; }
+.mima-admin-student-dates > li + li { margin-top: 12px; }
+
+.mima-admin-student-person { margin-bottom: 10px; }
+.mima-admin-student-person .person-line__name h3 { margin: 0; font-size: 1.05rem; }
+.mima-admin-student-person .mima-admin-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 0;
+}
+.mima-admin-student-person .person-line__since {
+  font-size: 0.875rem;
+  line-height: 1.3;
+  color: #526477;
+}
