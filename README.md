@@ -4,6 +4,30 @@ This is a **sanitized public snapshot** of the software that runs [Mindful Marti
 
 The production repository is **private**. This repo has a fresh git history, and every person, phone number, email, Airtable ID, URL and key in it is fictional or a placeholder. It runs fully offline in demo mode.
 
+## Screenshots (demo mode, fake data)
+
+Captured from this repo running locally in demo mode. Every name, number and figure is fictional.
+
+![iPad attendance app in Coach Mode: class tabs, attendance cards with belts and attendance percentages](docs/screenshots/01-ipad-roster.png)
+
+*iPad attendance app (Coach Mode): today's class roster with belts, tenure and attendance rates.*
+
+![Admin class availability: capacity, enrolled, spots left and per-student attendance](docs/screenshots/02-admin-classes.png)
+
+*Admin, Classes: capacity, enrollment and 60-day attendance for each class.*
+
+![Admin billing overview: active memberships, enrolled students and recorded monthly rates](docs/screenshots/03-admin-billing-overview.png)
+
+*Admin, Billing overview: active memberships against enrolled students (demo figures).*
+
+![Mindful Ohana family home on a phone: two children with belt progress and the week's classes](docs/screenshots/04-family-home-phone.png)
+
+*Mindful Ohana family app on a phone: a fictional family's children, belts and upcoming classes.*
+
+![Mindful Ohana belt progress and promotion journey for one child](docs/screenshots/05-family-belt-journey-phone.png)
+
+*Mindful Ohana: one child's belt progress and promotion journey.*
+
 ## What is in here
 
 | App | What it does | Entry |
