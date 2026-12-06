@@ -28,6 +28,10 @@ Captured from this repo running locally in demo mode. Every name, number and fig
 
 *Mindful Ohana: one child's belt progress and promotion journey.*
 
+![Mindful Ohana on a phone: family home next to a child's belt progress, side by side](docs/screenshots/06-family-phone-pair.png)
+
+*Mindful Ohana on a phone, side by side: family home and belt progress (fictional family).*
+
 ## What is in here
 
 | App | What it does | Entry |
