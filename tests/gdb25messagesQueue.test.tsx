@@ -300,41 +300,48 @@ describe('2. Lost & Found: one card, classes x day, guardians deduped', () => {
   });
 
   it('the card: the confirm closes when a class or the day changes, and "Yes" is off while the list reloads', async () => {
-    const review = signIn();
-    render(h(LeftBehindReviewCard, {}), host);
-    await flush();
-    const sendBtn = () => [...host.querySelectorAll('[data-testid="review-left-behind"] button')].find((b) => /^Send to \d/.test(b.textContent ?? '')) as HTMLButtonElement;
-    const yes = () => host.querySelector('[role="alertdialog"] .msg-btn--primary') as HTMLButtonElement | null;
-    // open the confirm, then untick 3 PM: the confirm is gone
-    await act(async () => sendBtn().click());
-    await flush();
-    expect(yes()).toBeTruthy();
-    await act(async () => ([...host.querySelectorAll('[role="checkbox"]')][0] as HTMLButtonElement).click());
-    expect(host.querySelector('[role="alertdialog"]')).toBeNull();
-    await flush();
-    // open it again, then change the day: gone again
-    await act(async () => sendBtn().click());
-    await flush();
-    const day = host.querySelector('input[type="date"]') as HTMLInputElement;
-    await act(async () => { day.value = '2026-11-29'; day.dispatchEvent(new Event('input', { bubbles: true })); });
-    expect(host.querySelector('[role="alertdialog"]')).toBeNull();
-    await act(async () => { day.value = D; day.dispatchEvent(new Event('input', { bubbles: true })); });
-    await flush();
-    // a slow reload while the confirm is open: Yes is off and tapping it sends nothing
-    const gate = deferGuardians();
-    await act(async () => sendBtn().click()); // opening the confirm reloads the list (fresh attendance)
-    await flush(2);
-    expect(yes()!.disabled).toBe(true);
-    expect(yes()!.textContent).toBe('Updating the list…');
-    await act(async () => yes()!.click());
-    expect(review).not.toHaveBeenCalled();
-    gate.open();
-    await flush();
-    expect(yes()!.disabled).toBe(false);
-    await act(async () => yes()!.click());
-    await flush();
-    expect(review).toHaveBeenCalledTimes(2); // the 4 + 5 PM families: Leah (Lani at 4, Kai at 5) and Joy (Ana at 5)
-    expect(review.mock.calls.map(([b]) => b.to)).toEqual(['+18085550181', '+18085550189']);
+    vi.useFakeTimers({ toFake: ['Date'] });
+    try {
+      vi.setSystemTime(new Date('2026-11-30T20:00:00Z')); // 10 AM HST
+      elevation.value = { ...elevation.value!, expiresAt: Date.now() + 600_000 };
+      const review = signIn();
+      render(h(LeftBehindReviewCard, {}), host);
+      await flush();
+      const sendBtn = () => [...host.querySelectorAll('[data-testid="review-left-behind"] button')].find((b) => /^Send to \d/.test(b.textContent ?? '')) as HTMLButtonElement;
+      const yes = () => host.querySelector('[role="alertdialog"] .msg-btn--primary') as HTMLButtonElement | null;
+      // open the confirm, then untick 3 PM: the confirm is gone
+      await act(async () => sendBtn().click());
+      await flush();
+      expect(yes()).toBeTruthy();
+      await act(async () => ([...host.querySelectorAll('[role="checkbox"]')][0] as HTMLButtonElement).click());
+      expect(host.querySelector('[role="alertdialog"]')).toBeNull();
+      await flush();
+      // open it again, then change the day: gone again
+      await act(async () => sendBtn().click());
+      await flush();
+      const day = host.querySelector('input[type="date"]') as HTMLInputElement;
+      await act(async () => { day.value = '2026-11-29'; day.dispatchEvent(new Event('input', { bubbles: true })); });
+      expect(host.querySelector('[role="alertdialog"]')).toBeNull();
+      await act(async () => { day.value = D; day.dispatchEvent(new Event('input', { bubbles: true })); });
+      await flush();
+      // a slow reload while the confirm is open: Yes is off and tapping it sends nothing
+      const gate = deferGuardians();
+      await act(async () => sendBtn().click()); // opening the confirm reloads the list (fresh attendance)
+      await flush(2);
+      expect(yes()!.disabled).toBe(true);
+      expect(yes()!.textContent).toBe('Updating the list…');
+      await act(async () => yes()!.click());
+      expect(review).not.toHaveBeenCalled();
+      gate.open();
+      await flush();
+      expect(yes()!.disabled).toBe(false);
+      await act(async () => yes()!.click());
+      await flush();
+      expect(review).toHaveBeenCalledTimes(2); // the 4 + 5 PM families: Leah (Lani at 4, Kai at 5) and Joy (Ana at 5)
+      expect(review.mock.calls.map(([b]) => b.to)).toEqual(['+18085550181', '+18085550189']);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   // ---- review fix 2: the toast wording ----
