@@ -10,6 +10,7 @@ const url = new URL(origin);
 const today = '2026-11-19';
 const prior = '2026-11-17';
 const names = [sampleStudent, 'Sample Kid Bravo', 'Sample Kid Cedar', 'Sample Kid Delta', 'Sample Kid Echo', 'Sample Kid Fern', 'Sample Kid Grove', 'Trial Kid Zulu'];
+const details = ['Regular', 'Regular', 'Regular', 'Regular', 'Regular', 'Make Up', 'Regular', 'Trial'];
 const studentId = (index) => `recDemoKid${String(index).padStart(7, '0')}`;
 const guardianId = 'recDemoGuardian01';
 const classes = [
@@ -26,7 +27,7 @@ const fixture = {
       [F.date]: cls.date, [F.classLink]: [cls.id], [F.className]: [cls.name],
       [F.student]: [studentId(index)], [F.studentName]: [name],
       [F.present]: index < 4, [F.absent]: index === 4,
-      [F.detail]: index === names.length - 1 ? 'Trial' : 'Regular', [F.rank]: ['White Belt, 1 Stripe'],
+      [F.detail]: details[index], [F.rank]: ['White Belt, 1 Stripe'],
       [F.photo]: index === 0 ? [{ id: 'attDemoPortrait01', url: new URL(portrait, origin).href }] : [],
     },
   }))),
@@ -56,6 +57,10 @@ await startHarness({
   fixture,
   now: () => Date.parse(rosterTime) + Date.now() - startedAt,
   env: {
+    // Exercise the shared-iPad flow where entering Coach Mode requires a second PIN.
+    MIMA_SIGNIN_COACH_MODE: '0',
+    // Suppress the Clock in dialog during interaction test sign-in.
+    MIMA_PAYROLL_CLOCK: '0',
     // The Admin routes use the same synthetic session key in admin-fixture.mjs.
     SESSION_SECRET: 'r'.repeat(48),
     MIMA_STUDIO_PIN_HASH: hashPin('4719'),

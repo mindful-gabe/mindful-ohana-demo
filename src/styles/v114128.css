@@ -7,6 +7,13 @@
   .card-rates, .card__row .card-rates { font-size: 16px; }
   .footer .legend { font-size: 14px; gap: 14px; }
   .footer__version, .footer__env, .footer .testmode { font-size: 14px; }
+  .footer:has(.testmode) {
+    height: auto;
+    min-height: calc(var(--footer-h) + env(safe-area-inset-bottom));
+    flex-wrap: wrap;
+    padding-block: 4px calc(4px + env(safe-area-inset-bottom));
+  }
+  .footer:has(.testmode) .footer__start { flex-basis: auto; }
   .footer .complete-bar .btn-complete--big { height: 36px; font-size: 16px; padding: 0 18px; }
   .footer .lf-btn { height: 36px; font-size: 15px; }
   /* v1.14.136 (CALAHR 1.14.128 item 5: tenure and stats still ~9-10px in Coach Mode on the iPad): the Coach Mode tenure chip, the

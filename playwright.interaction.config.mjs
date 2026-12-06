@@ -2,11 +2,10 @@ import { existsSync } from 'node:fs';
 import { chromium, defineConfig } from '@playwright/test';
 import { origin } from './tests/interaction/fixture.mjs';
 
-// When the Playwright-bundled browser for this version isn't downloaded, use one that is: the system Chromium, or the
-// pre-installed /opt/pw-browsers/chromium in cloud sessions (without this every test fails with "Executable doesn't exist").
-const fallbacks = ['/usr/bin/chromium', '/opt/pw-browsers/chromium'];
+// Use full Chromium so `playwright install chromium --no-shell` is sufficient.
+const chromiumPaths = [chromium.executablePath(), '/usr/bin/chromium', '/opt/pw-browsers/chromium'];
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE ??
-  (existsSync(chromium.executablePath()) ? undefined : fallbacks.find((p) => existsSync(p)));
+  chromiumPaths.find((path) => existsSync(path));
 
 export default defineConfig({
   testDir: './tests/interaction',

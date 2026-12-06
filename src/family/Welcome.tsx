@@ -91,7 +91,7 @@ export function Welcome({ onDone }: { onDone: () => void }) {
           <h1>How we'll reach you</h1>
           <ul class="f-consent__list">
             <li><Icon name={m.via === 'email' ? 'mail' : 'phone'} /> <span>You signed in with {m.via === 'email' ? 'your email' : m.via === 'google' ? 'Google' : 'your phone'}. Next time, use the same way (or any other the studio has on file).</span></li>
-            <li><Icon name="question" /> <span>Replies come from the studio, signed by the coach who checked them. Answers usually come {st?.replyPromise}.</span></li>
+            <li><Icon name="question" /> <span>Replies come from the studio, signed by the coach who checked them.{st?.replyPromise && ` You'll hear back, ${st.replyPromise}.`}</span></li>
             <li><Icon name="sparkle" /> <span>On an iPad or iPhone: tap Share, then “Add to Home Screen” to open the app like any other.</span></li>
           </ul>
           <button class="f-btn f-btn--primary" disabled={busy} onClick={() => next()}>{kidsOn ? 'Next' : 'Go to my family'}</button>

@@ -79,7 +79,7 @@ npm run dev            # iPad attendance app + Admin at http://localhost:5173/
 ```
 
 - Pick a coach (for example **Gabe**) and enter the demo passcode **`1111`**. Tap **Continue without clocking in** if the clock-in screen shows. Make the window about 1366 × 1024 for an iPad-like layout.
-- Tap **Student Mode** to switch to **Coach Mode**, then open **Coach tools → Admin** for the Admin screens, or **Coach tools → My hours** for the contractor screens.
+- The roster opens in **Student Mode**. Tap **Student Mode**, pick **Gabe** again and enter `1111` to switch to **Coach Mode**. Then open the **☰ Coach tools** menu: **Admin** for the Admin screens, **Admin settings** for the office view (Admin PIN is also `1111`), or **My hours** for the contractor screens.
 - Fictional second studio: `VITE_STUDIO=sample-dojo npm run dev`.
 
 Mindful Ohana (the family app) runs with a small local server and fixture families:
@@ -88,16 +88,20 @@ Mindful Ohana (the family app) runs with a small local server and fixture famili
 npm run build && npm run dev:family   # http://127.0.0.1:5199/family
 ```
 
-Choose **Text me a code**, enter the fictional number `808-555-0142`, and use the demo code `246810`.
+Choose **Text me a code**, enter the fictional number `808-555-0142`, and use the demo code `246810`. A short first-visit welcome follows (tap **Sounds good**, **Yes, that's us**, **Next**, then **Maybe later** for kid accounts) before the family home. The demo server rate-limits code requests like production does, so if you sign in many times and get "too many requests", restart `npm run dev:family`.
 
 Other commands:
 
 ```bash
-npm test                 # Vitest (about 3,766 tests)
+npm test                 # Vitest (about 3,767 tests)
 npm run typecheck
 npm run build && npm run preview   # production-style build of the demo, http://localhost:4173/
-npm run test:interaction           # Playwright suite against a loopback fake Airtable (needs `npx playwright install chromium`)
+npx playwright install chromium   # once, for the Playwright suite
+npm run test:interaction           # Playwright suite (3 device sizes) against a loopback fake Airtable (see note below)
 ```
+
+> **Note on the Playwright suite.** `npm test` (Vitest, about 3,767 tests) is the maintained gate and passes. The Playwright interaction suite in `tests/interaction/` runs against a fake Airtable on loopback and is kept for reference, but in this snapshot it trails the current UI: a number of scenarios still expect older screens and fail. It never calls a real service.
+
 
 Copy `.env.example` to `.env.local` only to change demo settings. Every value in it is a placeholder.
 

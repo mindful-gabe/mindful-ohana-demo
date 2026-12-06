@@ -8,7 +8,6 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { ComponentChildren, JSX } from 'preact';
 import { useFocusTrap } from '../lib/focusTrap';
 import { requirePersonalCoach } from '../state/personal';
-import { BellIcon } from './icons';
 import { STUDIO_TZ, todayInStudioTz } from '../domain/dates';
 import { coachModeOn, enterCoachMode } from '../state/rosterMode';
 import { rowById, showToast } from '../state/store';
@@ -73,7 +72,6 @@ import { dayWord } from '../domain/absenceTexts';
 import { ClassEvaluationStep } from './ClassEvaluation';
 import { ActionItemDetailSheet, ActionItemsLaterSections, ActionItemsToday, InboxThreadOverlay, UndoCloseBar } from './ActionItems';
 import { actionItems, actionItemsOn, loadActionItems, messagesFilter, messagesList } from '../state/actionItems';
-import { openItemsBadge } from '../state/openItems';
 import { claimsToConfirm, classesToEvaluate, taughtClassIds } from '../state/evaluationStatus';
 
 /** v1.9.0: also used by Office (Today › Texts waiting for a coach). */
@@ -417,29 +415,6 @@ function ReviewerBar() {
         Done reviewing
       </button>
     </div>
-  );
-}
-
-export function MessagesBell() {
-  // v1.14.67: one number = texts waiting for review + Action items / Admin Inbox threads in Today that are
-  // Critical, High or overdue (loaded in the background: ActionItemsBadgeLoader in App.tsx)
-  // v1.14.80 (CALAHR item 1): the one open-items count (src/state/openItems.ts), same as the Notifications bell and the menus
-  const n = openItemsBadge.value;
-  return (
-    <button
-      type="button"
-      class={`msg-bell ${n ? 'msg-bell--badge' : ''}`}
-      onClick={() => void openMessages()}
-      aria-label={n ? `Messages, ${n} proposed text${n === 1 ? '' : 's'} to review` : 'Messages'}
-      title="Messages"
-    >
-      <BellIcon size={20} />
-      {n > 0 && (
-        <span class="msg-bell__count" aria-hidden="true">
-          {n}
-        </span>
-      )}
-    </button>
   );
 }
 

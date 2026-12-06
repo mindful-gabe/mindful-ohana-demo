@@ -18,7 +18,6 @@ import { notificationsOpen, personalNotifications } from '../src/state/notificat
 import { openItems, openItemsBadge } from '../src/state/openItems';
 import { NotificationsBell, NotificationsPanel } from '../src/ui/Notifications';
 import { AdminHubTile, adminHubCount, hubItems } from '../src/ui/AdminHub';
-import { MessagesBell } from '../src/ui/Messages';
 import { todayInStudioTz } from '../src/domain/dates';
 
 const draft = (id: string, over: Partial<ProposedMessage> = {}): ProposedMessage => ({ id, kind: 'parent-note', rowId: '', studentName: 'Sample', classLabel: '', date: '2026-11-27',
@@ -38,8 +37,8 @@ afterEach(async () => {
   vi.restoreAllMocks();
 });
 
-async function fixture() {
-  officeStatus.value = { enabled: true, adminHub: true, actionItems: true, retention: true, clockV2: true, promotions: false } as never;
+async function fixture(clockV2 = true) {
+  officeStatus.value = { enabled: true, adminHub: true, actionItems: true, retention: true, clockV2, promotions: false } as never;
   elevation.value = { token: 'coach-fixture', role: 'coach', gymId: 'mima', expiresAt: Date.now() + 600_000 };
   startCoachSession();
   messages.value = [draft('m1'), draft('m2'), draft('m3', { status: 'approved' }), draft('m4', { status: 'sent' })]; // 3 open texts
@@ -52,8 +51,8 @@ async function fixture() {
 }
 
 describe('one open-items count (CALAHR item 1)', () => {
-  it('first load: no number anywhere until every source is in; then bell, bell panel, Coach menu and Admin agree', async () => {
-    await fixture();
+  it.each([true, false])('the bell, panel, Coach menu and Admin agree after loading (Clock V2: %s)', async (clockV2) => {
+    await fixture(clockV2);
     // Check-ins not loaded yet: not ready, so no surface shows a number (no 66 -> 86 jump)
     expect(openItems.value.ready).toBe(false);
     expect(openItemsBadge.value).toBe(0);
@@ -67,11 +66,14 @@ describe('one open-items count (CALAHR item 1)', () => {
     expect(checkins).toBeGreaterThan(0);
     const total = 3 + 2 + checkins + 1;
     expect(openItems.value).toMatchObject({ ready: true, total });
-    // 1. bell badge
-    expect((await draw(h(NotificationsBell, {}))).querySelector('.msg-bell__count')!.textContent).toBe(String(total));
-    expect((await draw(h(MessagesBell, {}))).querySelector('.msg-bell__count')!.textContent).toContain(String(total)); // the Messages bell (clock v2 off) too
-    // 2. bell panel heading = the same number = the sum of the rows it shows
-    notificationsOpen.value = true;
+    // Open the panel with the same button that shows the badge.
+    vi.spyOn(api, 'getNotifications').mockResolvedValue({ items: personalNotifications.value });
+    const bell = await draw(h(NotificationsBell, {}));
+    expect(bell.querySelector('.msg-bell__count')!.textContent).toBe(String(total));
+    await act(async () => {
+      bell.querySelector<HTMLButtonElement>('.msg-bell')!.click();
+      await vi.waitFor(() => expect(notificationsOpen.value).toBe(true));
+    });
     const panel = await draw(h(NotificationsPanel, {}));
     expect(panel.querySelector('[data-testid=bell-heading]')!.textContent).toBe(`Open items (${total})`); // v1.14.89: was 'Notifications (N)'
     const rowSum = [...panel.querySelectorAll('[data-testid=bell-rows] [data-count]')].reduce((n, b) => n + Number(b.getAttribute('data-count')), 0);

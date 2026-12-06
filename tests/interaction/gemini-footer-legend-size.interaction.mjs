@@ -8,7 +8,7 @@ test('footer legend size', async ({ page, roster }, info) => {
     await expect(legend).toBeHidden();
   } else {
     await expect(legend).toBeVisible();
-    await expect(legend).toHaveCSS('font-size', '13px');
+    await expect(legend).toHaveCSS('font-size', '14px');
     await expect(legend.locator('i').first()).toHaveCSS('width', '15px');
     await expect(legend.locator('i').first()).toHaveCSS('height', '15px');
   }

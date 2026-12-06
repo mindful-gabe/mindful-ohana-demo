@@ -2,17 +2,15 @@ import { clockV2On } from '../state/payrollClock';
 import { activateNotification, badgeText, notificationAction, notificationDetail, notificationError, notificationsOpen, openNotifications, refreshNotifications } from '../state/notifications';
 import { openGroupCount, openItems, openItemsBadge, openItemsEquation } from '../state/openItems';
 import { loadRetention, retentionOpen } from '../state/retention';
-import { MessagesBell } from './Messages';
 import { BellIcon } from './icons';
 export function NotificationsBell() {
-  if (!clockV2On()) return <MessagesBell />;
   const n = openItemsBadge.value; // v1.14.80 (CALAHR item 1): the one open-items count
   return <button type="button" class={`msg-bell ${n ? 'msg-bell--badge' : ''}`} title={n ? `Open items: ${openItemsEquation()}` : 'Notifications'} aria-label={n ? `Notifications, ${n} open items: ${openItemsEquation()}` : 'Notifications'} onClick={() => void openNotifications()}>
     <BellIcon size={20} />{n > 0 && <span class="msg-bell__count" aria-hidden="true">{badgeText(n)}</span>}
   </button>;
 }
 export function NotificationsPanel() {
-  if (!clockV2On() || !notificationsOpen.value) return null;
+  if (!notificationsOpen.value) return null;
   const detail = notificationDetail.value;
   const close = () => { notificationsOpen.value = false; notificationDetail.value = null; };
   return <div class="modal-wrap scrim--dim" style={{ zIndex: 91 }} onClick={close}>
@@ -29,7 +27,7 @@ export function NotificationsPanel() {
         {/* v1.14.80 (CALAHR items 1 + 2): the heading is the one open-items total, and it equals the sum of the rows below: every
             source has its own row with its own number (texts, Action items, Check-ins, then each coach notification). */}
         <OpenItemsRows />
-        <button class="msg-btn msg-btn--ghost" onClick={() => void refreshNotifications()}>Refresh</button>
+        {clockV2On() && <button class="msg-btn msg-btn--ghost" onClick={() => void refreshNotifications()}>Refresh</button>}
       </>}
       <button class="msg-btn msg-btn--ghost" onClick={close}>Close</button>
     </div>
@@ -39,7 +37,7 @@ export function NotificationsPanel() {
 /** v1.14.80 (CALAHR items 1 + 2): one row per open-items source; the row numbers add up to the heading and the badge. */
 export function OpenItemsRows() {
   const o = openItems.value;
-  if (!o.ready) return <p data-testid="bell-counting">Counting…</p>;
+  if (!o.ready || o.stale) return <p data-testid="bell-counting">Counting…</p>;
   const go = (key: string) => async () => {
     notificationsOpen.value = false;
     if (key === 'checkins') { retentionOpen.value = true; void loadRetention(); return; }

@@ -18,7 +18,7 @@ import {
   reviewItem,
   updateDraft,
 } from '../state/inbox';
-import { BellIcon, CloseIcon } from './icons';
+import { ClipboardIcon, CloseIcon } from './icons';
 import { v15 } from '../config/v15';
 import { showToast } from '../state/store';
 
@@ -30,10 +30,10 @@ export function InboxBell() {
       type="button"
       class={`staffbar__inbox ${open ? 'staffbar__inbox--open' : ''} ${count ? 'staffbar__inbox--badge' : ''}`}
       onClick={() => (inboxOpen.value = !open)}
-      aria-label={count ? `Notifications, ${count} message${count === 1 ? '' : 's'} ready for review` : 'Notifications'}
-      title="Notifications"
+      aria-label={count ? `Draft approvals, ${count} waiting` : 'Draft approvals'}
+      title="Draft approvals"
     >
-      <BellIcon size={15} />
+      <ClipboardIcon size={15} />
       {count > 0 && (
         <span class="staffbar__inbox-count" aria-hidden="true">
           {count}
@@ -49,10 +49,10 @@ export function InboxPanel() {
   return (
     <>
       <div class="scrim" onClick={() => (inboxOpen.value = false)} />
-      <div class="inbox-panel" role="dialog" aria-label="Notifications">
+      <div class="inbox-panel" role="dialog" aria-label="Draft approvals">
         <div class="inbox-panel__head">
-          <h2>Notifications</h2>
-          <button class="icon-btn" onClick={() => (inboxOpen.value = false)} aria-label="Close notifications">
+          <h2>Draft approvals</h2>
+          <button class="icon-btn" onClick={() => (inboxOpen.value = false)} aria-label="Close draft approvals">
             <CloseIcon size={14} />
           </button>
         </div>
@@ -60,7 +60,7 @@ export function InboxPanel() {
           Approval queue · {pendingApprovals(items).length} waiting. Drafts only: Approve never sends a text in TEST mode.
         </p>
         {items.length === 0 ? (
-          <p class="inbox-panel__empty">No notifications yet.</p>
+          <p class="inbox-panel__empty">No drafts here yet. The roster bell lists all open items.</p>
         ) : (
           <ul class="inbox-list">
             {items.map((it) => (

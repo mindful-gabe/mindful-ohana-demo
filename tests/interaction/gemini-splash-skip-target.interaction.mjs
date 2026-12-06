@@ -3,6 +3,8 @@ import { test } from './support.mjs';
 
 test('splash skip target', async ({ page, roster }, info) => {
   const capture = () => page.screenshot({ path: info.outputPath('splash-skip-target.png'), scale: 'css', caret: 'hide' });
+  // The roster fixture has already played the intro in this tab.
+  await page.evaluate(() => sessionStorage.removeItem('mima.introPlayed'));
   await page.reload({ waitUntil: 'domcontentloaded' });
   const skip = page.getByRole('button', { name: 'Tap to skip' });
   await expect(skip).toBeVisible();

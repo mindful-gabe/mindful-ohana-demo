@@ -8,8 +8,9 @@ test('roster stable tenure', async ({ page, roster }, info) => {
     const response = await route.fetch({ headers: { ...route.request().headers(), 'x-test-ip': '198.51.100.248' }, maxRedirects: 0 });
     if (!response.ok()) return route.fulfill({ response });
     const body = await response.json();
-    const staff = body.rows.find(({ studentName }) => /Milo Hartwell$/i.test(studentName));
-    if (staff) Object.assign(staff, { studentName: 'Coach Milo Hartwell', startedOn: start });
+    const staff = body.rows.find(({ studentName }) => studentName === 'Sample Kid Grove');
+    expect(staff).toBeDefined();
+    Object.assign(staff, { studentName: 'Coach Milo Hartwell', role: 'coach', startedOn: start });
     await route.fulfill({ json: body });
   });
   const tenure = page.locator('.card').filter({ has: page.getByText('Milo Hartwell', { exact: true }) }).locator('.card__tenure');

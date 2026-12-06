@@ -25,6 +25,10 @@ export const test = base.extend({
         return route.abort('blockedbyclient');
       }
       if (method === 'POST' && url.pathname === '/api/beacon') return route.fulfill({ status: 204 });
+      if (method === 'POST' && url.pathname === '/api/auth/offline-coaches') {
+        // These scenarios use online sign-in and have no saved offline passcodes.
+        return route.fulfill({ json: { coaches: [] } });
+      }
       if (method === 'PATCH' && url.pathname === sampleAttendancePath) {
         const patch = request.postDataJSON();
         const fields = Object.keys(patch).sort().join(',');
@@ -83,8 +87,7 @@ export const test = base.extend({
         // the launch login itself is no longer optional on either device type.
         await expect(page.getByRole('dialog', { name: "Who's coaching?", exact: true })).toBeVisible();
         await enterCoachPin(page, capture, testInfo.project.name);
-        // signInCoach sets elevation, not coachSessionUntil. App starts the
-        // phone session through resumeCoach; iPads still land in Student Mode.
+        // The harness disables one-PIN iPad sign-in. Phones still open in Coach Mode.
         const badge = testInfo.project.name === 'iphone'
           ? page.getByRole('button', { name: 'Coach Mode · Gabe is on.', exact: true })
           : page.getByRole('button', { name: /Student Mode.*enter coach mode/i });
@@ -111,7 +114,7 @@ export async function enterCoachMode(page, capture, projectName) {
   let prompted = true;
   await capture('Open Coach Mode PIN prompt', async () => {
     await page.getByRole('button', { name: /Student Mode.*enter coach mode/i }).tap();
-    // v1.14.38 (review R7, Gemini's Risk 4): an iPad ALWAYS asks again (the launch sign-in leaves no Coach-mode pass behind).
+    // With one-PIN iPad sign-in disabled, entering Coach Mode requires its own PIN.
     const onBadge = page.getByRole('button', { name: /Coach Mode.*is on/i });
     await expect(page.locator('.review-pick, .pinpad').first().or(onBadge)).toBeVisible();
     prompted = (await page.locator('.review-pick, .pinpad').count()) > 0;
