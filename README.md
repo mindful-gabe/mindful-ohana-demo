@@ -39,7 +39,7 @@ The (private) spec pairs each rule with an automated test, to be written before 
 - **Builders:** Claude Code, OpenAI Codex, Google Antigravity (with Gemini design reviews) and Grok Dev Bot wrote the code, usually on separate branches with tests.
 - **Supervisor:** a Grok Bot "dev supervisor" agent scoped each task, assigned builders, ran code reviews and click-throughs, and handled releases. It does not write app code itself.
 - **Grade gate:** a reviewer that did not build a change grades it before release, and B+ is the bar for TEST. A separate data bot approves any change to live Airtable data, and Gabe approves anything families see. New features ship behind flags and run on a TEST site with a TEST Airtable base first.
-- **Scale (verified from the private repo's history):** **742 commits** on `main` between **Nov 16 and Dec 4, 2026** (921 across all branches), and **at least 23 LIVE releases** in that window (v1.8.0 on Nov 17 through v1.14.152 on Dec 4). The production pre-push hook ran about 3,800 tests. This snapshot keeps **3,766 passing tests** across 422 files.
+- **Scale (verified from the private repo's history):** **742 commits** on `main` between **Nov 16 and Dec 4, 2026** (921 across all branches), and **11 LIVE releases** named `LIVE v1.x` in commit subjects in that window (v1.8.6 on Nov 18 through v1.14.152 on Dec 4). The production pre-push hook ran about 3,800 tests. This snapshot keeps **3,766 passing tests** across 422 files.
 
 The code reads like what it is: fast, incremental, agent-written software for a real business. Version-stamped comments (`v1.14.x`, `t292`) mark the iteration that added a behavior.
 
